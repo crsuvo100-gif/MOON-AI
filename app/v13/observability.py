@@ -125,11 +125,10 @@ class _Span:
     def __enter__(self) -> "_Span":
         return self
 
-    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
         if exc is not None:
             self.status = "error"
             self.data["error_type"] = type(exc).__name__
         self.trace.emit(self.kind, self.name, data=self.data, status=self.status,
                         duration_ms=(time.perf_counter() - self.start) * 1000,
                         **{k: v for k, v in self.kwargs.items()})
-        return False

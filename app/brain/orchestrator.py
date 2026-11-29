@@ -2604,6 +2604,8 @@ class Orchestrator:
         except Exception:  # noqa: BLE001
             pass
         self._apply_task_confirmation(task, chosen, args)
+        if self._tools is None:
+            raise RuntimeError("tool manager is not configured")
         result = await self._tools.run(chosen, args, agent=agent)
         out = str(result.output)
         try:

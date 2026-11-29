@@ -277,7 +277,7 @@ def get_gateway_router() -> APIRouter:
             return JSONResponse({"error": "invalid JSON body"}, status_code=400)
         result = await gw.submit_agent_task(
             conn_id,
-            body.get("message"),
+            str(body.get("message") or ""),
             system=body.get("system", ""),
             confirmed=_operator_confirmed(
                 dict(request.headers), body.get("confirmed")

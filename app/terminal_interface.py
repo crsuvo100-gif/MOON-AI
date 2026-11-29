@@ -21,20 +21,22 @@ import os
 import shlex
 import subprocess
 import time
+from collections import deque
+from pathlib import Path
 from collections.abc import Iterable
 from dataclasses import dataclass
 from importlib.resources import files
 from typing import Any
 
-_START_TIME = time.time()
-from collections import deque
-from pathlib import Path
-
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware as _CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from app.brain.orchestrator import Task
+from app.config.settings import get_settings as _get_settings
+
+_START_TIME = time.time()
 
 SETTINGS_JSON = None  # web/ removed; settings persistence removed with it
 
@@ -54,10 +56,6 @@ def _load_settings() -> dict:
 app = FastAPI(title="MOON-AI Terminal", version="1.0.0")
 
 # CORS middleware — restrict to configured origins
-from fastapi.middleware.cors import CORSMiddleware as _CORSMiddleware
-
-from app.config.settings import get_settings as _get_settings
-
 app.add_middleware(
     _CORSMiddleware,
     allow_origins=_get_settings().cors_origins_list,
@@ -251,9 +249,9 @@ async def _get_orchestrator():
 
 
 # ---- Live telemetry ring buffer + structured log sink (advanced HUD) ----
-_TELEM = deque(maxlen=240)          # rolling {t, cpu, ram, net, load}
+_TELEM: deque[dict[str, Any]] = deque(maxlen=240)  # rolling telemetry samples
 _LOG_FILE = Path(os.environ.get("MOON-AI_TERMINAL_LOG", "/tmp/moon_terminal.log"))
-_LOG_BUF = deque(maxlen=400)        # rolling backend log lines for the HUD
+_LOG_BUF: deque[dict[str, str]] = deque(maxlen=400)  # rolling backend log lines for the HUD
 _telem_t = 0.0
 
 def _push_telemetry(orch):
@@ -1846,11 +1844,10 @@ async def ws_endpoint(ws: WebSocket):
                 # MOON-AI is always unlocked (lock mode removed). observe() is a
                 # no-op and orch._lock.locked is always False, so we skip the
                 # locked-branch entirely and run the real brain on every message.
-                unlock_notice = None
                 try:
-                    unlock_notice = orch._lock.observe(text)
+                    orch._lock.observe(text)
                 except Exception:
-                    unlock_notice = None
+                    pass
                 await send(type="assistant_start")
                 t0 = time.time()
                 # Always unlocked — run the real brain on the text.
@@ -1961,7 +1958,6 @@ async def ws_endpoint(ws: WebSocket):
                     return
                 _stop_requested = False
                 await send(type="assistant_start")
-                from app.models.task import Task
                 task = Task.create(data.get("command") or "", agent_name="auto")
                 t0 = time.time()
                 try:
@@ -1986,8 +1982,8 @@ async def ws_endpoint(ws: WebSocket):
                 await send(type="assistant_start")
                 await send(type="workflow", stage="tools", detail="linking agent brains")
                 ags = getattr(orch, "_agents", {})
-                names = [getattr(v, "name", k) for k, v in ags.items()] if isinstance(ags, dict) else list(ags)
-                names = [str(n) for n in names][:40]
+                raw_names = [getattr(v, "name", k) for k, v in ags.items()] if isinstance(ags, dict) else list(ags)
+                names = [str(n) for n in raw_names][:40]
                 out = (f"Connected {len(names)} agent brains to MOON-AI's main cortex:\n"
                        + ", ".join(names))
                 _stream = _stream_text(out, yield_every=9999 if len(out) > 300 else 1)
@@ -2194,7 +2190,9 @@ async def ws_endpoint(ws: WebSocket):
                     parts = payload.split(None, 1)
                     cmd = parts[0].lower() if parts else ""
                     arg = parts[1].strip() if len(parts) > 1 else ""
-                    f = AgentFactory(); st = AgentStore(); ss = SkillSystem()
+                    f = AgentFactory()
+                    st = AgentStore()
+                    ss = SkillSystem()
                     if action == "agents":
                         if cmd in ("list", "ls", ""):
                             ags = f.list_agents()
@@ -2299,7 +2297,8 @@ async def ws_endpoint(ws: WebSocket):
                     parts = payload.split(None, 1)
                     cmd = parts[0].lower() if parts else "status"
                     arg = parts[1].strip() if len(parts) > 1 else ""
-                    f = AgentFactory(); lc = AgentLifecycle()
+                    f = AgentFactory()
+                    lc = AgentLifecycle()
                     if cmd == "create":
                         if not arg:
                             out = "[factory] usage: factory create \"<capability>\""
@@ -2624,7 +2623,7 @@ try:
     )
 
     _CYCLONE_OK = True
-    _CYCLONE_DIR = str(_resolve_cyclone_dir())
+    _CYCLONE_DIR: Any = str(_resolve_cyclone_dir())
     app.include_router(get_cyclone_router(), prefix="/cyclone")
     app.mount("/cyclone", get_cyclone_static_files())
     # Route CYCLONE's /api/moon/* surface into MOON's own FastAPI runtime, so

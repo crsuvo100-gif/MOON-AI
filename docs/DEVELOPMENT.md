@@ -143,12 +143,29 @@ def _tool_my_new_tool(params: dict) -> dict:
 ## Running the Linter
 
 ```bash
-# ruff (if installed)
-ruff check .
-ruff format .
-
-# Or let CI handle it
+# ruff (CI-pinned version)
+pip install ruff==0.17.3
+ruff check app scripts tests main.py cli.py moon_terminal.py moon/
 ```
+
+---
+
+## Static Type Checks
+
+CI runs two complementary checkers:
+
+```bash
+pip install mypy==2.4.0 pyrefly==1.5.0
+mypy app
+pyrefly check
+```
+
+`mypy app` must be clean. `pyrefly check` is enforced with a checked-in
+baseline (`.pyrefly-baseline.json`) that records diagnostics from the
+pre-existing codebase: **zero new diagnostics are allowed**. When you
+intentionally introduce a new suppression, regenerate the baseline with
+`pyrefly check --update-baseline --baseline .pyrefly-baseline.json` and
+include the regenerated file in the same commit.
 
 ---
 
@@ -157,10 +174,10 @@ ruff format .
 ```bash
 git add .
 git commit -m "desc: what changed and why"
-git push origin master
+git push origin HEAD
 ```
 
-TI run tests before pushing:
+Run tests before pushing:
 
 ```bash
 make test

@@ -16,6 +16,8 @@ def repo_copy(tmp_path):
     shutil.copytree(
         src,
         dst,
+        symlinks=True,
+        ignore_dangling_symlinks=True,
         ignore=shutil.ignore_patterns(
             "__pycache__", "*.pyc", ".git", ".gitnexus", ".hermes", "node_modules",
             ".pre_commit_checkpoint", ".venv", "build", "dist", "MOON-AI_HOME",

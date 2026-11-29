@@ -39,18 +39,18 @@ if os.path.isdir(os.path.join(_PROJECT_ROOT, ".venv")):
         sys.path.insert(0, _VENV_SITE)
 
 # Decontaminate foreign-venv PYTHONPATH before any other import.
-import app.config.env_guard  # noqa: F401
+import app.config.env_guard  # noqa: E402,F401
 
-import argparse
-import asyncio
-import sys
-import moon.build as build_mod
+import argparse  # noqa: E402 (must follow env_guard)
+import asyncio  # noqa: E402 (must follow env_guard)
+import sys  # noqa: E402 (must follow env_guard)
+import moon.build as build_mod  # noqa: E402 (must follow env_guard)
 
 # Import the real CLI MODULE via its own env_guard, so a foreign-venv
 # PYTHONPATH cannot shadow the project's own ``app`` package and the
 # module-level names (ArgumentParser, _run, _prefetch_models, ...) stay
 # importable via ``main``.
-import main as _real_main  # the file main.py (a module), not the function
+import main as _real_main  # noqa: E402 (must follow env_guard); the file main.py, not the function
 
 # The REPL is imported lazily for the default/terminal case only.
 from app.terminal.repl import main as repl_main  # noqa: E402 (after env guard)

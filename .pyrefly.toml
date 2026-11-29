@@ -1,26 +1,30 @@
-# pyrefly config — MOON-AI project
-[pyrefly]
-# Root module name(s) — project packages
-module = "moon"
+# Pyrefly configuration — MOON-AI
+# Enforce zero *new* type errors: the checked-in baseline captures legacy
+# diagnostics; CI fails only when a change introduces anything not baselined.
 
-# Source roots to type-check
-source = ["app", "moon", "scripts", "tests"]
-
-# Exclude patterns for generated/virtual dirs
-exclude = [
-    "**/.git",
-    "**/node_modules",
-    "**/.venv",
-    "**/venv",
-    "**/build",
-    "**/dist",
-    "**/__pycache__",
-    "**/.pytest_cache",
-    "**/.mypy_cache",
-    "**/.ruff_cache",
-    "**/.moon_logs",
-    "**/.moon_sessions.json",
-    "**/.moon_workflow_logs",
-    "**/moon_ai_agent.egg-info",
-    "**/moon/libnode",
+project-includes = ["**/*.py", "**/*.pyi"]
+project-excludes = [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/venv/**",
+    "**/build/**",
+    "**/dist/**",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "**/.mypy_cache/**",
+    "**/.ruff_cache/**",
+    "**/.moon_logs/**",
+    "**/.moon_workflow_logs/**",
+    "**/moon_ai_agent.egg-info/**",
+    "**/moon/libnode/**",
 ]
+
+search-path = ["."]
+python-version = "3.10"
+python-platform = "linux"
+ignore-missing-imports = ["*"]  # optional dependencies are best-effort in MOON
+
+baseline = ".pyrefly-baseline.json"
+baseline-error-level = "ignore"
+use-ignore-files = true

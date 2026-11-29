@@ -414,6 +414,15 @@ def _cmd_acp(
     return 0
 
 
+def _resolve_installer(name: str) -> Path | None:
+    """Resolve a bundled installer script from the project root or scripts/."""
+    root = Path(__file__).resolve().parent
+    for candidate in (root / name, root / "scripts" / name):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
 def _cmd_setup() -> int:
     """First-run setup wizard (interactive config -> .env -> installer).
 

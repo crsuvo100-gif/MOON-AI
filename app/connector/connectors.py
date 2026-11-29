@@ -206,13 +206,14 @@ class MCPConnector:
         # Accept either a plain URL string (backward compat) or a
         # ConnectionRecord (full transport metadata).
         if hasattr(base_url, "kind") and hasattr(base_url, "transport"):
-            self._record = base_url  # type: ignore[assignment]
-            self._transport = str(self._record.transport or "").lower()
-            self._url = str(self._record.url or "").rstrip("/")
-            self._command = str(self._record.command or "")
-            self._args = list(self._record.args or [])
-            self._cwd = self._record.cwd
-            self._env = self._record.env
+            record: Any = base_url
+            self._record = record  # type: ignore[assignment]
+            self._transport = str(record.transport or "").lower()
+            self._url = str(record.url or "").rstrip("/")
+            self._command = str(record.command or "")
+            self._args = list(record.args or [])
+            self._cwd = record.cwd
+            self._env = record.env
         else:
             self._record = None  # type: ignore[assignment]
             self._url = str(base_url).rstrip("/")

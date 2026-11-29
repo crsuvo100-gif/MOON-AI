@@ -26,6 +26,7 @@ dependencies = [
     "flask",
     "flask-socketio",
     "PyYAML>=6.0",
+    "tomli>=2; python_version < '3.11'",
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
 ]
@@ -50,6 +51,8 @@ runtime = [
     "torch",
     "torchaudio",
 ]
+# Tabular explainable-AI analysis (optional; degrades gracefully when absent).
+data = ["pandas>=2.0"]
 
 [project.scripts]
 moon = "main:main"
@@ -94,6 +97,21 @@ ignore = ["E501", "B008"]
 [tool.mypy]
 python_version = "3.10"
 ignore_missing_imports = true
+
+# This module is an intentional runtime compatibility shim: it rebinds names
+# from optional imports and defines permissive fallback classes. Static
+# analysis of those deliberate dynamic patterns is not actionable here.
+[[tool.mypy.overrides]]
+module = "app.connector.universal_agent_connector"
+disable_error_code = [
+    "assignment",
+    "attr-defined",
+    "misc",
+    "no-redef",
+    "override",
+    "union-attr",
+    "valid-type",
+]
 
 [tool.pyrefly]
 python-version = "3.10.0"

@@ -20,7 +20,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, TextIO
+from typing import Any
 
 from app.memory.record import MemoryRecord
 from app.memory.security import detect_secret, sanitize
@@ -41,7 +41,7 @@ def backup_dir() -> Path:
 
 
 @contextmanager
-def _atomic_text_output(path: Path, *, overwrite: bool) -> Iterator[TextIO]:
+def _atomic_text_output(path: Path, *, overwrite: bool) -> Iterator[Any]:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary: Path | None = None
     try:

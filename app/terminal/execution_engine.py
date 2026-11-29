@@ -97,7 +97,6 @@ class ExecutionEngine:
         })
 
         # ── Permission handling ──
-        from .permission_engine import PermissionEngine  # local: avoids import cycle
 
         sm.transition_to(ExecutionState.WAITING_PERMISSION, "checking permissions")
         try:

@@ -61,7 +61,6 @@ from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import urlparse
 
 logger = logging.getLogger(__name__)
 
@@ -233,7 +232,6 @@ class AgentRegistry:
     # -- atomic json helpers ---------------------------------------------------
     @staticmethod
     def _atomic_write(path: Path, payload: Any) -> None:
-        tmp = path.with_suffix(path.suffix + ".tmp")
         with tempfile.NamedTemporaryFile("w", delete=False, dir=str(path.parent)) as f:
             json.dump(payload, f, indent=2, default=str)
             f.write("\n")
@@ -536,7 +534,7 @@ class WebSocketConnector(ConnectorAdapter):
             self.ws = websockets.connect(endpoint, ping_interval=30)
             self.connected = True
             return True
-        except Exception as exc:
+        except Exception:
             self.connected = False
             return False
 
@@ -599,7 +597,7 @@ class LocalIpcConnector(ConnectorAdapter):
             )
             self.connected = True
             return True
-        except Exception as exc:
+        except Exception:
             self.connected = False
             return False
 
@@ -668,7 +666,7 @@ class McpConnector(ConnectorAdapter):
                 )
                 self.connected = True
                 return True
-            except Exception as exc:
+            except Exception:
                 self.connected = False
                 return False
         else:
@@ -683,7 +681,7 @@ class McpConnector(ConnectorAdapter):
             try:
                 self.connected = True
                 return True
-            except Exception as exc:
+            except Exception:
                 self.connected = False
                 return False
 
@@ -772,7 +770,7 @@ class AcpSubprocessConnector(ConnectorAdapter):
             ok, msg = self._acp_handshake()
             self.connected = ok
             return ok
-        except Exception as exc:
+        except Exception:
             self.connected = False
             return False
 
@@ -978,8 +976,6 @@ class AgentConnector:
     def health(self, agent_id: str) -> dict[str, Any]:
         with self._adapters_lock:
             adapter = self._adapters.get(agent_id)
-        agents = self.registry.agents()
-        meta = next((a for a in agents if a.get("id") == agent_id), None)
         if adapter is None:
             return {"agent_id": agent_id, "status": "disconnected",
                     "detail": "not connected"}

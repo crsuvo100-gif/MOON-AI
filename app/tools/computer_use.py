@@ -21,9 +21,7 @@ explicit operator confirmation or an allowlist.
 
 from __future__ import annotations
 
-import os
 import re
-import socket
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -247,8 +245,9 @@ class PlaywrightComputerUseAdapter(ComputerUseAdapter):
     def __init__(self, permissions: Any = None, *, headless: bool = True) -> None:
         self._permissions = permissions
         self._headless = headless
-        self._browser = None
-        self._page = None
+        self._browser: Any = None
+        self._page: Any = None
+        self._playwright: Any = None
         self._env = {
             "GDK_BACKEND": "x11",
             "GTK_BACKEND": "x11",
@@ -269,7 +268,7 @@ class PlaywrightComputerUseAdapter(ComputerUseAdapter):
 
         async with async_playwright() as p:
             self._playwright = p
-            self._browser = await p.chromium.launch(headless=self._headless, env=self._env)
+            self._browser = await p.chromium.launch(headless=self._headless, env=dict(self._env))
             self._page = await self._browser.new_context(
                 service_workers="block", java_script_enabled=False
             )
@@ -459,7 +458,6 @@ async def preflight_then_execute(
     inspect/validate -> preflight -> execute -> verify.
     """
     adapter = adapter or get_computer_use_adapter(permissions)
-    parsed = parse_target(target)
     preflight = await adapter.preflight_action(action, target, confirmed=confirmed)
     if not preflight.allowed:
         return preflight, ActionResult(success=False, action=action, target=target, error=preflight.reason), VerificationResult(verified=False, evidence=preflight.reason)

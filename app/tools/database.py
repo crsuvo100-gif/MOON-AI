@@ -43,8 +43,10 @@ class DatabaseTool(BaseTool):
                 conn = sqlite3.connect(database_uri, uri=True)
 
             if hasattr(conn, "setlimit"):
-                conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, _MAX_SQLITE_VALUE_BYTES)
-                conn.setlimit(sqlite3.SQLITE_LIMIT_COLUMN, _MAX_SQLITE_COLUMNS)
+                # sqlite3 exposes these as module attributes at runtime, but
+                # typeshed does not declare them on every supported Python.
+                conn.setlimit(getattr(sqlite3, "SQLITE_LIMIT_LENGTH", 1), _MAX_SQLITE_VALUE_BYTES)
+                conn.setlimit(getattr(sqlite3, "SQLITE_LIMIT_COLUMN", 2), _MAX_SQLITE_COLUMNS)
 
             allowed_actions = {
                 sqlite3.SQLITE_SELECT,

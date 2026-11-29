@@ -10,19 +10,32 @@ predictor workloads. It reports:
   * a class-imbalance diagnostic for binary / numeric targets.
 
 The tool deliberately avoids heavy third-party XAI wheels (SHAP/LIME). It
-uses the standard numpy + pandas stack, which are already core project
-dependencies, and it degrades gracefully to a pure-stdlib report if pandas
-is unavailable. It never trains a model and never opens the network.
+uses numpy for numeric work and treats pandas as an optional dependency:
+importing this module never requires pandas, while running an analysis
+raises a clear, actionable error when pandas is missing. It never trains a
+model and never opens the network.
 """
 
 from __future__ import annotations
 
+from importlib import import_module
 from typing import Any, Optional
 
 import numpy as np
-import pandas as pd
 
 from app.tools.base import BaseTool
+
+
+def _require_pandas() -> Any:
+    """Import pandas lazily so the module stays importable without it."""
+    try:
+        return import_module("pandas")
+    except ImportError as exc:
+        raise RuntimeError(
+            "XAIAnalysisTool requires pandas for tabular analysis. "
+            "Install it with `pip install pandas` or "
+            "`pip install 'moon-ai-agent[data]'`."
+        ) from exc
 
 
 class XAIAnalysisTool(BaseTool):
@@ -37,8 +50,9 @@ class XAIAnalysisTool(BaseTool):
 
     # --------------------------------------------------------------------------
     @staticmethod
-    def _as_dataframe(payload: Any, target: Optional[str] = None) -> tuple[pd.DataFrame, Optional[str]]:
+    def _as_dataframe(payload: Any, target: Optional[str] = None) -> tuple[Any, Optional[str]]:
         """Normalise caller input into a DataFrame, returning (df, target_col)."""
+        pd = _require_pandas()
         if isinstance(payload, pd.DataFrame):
             df = payload.copy()
         elif isinstance(payload, dict):
@@ -67,6 +81,7 @@ class XAIAnalysisTool(BaseTool):
         breakdown_by = kwargs.get("breakdown", None)
         min_count = int(kwargs.get("min_count", 5))
 
+        pd = _require_pandas()
         df = data if isinstance(data, pd.DataFrame) else self._as_dataframe(data, target)[0]
 
         report_lines = ["=== XAI Analysis Report ===", ""]
