@@ -97,6 +97,10 @@ ignore = ["E501", "B008"]
 [tool.mypy]
 python_version = "3.10"
 ignore_missing_imports = true
+# Check only project modules passed on the command line. Third-party stubs
+# (notably system PyQt6) can contain syntax unsupported by the pinned mypy
+# version; following them adds noise without checking MOON-AI code.
+follow_imports = "skip"
 
 # This module is an intentional runtime compatibility shim: it rebinds names
 # from optional imports and defines permissive fallback classes. Static
