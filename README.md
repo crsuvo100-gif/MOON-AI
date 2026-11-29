@@ -1,5 +1,11 @@
 # MOON -- Neural Brain Command Center
 
+[![MOON CI](https://github.com/crsuvo100-gif/MOON-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/crsuvo100-gif/MOON-AI/actions/workflows/ci.yml)
+[![Pyrefly](https://github.com/crsuvo100-gif/MOON-AI/actions/workflows/pyrefly-check.yml/badge.svg)](https://github.com/crsuvo100-gif/MOON-AI/actions/workflows/pyrefly-check.yml)
+[![Vercel](https://img.shields.io/github/deployments/crsuvo100-gif/MOON-AI/production?label=vercel)](https://github.com/crsuvo100-gif/MOON-AI/deployments)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A self-hosted autonomous AI agent with its own "brain", connected per-agent
 brains, and continuous self-learning. MOON provides a brain-connected terminal
 REPL and an optional browser HUD at `http://127.0.0.1:8777/ui` when its HTTP
@@ -38,6 +44,18 @@ python3 scripts/setup_repo.py --yes
 The bootstrap creates `.venv`, installs MOON-AI, copies `.env.example` to `.env`
 only when `.env` is absent, and runs `moon doctor`. Full guide:
 [docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+### Verify a release
+
+After setup, run the release verifier to confirm the checkout is clean, synced
+with GitHub, and green:
+
+```bash
+python3 scripts/verify_release.py
+```
+
+Expected result: `RESULT: PASS`. The full procedure is in
+[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).
 
 For a complete AST-generated map of every class and function, see
 [docs/PROGRAM_REFERENCE.md](docs/PROGRAM_REFERENCE.md) and

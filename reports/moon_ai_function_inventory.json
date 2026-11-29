@@ -2,9 +2,9 @@
   "project": "MOON-AI",
   "generator": "scripts/generate_program_inventory.py",
   "summary": {
-    "python_files": 500,
-    "classes": 932,
-    "functions": 4800,
+    "python_files": 501,
+    "classes": 934,
+    "functions": 4812,
     "by_area": {
       "agent": 160,
       "app": 3863,
@@ -13,7 +13,7 @@
       "plugins": 3,
       "root": 84,
       "scaffold": 2,
-      "scripts": 156,
+      "scripts": 170,
       "terminal": 17,
       "tests": 1414,
       "verify": 2
@@ -39825,6 +39825,132 @@
       "counts": {
         "classes": 0,
         "functions": 14
+      }
+    },
+    {
+      "module": "scripts/verify_release",
+      "path": "scripts/verify_release.py",
+      "area": "scripts",
+      "doc": "Verify that a MOON-AI checkout is clean, synced, and green on GitHub. The script is read-only apart from an optional ``git fetch`` and the ``moon doctor`` self-",
+      "classes": [
+        {
+          "kind": "class",
+          "name": "CheckResult",
+          "qualname": "CheckResult",
+          "line": 25,
+          "signature": "class CheckResult:",
+          "doc": ""
+        },
+        {
+          "kind": "class",
+          "name": "CommandError",
+          "qualname": "CommandError",
+          "line": 31,
+          "signature": "class CommandError(RuntimeError):",
+          "doc": "Raised when an external command is missing or exits non-zero."
+        }
+      ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "_run",
+          "qualname": "_run",
+          "line": 35,
+          "signature": "def _run(argv: list[str]) -> subprocess.CompletedProcess[str]:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_git",
+          "qualname": "_git",
+          "line": 46,
+          "signature": "def _git(*args: str) -> str:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_gh",
+          "qualname": "_gh",
+          "line": 50,
+          "signature": "def _gh(*args: str) -> str:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_find_moon",
+          "qualname": "_find_moon",
+          "line": 54,
+          "signature": "def _find_moon(explicit: str \\| None) -> str:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_check_fetch",
+          "qualname": "_check_fetch",
+          "line": 75,
+          "signature": "def _check_fetch() -> tuple[bool, str]:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_check_clean",
+          "qualname": "_check_clean",
+          "line": 80,
+          "signature": "def _check_clean() -> tuple[bool, str]:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_check_synced",
+          "qualname": "_check_synced",
+          "line": 87,
+          "signature": "def _check_synced(branch: str) -> tuple[bool, str]:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_check_tree",
+          "qualname": "_check_tree",
+          "line": 96,
+          "signature": "def _check_tree(repo: str) -> tuple[bool, str]:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_check_status",
+          "qualname": "_check_status",
+          "line": 103,
+          "signature": "def _check_status(repo: str) -> tuple[bool, str]:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "_check_doctor",
+          "qualname": "_check_doctor",
+          "line": 109,
+          "signature": "def _check_doctor(moon: str) -> tuple[bool, str]:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "main",
+          "qualname": "main",
+          "line": 121,
+          "signature": "def main() -> int:",
+          "doc": ""
+        },
+        {
+          "kind": "function",
+          "name": "record",
+          "qualname": "main.record",
+          "line": 132,
+          "signature": "def record(name: str, fn) -> None:",
+          "doc": ""
+        }
+      ],
+      "counts": {
+        "classes": 2,
+        "functions": 12
       }
     },
     {

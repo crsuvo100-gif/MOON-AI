@@ -2,7 +2,7 @@
 
 This document is generated from the Python AST by `scripts/generate_program_inventory.py`. The complete searchable function/class index is in `reports/moon_ai_function_inventory.json`.
 
-**Scope:** 500 Python modules, 932 classes, 4800 functions/methods.
+**Scope:** 501 Python modules, 934 classes, 4812 functions/methods.
 
 ## Runtime databases
 
@@ -36,7 +36,7 @@ Both files are runtime state and stay ignored by git. They must not be committed
 | `plugins` | 3 |
 | `root` | 84 |
 | `scaffold` | 2 |
-| `scripts` | 156 |
+| `scripts` | 170 |
 | `terminal` | 17 |
 | `tests` | 1414 |
 | `verify` | 2 |
@@ -455,6 +455,7 @@ Both files are runtime state and stay ignored by git. They must not be committed
 | `scripts/spec52_gates` | scripts | 0 | 2 | Spec 52 PHASE APPROVAL GATES — verifies each gate with real execution. GATE 1 Existing architecture understood |
 | `scripts/spec57_audit` | scripts | 0 | 5 | §57 ACCEPTANCE AUDIT — tests each spec acceptance criterion with real execution. Every check must produce EVID |
 | `scripts/uninstall_moon` | scripts | 0 | 14 | MOON Uninstaller -- native, standalone, non-destructive by default. Mirrors the "uninstall" step of agent inst |
+| `scripts/verify_release` | scripts | 2 | 12 | Verify that a MOON-AI checkout is clean, synced, and green on GitHub. The script is read-only apart from an op |
 | `terminal/app` | terminal | 1 | 16 | MOON Terminal — Hermes desktop terminal replica for MOON. Interactive TUI REPL with: - Agent selection (agent: |
 | `test_build_check` | root | 0 | 2 | — |
 | `tests` | tests | 0 | 0 | Test suite for MOON-AI. |
