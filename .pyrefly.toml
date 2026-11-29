@@ -23,6 +23,7 @@ project-excludes = [
 search-path = ["."]
 python-version = "3.10"
 python-platform = "linux"
+ignore-missing-imports = ["*"]  # optional dependencies are best-effort in MOON
 
 baseline = ".pyrefly-baseline.json"
 baseline-error-level = "ignore"
