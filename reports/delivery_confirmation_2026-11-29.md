@@ -50,3 +50,5 @@
 - Removed stale `.gitmodules` (two entries had no gitlink) and corrected the digital-twin doc that referenced it.
 - Dry-run proof from the checkout: `python3 scripts/setup_repo.py --yes --no-clone --skip-doctor --dry-run --extras hf,data` completed with exit 0 and printed the exact pip commands without changing files.
 - Post-change `make verify-full` → exit 0 with `SUMMARY: 21/21 checks passed`; `python3 -m py_compile`, `bash -n`, and focused pytest on the new bootstrap test all passed.
+- Fresh GitHub proof: cloned `git@github.com:crsuvo100-gif/MOON-AI.git` at `18e8a8e` into a clean scratch directory, ran `python3 scripts/setup_repo.py --yes --no-clone --venv-name .venv --extras ''`, and got exit 0. It created `.venv`, installed `moon-ai-agent 0.1.0` editable from the clone, seeded `.env` from the example, and `moon doctor` reported `WARN (2 warnings, 0 failed)` (only first-run DB files absent). `.venv/bin/moon version` printed `moon-ai-agent 0.1.0` and the clone stayed clean (`git status --short --branch` = `## main...origin/main`).
+- Branch checks for `18e8a8e`: `typecheck` and `build` both `success/completed`.
