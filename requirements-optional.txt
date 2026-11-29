@@ -50,6 +50,9 @@ langdetect>=1.0.0
 torch
 torchaudio
 
+# Tabular XAI analysis (optional; app.tools.xai_analysis_tool degrades gracefully)
+pandas>=2.0
+
 # Quality extras
 pytest-cov>=5.0
 ruff>=0.16

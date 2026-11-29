@@ -50,6 +50,8 @@ runtime = [
     "torch",
     "torchaudio",
 ]
+# Tabular explainable-AI analysis (optional; degrades gracefully when absent).
+data = ["pandas>=2.0"]
 
 [project.scripts]
 moon = "main:main"
