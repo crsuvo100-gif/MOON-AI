@@ -27,3 +27,12 @@
 - Vercel's external preview check on the pull request head reported failure; it is
   not a required branch check and is not part of the Python/CI verification set.
 - No credentials or ignored runtime state were added to the repository.
+
+## Final failing-test audit and build verification
+
+- `python -m pytest -o addopts='' -q --tb=short` → **1049 passed, 2 skipped** in 173.79s.
+- `make test` → exit 0, no failures.
+- `make build` → exit 0, package and console-script artifacts rebuilt.
+- `make verify-full` → full byte-compilation, full pytest suite, and 21/21 live smoke checks passed.
+- `ruff check`, `mypy app`, and `pyrefly check` → no errors (pyrefly only pre-existing non-blocking warnings).
+- No failing test was found; no new code fix was needed. The previously committed dependency and import fixes already cover the CI/Python-version gaps that could surface as test failures.
