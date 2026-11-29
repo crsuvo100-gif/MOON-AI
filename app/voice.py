@@ -89,13 +89,16 @@ class Voice:
             return None
 
     def _female_speak(self, text: str) -> str:
+        espeak = self._espeak
+        if not espeak:
+            return ""
         fd, raw = tempfile.mkstemp(suffix=".wav")
         os.close(fd)
         output: str | None = None
         try:
             result = subprocess.run(
                 [
-                    self._espeak,
+                    espeak,
                     "-v", self.espeak_voice,
                     "-s", str(self.rate),
                     "-p", "60",

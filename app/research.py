@@ -106,18 +106,6 @@ class ResearchPipeline:
                     )
         return citations
 
-    def __post_init__(self) -> None:
-        # A Citation built with an unparseable URL is not verified, even if the
-        # client passed verified=True.
-        if self.verified and self.url:
-            try:
-                from urllib.parse import urlsplit
-
-                if not urlsplit(self.url).hostname:
-                    self.verified = False
-            except ValueError:
-                self.verified = False
-
     def _parse_citation(self, line: str, output: str) -> Citation:
         # Tool output format: "[1] Title\nSource: https://host/path\nsnippet"
         lines = output.splitlines()

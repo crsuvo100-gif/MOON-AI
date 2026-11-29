@@ -280,7 +280,7 @@ def validate_agent_manifest(value: Any) -> dict[str, Any]:
         if not _IDENTIFIER.fullmatch(name) or name in seen_names:
             raise ManifestValidationError("capability names must be unique simple identifiers")
         seen_names.add(name)
-        normalized = {"name": name}
+        normalized: dict[str, Any] = {"name": name}
         description = capability.get("description")
         if description is not None:
             normalized["description"] = _bounded_text(description, "capability description", 256)

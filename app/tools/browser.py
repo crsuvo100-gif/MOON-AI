@@ -50,7 +50,9 @@ async def _authorize_browser_url(
                 port or (443 if parsed.scheme == "https" else 80),
                 type=socket.SOCK_STREAM,
             )
-            addresses = [ipaddress.ip_address(record[4][0].split("%", 1)[0]) for record in records]
+            addresses = [
+                ipaddress.ip_address(str(record[4][0]).split("%", 1)[0]) for record in records
+            ]
         except (OSError, ValueError):
             return False, "URL host could not be resolved"
     if not addresses:
@@ -79,8 +81,8 @@ class BrowserTool(BaseTool):
     ) -> None:
         self._enabled = enabled
         self._permissions = permissions or ConnectorPermissionManager()
-        self._browser = None
-        self._page = None
+        self._browser: Any = None
+        self._page: Any = None
 
     @property
     def _session(self):
@@ -94,7 +96,7 @@ class BrowserTool(BaseTool):
         from playwright.async_api import async_playwright
 
         async with async_playwright() as p:
-            self._browser = await p.chromium.launch(env=self._playwright_env())
+            self._browser = await p.chromium.launch(env=dict(self._playwright_env()))
             self._page = await self._browser.new_context(
                 service_workers="block", java_script_enabled=False
             )

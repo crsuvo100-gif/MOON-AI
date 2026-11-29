@@ -184,7 +184,7 @@ def resume() -> None:
         save_state(PROJECT_STATE_FILE, ps)
 
 
-def audit(path: str = None) -> None:
+def audit(path: str | None = None) -> None:
     """Write an audit report to the status file."""
     from datetime import datetime, timezone
     p = path or STATUS_FILE

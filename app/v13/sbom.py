@@ -30,7 +30,7 @@ def build_sbom(root: str | Path | None = None, *, write: bool = False) -> dict[s
         components.append({
             "name": name,
             "version": dist.version,
-            "license": ((dist.metadata.get("License") or "").splitlines() or ["unknown"])[0][:120] or "unknown",
+            "license": ((dist.metadata["License"] or "").splitlines() or ["unknown"])[0][:120] or "unknown",
             "source": "installed-distribution",
         })
     lock = repo / "requirements.txt"

@@ -10,3 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: facebook/pyrefly@main
+        with:
+          version: 1.5.0
+          python-version: "3.10"

@@ -249,9 +249,9 @@ async def _get_orchestrator():
 
 
 # ---- Live telemetry ring buffer + structured log sink (advanced HUD) ----
-_TELEM = deque(maxlen=240)          # rolling {t, cpu, ram, net, load}
+_TELEM: deque[dict[str, Any]] = deque(maxlen=240)  # rolling telemetry samples
 _LOG_FILE = Path(os.environ.get("MOON-AI_TERMINAL_LOG", "/tmp/moon_terminal.log"))
-_LOG_BUF = deque(maxlen=400)        # rolling backend log lines for the HUD
+_LOG_BUF: deque[dict[str, str]] = deque(maxlen=400)  # rolling backend log lines for the HUD
 _telem_t = 0.0
 
 def _push_telemetry(orch):
@@ -1982,8 +1982,8 @@ async def ws_endpoint(ws: WebSocket):
                 await send(type="assistant_start")
                 await send(type="workflow", stage="tools", detail="linking agent brains")
                 ags = getattr(orch, "_agents", {})
-                names = [getattr(v, "name", k) for k, v in ags.items()] if isinstance(ags, dict) else list(ags)
-                names = [str(n) for n in names][:40]
+                raw_names = [getattr(v, "name", k) for k, v in ags.items()] if isinstance(ags, dict) else list(ags)
+                names = [str(n) for n in raw_names][:40]
                 out = (f"Connected {len(names)} agent brains to MOON-AI's main cortex:\n"
                        + ", ".join(names))
                 _stream = _stream_text(out, yield_every=9999 if len(out) > 300 else 1)
@@ -2623,7 +2623,7 @@ try:
     )
 
     _CYCLONE_OK = True
-    _CYCLONE_DIR = str(_resolve_cyclone_dir())
+    _CYCLONE_DIR: Any = str(_resolve_cyclone_dir())
     app.include_router(get_cyclone_router(), prefix="/cyclone")
     app.mount("/cyclone", get_cyclone_static_files())
     # Route CYCLONE's /api/moon/* surface into MOON's own FastAPI runtime, so

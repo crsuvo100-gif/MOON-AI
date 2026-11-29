@@ -245,8 +245,9 @@ class PlaywrightComputerUseAdapter(ComputerUseAdapter):
     def __init__(self, permissions: Any = None, *, headless: bool = True) -> None:
         self._permissions = permissions
         self._headless = headless
-        self._browser = None
-        self._page = None
+        self._browser: Any = None
+        self._page: Any = None
+        self._playwright: Any = None
         self._env = {
             "GDK_BACKEND": "x11",
             "GTK_BACKEND": "x11",
@@ -267,7 +268,7 @@ class PlaywrightComputerUseAdapter(ComputerUseAdapter):
 
         async with async_playwright() as p:
             self._playwright = p
-            self._browser = await p.chromium.launch(headless=self._headless, env=self._env)
+            self._browser = await p.chromium.launch(headless=self._headless, env=dict(self._env))
             self._page = await self._browser.new_context(
                 service_workers="block", java_script_enabled=False
             )

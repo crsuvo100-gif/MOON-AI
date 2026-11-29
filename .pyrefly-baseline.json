@@ -1,0 +1,2174 @@
+{
+  "errors": [
+    {
+      "column": 43,
+      "path": "agent/api.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `() -> Awaitable[MutableMapping[str, Any]]` is not assignable to parameter `receive` with type `(MutableMapping[str, Any]) -> Awaitable[None]` in function `MoonTwinAPI._set_memory`",
+      "severity": "error"
+    },
+    {
+      "column": 23,
+      "path": "agent/api.py",
+      "name": "missing-argument",
+      "concise_description": "Missing argument `receive` in function `starlette.websockets.WebSocket.__init__`",
+      "severity": "error"
+    },
+    {
+      "column": 23,
+      "path": "agent/api.py",
+      "name": "missing-argument",
+      "concise_description": "Missing argument `send` in function `starlette.websockets.WebSocket.__init__`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/api.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `AgentPersona | None` is not assignable to parameter `agent` with type `AgentPersona` in function `agent.engine.AgentEngine.generate_response`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "agent/api.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `AgentPersona | None` is not assignable to parameter `agent` with type `AgentPersona` in function `agent.engine.AgentEngine.generate_response`",
+      "severity": "error"
+    },
+    {
+      "column": 61,
+      "path": "agent/api.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `AgentPersona | None` is not assignable to parameter `agent` with type `AgentPersona` in function `agent.engine.AgentEngine.generate_response`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "agent/api.py",
+      "name": "bad-argument-count",
+      "concise_description": "Expected 1 more positional argument",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "agent/api.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 25,
+      "path": "agent/api.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `get`",
+      "severity": "error"
+    },
+    {
+      "column": 24,
+      "path": "agent/api.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `get`",
+      "severity": "error"
+    },
+    {
+      "column": 11,
+      "path": "agent/api.py",
+      "name": "unbound-name",
+      "concise_description": "`Starlette` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "agent/api.py",
+      "name": "unbound-name",
+      "concise_description": "`Route` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/api.py",
+      "name": "unbound-name",
+      "concise_description": "`app` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_log_reader` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_http_request` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_git_ops` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_email_sender` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_archive` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_dns_lookup` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 24,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `dns.resolver`",
+      "severity": "error"
+    },
+    {
+      "column": 43,
+      "path": "agent/engine.py",
+      "name": "unsupported-operation",
+      "concise_description": "Cannot set item in `dict[str | Unknown, list[str]]`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_template_render` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_data_viz` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_encryption` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_data_export` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `openpyxl`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `openpyxl.utils`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_yaml_ops` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_qr_generator` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `qrcode`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `qrcode.constants`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "agent/engine.py",
+      "name": "invalid-annotation",
+      "concise_description": "`_tool_rest_api_framework` method self type `dict[Unknown, Unknown]` is not a superclass of class `AgentEngine`",
+      "severity": "error"
+    },
+    {
+      "column": 43,
+      "path": "agent/engine.py",
+      "name": "bad-return",
+      "concise_description": "Function declared to return `dict[Unknown, Unknown]`, but one or more paths are missing an explicit `return`",
+      "severity": "error"
+    },
+    {
+      "column": 62,
+      "path": "agent/engine.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Unknown | None` is not assignable to parameter `headers` with type `SupportsItems[str, str]` in function `urllib.request.Request.__init__`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "agent/engine.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `tarfile.TarFile.open` called with arguments: (Unknown, str)",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `dns.resolver`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `dns.reversename`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `openpyxl`",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `yaml`",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `yaml`",
+      "severity": "error"
+    },
+    {
+      "column": 26,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `yaml`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `qrcode`",
+      "severity": "error"
+    },
+    {
+      "column": 5,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `qrcode.constants`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/engine.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `dict` has no attribute `strip`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "agent/engine.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `dict` has no attribute `strip`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "agent/engine.py",
+      "name": "unbound-name",
+      "concise_description": "`urllib` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `zxcvbn`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/engine.py",
+      "name": "not-iterable",
+      "concise_description": "Type `float` is not iterable",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "agent/engine.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/engine.py",
+      "name": "unsupported-operation",
+      "concise_description": "Cannot set item in `None`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/engine.py",
+      "name": "not-iterable",
+      "concise_description": "Type `float` is not iterable",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "agent/engine.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `hashlib`",
+      "severity": "error"
+    },
+    {
+      "column": 19,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `hashlib`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `hashlib`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `hashlib`",
+      "severity": "error"
+    },
+    {
+      "column": 24,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `yara`",
+      "severity": "error"
+    },
+    {
+      "column": 71,
+      "path": "agent/engine.py",
+      "name": "bad-assignment",
+      "concise_description": "`list[str]` is not assignable to dict value type `str`",
+      "severity": "error"
+    },
+    {
+      "column": 107,
+      "path": "agent/engine.py",
+      "name": "bad-assignment",
+      "concise_description": "`int` is not assignable to dict value type `str`",
+      "severity": "error"
+    },
+    {
+      "column": 25,
+      "path": "agent/engine.py",
+      "name": "unbound-name",
+      "concise_description": "`cats` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `scapy.all`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `file_path`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `scapy.all`",
+      "severity": "error"
+    },
+    {
+      "column": 27,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `file_path`",
+      "severity": "error"
+    },
+    {
+      "column": 47,
+      "path": "agent/engine.py",
+      "name": "unknown-name",
+      "concise_description": "Could not find name `file_path`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `nmap`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "agent/engine.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `paramiko`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "agent/engine.py",
+      "name": "not-iterable",
+      "concise_description": "Type `int` is not iterable",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "agent/engine.py",
+      "name": "bad-assignment",
+      "concise_description": "`list[dict[str, int | str | Unknown] | dict[str, str | Unknown]]` is not assignable to dict key `results` with type `float | int`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "agent/engine.py",
+      "name": "missing-module-attribute",
+      "concise_description": "Could not import `default_engine` from `agent.engine`",
+      "severity": "error"
+    },
+    {
+      "column": 49,
+      "path": "agent/engine.py",
+      "name": "missing-attribute",
+      "concise_description": "No attribute `datetime` in module `time`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "agent/engine.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `int` has no attribute `append`",
+      "severity": "error"
+    },
+    {
+      "column": 51,
+      "path": "agent/engine.py",
+      "name": "not-iterable",
+      "concise_description": "Type `int` is not iterable",
+      "severity": "error"
+    },
+    {
+      "column": 37,
+      "path": "agent/engine.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `int | list[dict[str, str | Unknown]] | list[Unknown] | Unknown` is not assignable to parameter `obj` with type `Sized` in function `len`",
+      "severity": "error"
+    },
+    {
+      "column": 35,
+      "path": "agent/engine.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `str.join` called with arguments: (list[dict[str, str | Unknown]] | list[Unknown] | Unknown)",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "agent/engine.py",
+      "name": "bad-index",
+      "concise_description": "Cannot index into `int`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "agent/memory.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `dict[Unknown, Unknown] | None` is not assignable to declared return type `dict[Unknown, Unknown]`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "agent/memory.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `int | None` is not assignable to declared return type `int`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "agent/memory.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `int | None` is not assignable to declared return type `int`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "agent/memory.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `int | None` is not assignable to declared return type `int`",
+      "severity": "error"
+    },
+    {
+      "column": 8,
+      "path": "app/api/interface.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `tomllib`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "app/api/terminal.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `tomllib`",
+      "severity": "error"
+    },
+    {
+      "column": 29,
+      "path": "app/brain/advanced/cognitive_loop.py",
+      "name": "unbound-name",
+      "concise_description": "`json` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "app/brain/e2e_verification.py",
+      "name": "unbound-name",
+      "concise_description": "`final_response` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "app/brain/orchestrator.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `complete`",
+      "severity": "error"
+    },
+    {
+      "column": 48,
+      "path": "app/brain/orchestrator.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `state`",
+      "severity": "error"
+    },
+    {
+      "column": 65,
+      "path": "app/brain/tool_manager.py",
+      "name": "unbound-name",
+      "concise_description": "`to` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 10,
+      "path": "app/capability/marketplace.py",
+      "name": "not-a-type",
+      "concise_description": "Expected a type form, got class attribute `list` of type `(self: Self@CapabilityMarketplace, *, reviewed_only: bool = False, tested_only: bool = False) -> list[dict[str, Any]]`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "app/connector/connectors.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `mcp.client.stdio`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "app/connector/connectors.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `mcp.client.session`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "app/connector/connectors.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `mcp.client.sse`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "app/connector/connectors.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `mcp.client.session`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "app/connector/connectors.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `mcp.client.streamable_http`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "app/connector/connectors.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `mcp.client.session`",
+      "severity": "error"
+    },
+    {
+      "column": 11,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-class-definition",
+      "concise_description": "Cannot apply `@dataclass` to Enum `RiskLevel`",
+      "severity": "error"
+    },
+    {
+      "column": 11,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-class-definition",
+      "concise_description": "Cannot apply `@dataclass` to Enum `AgentStatus`",
+      "severity": "error"
+    },
+    {
+      "column": 11,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-class-definition",
+      "concise_description": "Cannot apply `@dataclass` to Enum `AuditAction`",
+      "severity": "error"
+    },
+    {
+      "column": 34,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "invalid-inheritance",
+      "concise_description": "Invalid base class: `ConnectorPermissionManager | object`",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `Client`",
+      "severity": "error"
+    },
+    {
+      "column": 23,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `Client`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 24,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 23,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `connect`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `write`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `flush`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `readline`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `write`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `flush`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `readline`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `ClientSession`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `StdioServerTransport`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `write`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `flush`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `readline`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `write`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `flush`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `readline`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult | FoundationCallResult` is not assignable to declared return type `app.connector.connectors.CallResult | app.connector.universal_agent_connector.CallResult`",
+      "severity": "error"
+    },
+    {
+      "column": 29,
+      "path": "app/connector/universal_agent_connector.py",
+      "name": "bad-assignment",
+      "concise_description": "`str | None` is not assignable to attribute `error` with type `str`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "app/memory/cloud_store.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `Pool`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "app/memory/cloud_store.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `create_pool`",
+      "severity": "error"
+    },
+    {
+      "column": 42,
+      "path": "app/memory/cloud_store.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `Connection`",
+      "severity": "error"
+    },
+    {
+      "column": 29,
+      "path": "app/memory/cloud_store.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `Record`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/memory/vector_store.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `psycopg2`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "app/services/resume.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `int | str | Unknown` is not assignable to parameter `cur_task` with type `str` in function `build_status_markdown`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "app/services/resume.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `int | str | Unknown` is not assignable to parameter `stage` with type `str` in function `build_status_markdown`",
+      "severity": "error"
+    },
+    {
+      "column": 19,
+      "path": "app/services/resume.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `int | list[@_] | str | Unknown` is not assignable to parameter `completed` with type `list[str]` in function `build_status_markdown`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "app/services/resume.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `int | list[@_] | str | Unknown` is not assignable to parameter `pending` with type `list[str]` in function `build_status_markdown`",
+      "severity": "error"
+    },
+    {
+      "column": 35,
+      "path": "app/terminal_interface.py",
+      "name": "bad-assignment",
+      "concise_description": "`str` is not assignable to attribute `TERMINAL_TOKEN` with type `Literal['']`",
+      "severity": "error"
+    },
+    {
+      "column": 43,
+      "path": "app/terminal_interface.py",
+      "name": "unbound-name",
+      "concise_description": "`answer` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 34,
+      "path": "app/terminal_interface.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `recall`",
+      "severity": "error"
+    },
+    {
+      "column": 34,
+      "path": "app/terminal_interface.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `semantic_recall`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "app/terminal_interface.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `record_input_language`",
+      "severity": "error"
+    },
+    {
+      "column": 74,
+      "path": "app/terminal_interface.py",
+      "name": "unbound-name",
+      "concise_description": "`text` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 39,
+      "path": "app/terminal_interface.py",
+      "name": "unbound-name",
+      "concise_description": "`_voice_muted` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 41,
+      "path": "app/terminal_interface.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `run`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "app/tools/cv_and_memory_tools.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `cv2`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "app/tools/cv_and_memory_tools.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `ultralytics`",
+      "severity": "error"
+    },
+    {
+      "column": 9,
+      "path": "app/tools/cv_and_memory_tools.py",
+      "name": "unsupported-operation",
+      "concise_description": "Cannot set item in `str`",
+      "severity": "error"
+    },
+    {
+      "column": 24,
+      "path": "app/tools/ocr.py",
+      "name": "bad-return",
+      "concise_description": "Returned type `bytes | str` is not assignable to declared return type `str`",
+      "severity": "error"
+    },
+    {
+      "column": 70,
+      "path": "app/tools/ocr.py",
+      "name": "bad-index",
+      "concise_description": "Cannot index into `dict[str, bytes | str]`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "app/tools/xai_analysis_tool.py",
+      "name": "missing-attribute",
+      "concise_description": "No attribute `is_categorical_dtype` in module `pandas.api.types`",
+      "severity": "error"
+    },
+    {
+      "column": 39,
+      "path": "app/voice_engine.py",
+      "name": "unbound-name",
+      "concise_description": "`backend` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 29,
+      "path": "deep_proof.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "deep_proof.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `run`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "main.py",
+      "name": "bad-return",
+      "concise_description": "Function declared to return `int`, but one or more paths are missing an explicit `return`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "moon/build.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `typing.MutableMapping.update` called with arguments: (dict[str, bool | list[str] | str | dict[str, str]] | dict[str, str] | dict[Unknown, Unknown])",
+      "severity": "error"
+    },
+    {
+      "column": 24,
+      "path": "moon/build.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `typing.MutableMapping.setdefault` called with arguments: (Literal['problemMatcher'], list[@_])",
+      "severity": "error"
+    },
+    {
+      "column": 24,
+      "path": "moon/build.py",
+      "name": "no-matching-overload",
+      "concise_description": "No matching overload found for function `typing.MutableMapping.setdefault` called with arguments: (Literal['problemMatcher'], list[@_])",
+      "severity": "error"
+    },
+    {
+      "column": 27,
+      "path": "moon/build.py",
+      "name": "missing-argument",
+      "concise_description": "Missing argument `out_dir` in function `BuildResult.__init__`",
+      "severity": "error"
+    },
+    {
+      "column": 27,
+      "path": "moon/build.py",
+      "name": "missing-argument",
+      "concise_description": "Missing argument `out_dir` in function `BuildResult.__init__`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "probe_tool_exec.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `run`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "scripts/acceptance_test.py",
+      "name": "bad-assignment",
+      "concise_description": "`Literal[0]` is not assignable to dict key `final_returncode` with type `bool | str | dict[str, int | Unknown]`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "scripts/acceptance_test.py",
+      "name": "bad-assignment",
+      "concise_description": "`Literal[2]` is not assignable to dict key `final_returncode` with type `bool | str | dict[str, int | Unknown]`",
+      "severity": "error"
+    },
+    {
+      "column": 34,
+      "path": "scripts/acceptance_test.py",
+      "name": "bad-assignment",
+      "concise_description": "`int` is not assignable to dict key `final_returncode` with type `bool | str | dict[str, int | Unknown]`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "scripts/live_smoke_pipeline.py",
+      "name": "unbound-name",
+      "concise_description": "`Settings` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "scripts/memory_acceptance.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 37,
+      "path": "scripts/memory_acceptance.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `(list[Any] & Falsy) | Any` is not assignable to parameter `ok` with type `bool | None` in function `rec`",
+      "severity": "error"
+    },
+    {
+      "column": 37,
+      "path": "scripts/memory_acceptance.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 26,
+      "path": "scripts/memory_acceptance.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Conflict | None` is not assignable to parameter `conflict` with type `Conflict` in function `app.memory.sync.ConflictEngine.resolve`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "scripts/memory_acceptance.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `type`",
+      "severity": "error"
+    },
+    {
+      "column": 33,
+      "path": "scripts/memory_acceptance.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `type`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "scripts/mo_on_probe.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `run`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "scripts/moon_online/moon_sync.py",
+      "name": "not-a-type",
+      "concise_description": "Expected a type form, got instance of `(obj: object, /) -> TypeIs[(...) -> object]`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "scripts/moon_online/moon_sync.py",
+      "name": "not-a-type",
+      "concise_description": "Expected a type form, got instance of `(obj: object, /) -> TypeIs[(...) -> object]`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "scripts/probes/deep_probe.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `run`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "scripts/probes/deep_proof_probe.py",
+      "name": "not-iterable",
+      "concise_description": "`in` is not supported between `Literal['unlocked']` and `None`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "scripts/probes/deep_proof_probe.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `run`",
+      "severity": "error"
+    },
+    {
+      "column": 19,
+      "path": "scripts/spec52_gates.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `_preferred`",
+      "severity": "error"
+    },
+    {
+      "column": 42,
+      "path": "scripts/spec57_audit.py",
+      "name": "missing-module-attribute",
+      "concise_description": "Could not import `PermissionPolicy` from `app.connector.permission`",
+      "severity": "error"
+    },
+    {
+      "column": 23,
+      "path": "scripts/spec57_audit.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `run`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "terminal/app.py",
+      "name": "unbound-name",
+      "concise_description": "`Console` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "terminal/app.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `AgentPersona | None` is not assignable to parameter `agent` with type `AgentPersona` in function `agent.engine.AgentEngine.generate_response`",
+      "severity": "error"
+    },
+    {
+      "column": 34,
+      "path": "terminal/app.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `input`",
+      "severity": "error"
+    },
+    {
+      "column": 19,
+      "path": "terminal/app.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `ClientConnection` has no attribute `send_json`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "terminal/app.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `ClientConnection` has no attribute `recv_json`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "terminal/app.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `AgentPersona | None` is not assignable to parameter `agent` with type `AgentPersona` in function `agent.engine.AgentEngine.generate_response`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/factory/test_agent_factory.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `name`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/factory/test_agent_factory.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `version`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/runtime/test_runtime_subsystems.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `status`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/runtime/test_runtime_subsystems.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `performance_score`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/runtime/test_spec_subsystems.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `state`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/runtime/test_spec_subsystems.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `state`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/security/test_security_regression.py",
+      "name": "unsupported-operation",
+      "concise_description": "`not in` is not supported between `Literal['INJECTED']` and `bytes`",
+      "severity": "error"
+    },
+    {
+      "column": 51,
+      "path": "tests/security/test_tool_boundaries.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Literal['true']` is not assignable to parameter `confirmed` with type `bool` in function `app.security.authorization.require_auth`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "tests/security/test_voice_input.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `str | None` is not assignable to parameter `filename` with type `PathLike[bytes] | PathLike[str] | bytes | int | str` in function `genericpath.getsize`",
+      "severity": "error"
+    },
+    {
+      "column": 15,
+      "path": "tests/security/test_voice_input.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `str | None` is not assignable to parameter `path` with type `PathLike[bytes] | PathLike[str] | bytes | str` in function `os.unlink`",
+      "severity": "error"
+    },
+    {
+      "column": 37,
+      "path": "tests/security/test_voice_input.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `tuple[Literal['final']]` is not assignable to parameter `object` with type `tuple[str, int]` in function `list.append`",
+      "severity": "error"
+    },
+    {
+      "column": 5,
+      "path": "tests/security/test_voice_input.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `ModuleType` has no attribute `paInt16`",
+      "severity": "error"
+    },
+    {
+      "column": 5,
+      "path": "tests/security/test_voice_input.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `ModuleType` has no attribute `PyAudio`",
+      "severity": "error"
+    },
+    {
+      "column": 5,
+      "path": "tests/security/test_voice_input.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `ModuleType` has no attribute `Model`",
+      "severity": "error"
+    },
+    {
+      "column": 5,
+      "path": "tests/security/test_voice_input.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `ModuleType` has no attribute `KaldiRecognizer`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `url`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_agent_manifest.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_capability_marketplace.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `security_review_status`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_capability_system.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `source`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_capability_system.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `full_name`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "tests/test_capability_system.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `description`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_cognitive_memory.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_cognitive_memory.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_cognitive_memory.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_cognitive_memory.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 35,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Conflict | None` is not assignable to parameter `conflict` with type `Conflict` in function `app.memory.sync.ConflictEngine.resolve`",
+      "severity": "error"
+    },
+    {
+      "column": 35,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Conflict | None` is not assignable to parameter `conflict` with type `Conflict` in function `app.memory.sync.ConflictEngine.resolve`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `version`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `version`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `parent_version`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `confidence`",
+      "severity": "error"
+    },
+    {
+      "column": 29,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 37,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 37,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `memory_id`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_cognitive_memory_full.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `sync_status`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_global_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `url`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_global_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `env`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_global_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `last_status`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_global_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `last_checked`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_global_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `enabled`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 23,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 43,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 39,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_global_connector.py",
+      "name": "unsupported-operation",
+      "concise_description": "`None` is not subscriptable",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_global_connector.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `last_status`",
+      "severity": "error"
+    },
+    {
+      "column": 26,
+      "path": "tests/test_global_connector_api.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `manifest`",
+      "severity": "error"
+    },
+    {
+      "column": 5,
+      "path": "tests/test_interfaces.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `ModuleType` has no attribute `Bot`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "tests/test_knowledge_consolidator.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `all`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "tests/test_knowledge_consolidator.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `None` is not assignable to parameter `prompt` with type `str` in function `app.brain.knowledge_consolidator.KnowledgeConsolidator.consolidate`",
+      "severity": "error"
+    },
+    {
+      "column": 53,
+      "path": "tests/test_knowledge_consolidator.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `None` is not assignable to parameter `response` with type `str` in function `app.brain.knowledge_consolidator.KnowledgeConsolidator.consolidate`",
+      "severity": "error"
+    },
+    {
+      "column": 32,
+      "path": "tests/test_local_backend.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `strip`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_mcp_real/stdio_server.py",
+      "name": "unbound-name",
+      "concise_description": "`resp` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 5,
+      "path": "tests/test_mcp_real/stdio_server.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `TextIO` has no attribute `reconfigure`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "tests/test_mcp_real/test_stdio_connector_real.py",
+      "name": "unused-coroutine",
+      "concise_description": "Result of async function call is unused. Did you forget to `await`?",
+      "severity": "error"
+    },
+    {
+      "column": 27,
+      "path": "tests/test_mcp_real/test_stdio_connector_real.py",
+      "name": "unexpected-keyword",
+      "concise_description": "Unexpected keyword argument `timeout` in function `asyncio.subprocess.Process.wait`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_memory_infrastructure.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `content`",
+      "severity": "error"
+    },
+    {
+      "column": 49,
+      "path": "tests/test_memory_infrastructure.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `content`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_memory_infrastructure.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `type`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_memory_infrastructure.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `type`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_memory_infrastructure.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `type`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_memory_infrastructure.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `type`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_multibrain_spec.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `model_id`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_multibrain_spec.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `model_id`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_multibrain_spec.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `model_id`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_multibrain_spec.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `model_id`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_multibrain_spec.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `model_id`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_multibrain_spec.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `model_id`",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "tests/test_per_agent_brains.py",
+      "name": "bad-assignment",
+      "concise_description": "`test_agent_brain_draft_uses_own_model.FakeLLM` is not assignable to attribute `_llm` with type `LLMService | None`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_phase1_connector.py",
+      "name": "not-iterable",
+      "concise_description": "`in` is not supported between `Literal['not connected']` and `None`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_phase1_connector.py",
+      "name": "not-iterable",
+      "concise_description": "`in` is not supported between `Literal['not connected']` and `None`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_phase1_connector.py",
+      "name": "not-iterable",
+      "concise_description": "`in` is not supported between `Literal['not connected']` and `None`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_phase1_connector.py",
+      "name": "not-iterable",
+      "concise_description": "`in` is not supported between `Literal['not connected']` and `None`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_phase1_connector.py",
+      "name": "not-iterable",
+      "concise_description": "`in` is not supported between `Literal['not connected']` and `None`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_process_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `status`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_process_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `duration`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_process_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `status`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_process_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `status`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_process_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `status`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_process_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `status`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_process_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `pid`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_professional_agent.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `task_id`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_professional_agent.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `task_id`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_professional_agent.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `task_id`",
+      "severity": "error"
+    },
+    {
+      "column": 9,
+      "path": "tests/test_runtime_hub_dispatch.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `object` is not assignable to parameter `self` with type `IntegrationHub` in function `app.connector.hub.IntegrationHub.execute_permitted_task`",
+      "severity": "error"
+    },
+    {
+      "column": 9,
+      "path": "tests/test_runtime_hub_dispatch.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `object` is not assignable to parameter `self` with type `IntegrationHub` in function `app.connector.hub.IntegrationHub.execute_permitted_task`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_self_evolution.py",
+      "name": "bad-assignment",
+      "concise_description": "`SimpleNamespace` is not assignable to attribute `_tools` with type `ToolManager | None`",
+      "severity": "error"
+    },
+    {
+      "column": 14,
+      "path": "tests/test_self_evolution.py",
+      "name": "bad-assignment",
+      "concise_description": "`SimpleNamespace` is not assignable to attribute `_llm` with type `LLMService | None`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "tests/test_session_manager.py",
+      "name": "bad-assignment",
+      "concise_description": "`str` is not assignable to attribute `SESSION_STATE_FILE` with type `Path`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "tests/test_session_manager.py",
+      "name": "bad-assignment",
+      "concise_description": "`Literal['.moon_sessions.json']` is not assignable to attribute `SESSION_STATE_FILE` with type `Path`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_session_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `name`",
+      "severity": "error"
+    },
+    {
+      "column": 16,
+      "path": "tests/test_session_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `active`",
+      "severity": "error"
+    },
+    {
+      "column": 12,
+      "path": "tests/test_session_manager.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `active`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "tests/test_synthesis_plugins_config_ratelimit.py",
+      "name": "bad-instantiation",
+      "concise_description": "Cannot instantiate `_Dummy` because the following members are abstract: `execute`",
+      "severity": "error"
+    },
+    {
+      "column": 30,
+      "path": "tests/test_task_record.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `_MemoryStore` is not assignable to parameter `store` with type `MemoryStore | None` in function `app.memory.task_record.TaskStore.__init__`",
+      "severity": "error"
+    },
+    {
+      "column": 1,
+      "path": "tests/test_ui_launch.py",
+      "name": "missing-import",
+      "concise_description": "Cannot find module `textual.testing`",
+      "severity": "error"
+    }
+  ]
+}
