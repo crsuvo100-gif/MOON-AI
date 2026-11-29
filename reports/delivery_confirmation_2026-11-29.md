@@ -71,3 +71,11 @@
   writes `reports/moon_ai_function_inventory.json` (500 modules, 932 classes,
   4,800 functions/methods) and `docs/PROGRAM_REFERENCE.md`; linked from README and
   `scripts/README.md`. Regenerate with `python3 scripts/generate_program_inventory.py`.
+- `make verify-full` after the fix → exit 0, `SUMMARY: 21/21 checks passed`.
+- Fresh GitHub proof at `75e683c`: cloned `git@github.com:crsuvo100-gif/MOON-AI.git`,
+  confirmed both DB files were absent before setup, then ran
+  `python3 scripts/setup_repo.py --yes --no-clone --venv-name .venv --extras ''`.
+  Setup exited 0, both DB files existed afterwards, `moon doctor` printed
+  `[PASS] db:... exists` twice and `RESULT: PASS`, `.venv/bin/moon version` printed
+  `moon-ai-agent 0.1.0`, and the clone stayed clean (`## main...origin/main`).
+- Branch checks for `75e683c`: `typecheck` and `build` both `success/completed`.
