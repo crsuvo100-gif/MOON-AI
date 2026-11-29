@@ -1,5 +1,8 @@
-import sys, asyncio
-sys.path.insert(0, '/home/meow/Projects/MOON')
+import sys
+import asyncio
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from app.config.settings import get_settings
 from app.brain.orchestrator import Orchestrator
 

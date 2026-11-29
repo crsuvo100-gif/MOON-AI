@@ -13,6 +13,7 @@ Exit code 0 only when ALL checks pass, else 1 with a failed list.
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -144,8 +145,6 @@ def main() -> int:
     check(".vscode/extensions.json", ext.is_file())
     if ext.is_file():
         try:
-            import json
-
             data = json.loads(ext.read_text())
             n = (len(data.get("recommendations", [])) + len(data.get("languages", [])))
             check("VS Code: 8 recommended extensions",
@@ -157,8 +156,6 @@ def main() -> int:
     check(".vscode/settings.json", st.is_file())
     if st.is_file():
         try:
-            import json
-
             s = json.loads(st.read_text())
             has_py = "python" in str(s) and "defaultInterpreterPath" in str(s)
             check("VS Code: Python interpreter wired (.venv/bin/python)", has_py)
@@ -169,13 +166,11 @@ def main() -> int:
     check(".vscode/tasks.json", tsk.is_file())
     if tsk.is_file():
         try:
-            import json
-
             t = json.loads(tsk.read_text())
             labels = [x.get("label", "") for x in t.get("tasks", [])]
-            low = [l.lower() for l in labels]
+            low = [label.lower() for label in labels]
             check("VS Code: task templates (verify/build/test/hermes)",
-                  all(any(k in l for l in low) for k in ("verify", "build", "test", "hermes")),
+                  all(any(k in label for label in low) for k in ("verify", "build", "test", "hermes")),
                   ", ".join(labels))
         except Exception:  # noqa: BLE001
             check("tasks.json parse", False)

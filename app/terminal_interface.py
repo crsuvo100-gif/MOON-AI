@@ -21,20 +21,22 @@ import os
 import shlex
 import subprocess
 import time
+from collections import deque
+from pathlib import Path
 from collections.abc import Iterable
 from dataclasses import dataclass
 from importlib.resources import files
 from typing import Any
 
-_START_TIME = time.time()
-from collections import deque
-from pathlib import Path
-
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware as _CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from app.brain.orchestrator import Task
+from app.config.settings import get_settings as _get_settings
+
+_START_TIME = time.time()
 
 SETTINGS_JSON = None  # web/ removed; settings persistence removed with it
 
@@ -54,10 +56,6 @@ def _load_settings() -> dict:
 app = FastAPI(title="MOON-AI Terminal", version="1.0.0")
 
 # CORS middleware — restrict to configured origins
-from fastapi.middleware.cors import CORSMiddleware as _CORSMiddleware
-
-from app.config.settings import get_settings as _get_settings
-
 app.add_middleware(
     _CORSMiddleware,
     allow_origins=_get_settings().cors_origins_list,
@@ -1846,11 +1844,10 @@ async def ws_endpoint(ws: WebSocket):
                 # MOON-AI is always unlocked (lock mode removed). observe() is a
                 # no-op and orch._lock.locked is always False, so we skip the
                 # locked-branch entirely and run the real brain on every message.
-                unlock_notice = None
                 try:
-                    unlock_notice = orch._lock.observe(text)
+                    orch._lock.observe(text)
                 except Exception:
-                    unlock_notice = None
+                    pass
                 await send(type="assistant_start")
                 t0 = time.time()
                 # Always unlocked — run the real brain on the text.
@@ -1961,7 +1958,6 @@ async def ws_endpoint(ws: WebSocket):
                     return
                 _stop_requested = False
                 await send(type="assistant_start")
-                from app.models.task import Task
                 task = Task.create(data.get("command") or "", agent_name="auto")
                 t0 = time.time()
                 try:
@@ -2194,7 +2190,9 @@ async def ws_endpoint(ws: WebSocket):
                     parts = payload.split(None, 1)
                     cmd = parts[0].lower() if parts else ""
                     arg = parts[1].strip() if len(parts) > 1 else ""
-                    f = AgentFactory(); st = AgentStore(); ss = SkillSystem()
+                    f = AgentFactory()
+                    st = AgentStore()
+                    ss = SkillSystem()
                     if action == "agents":
                         if cmd in ("list", "ls", ""):
                             ags = f.list_agents()
@@ -2299,7 +2297,8 @@ async def ws_endpoint(ws: WebSocket):
                     parts = payload.split(None, 1)
                     cmd = parts[0].lower() if parts else "status"
                     arg = parts[1].strip() if len(parts) > 1 else ""
-                    f = AgentFactory(); lc = AgentLifecycle()
+                    f = AgentFactory()
+                    lc = AgentLifecycle()
                     if cmd == "create":
                         if not arg:
                             out = "[factory] usage: factory create \"<capability>\""

@@ -21,9 +21,7 @@ explicit operator confirmation or an allowlist.
 
 from __future__ import annotations
 
-import os
 import re
-import socket
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -459,7 +457,6 @@ async def preflight_then_execute(
     inspect/validate -> preflight -> execute -> verify.
     """
     adapter = adapter or get_computer_use_adapter(permissions)
-    parsed = parse_target(target)
     preflight = await adapter.preflight_action(action, target, confirmed=confirmed)
     if not preflight.allowed:
         return preflight, ActionResult(success=False, action=action, target=target, error=preflight.reason), VerificationResult(verified=False, evidence=preflight.reason)
