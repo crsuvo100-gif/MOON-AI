@@ -39,6 +39,10 @@ The bootstrap creates `.venv`, installs MOON-AI, copies `.env.example` to `.env`
 only when `.env` is absent, and runs `moon doctor`. Full guide:
 [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
+For a complete AST-generated map of every class and function, see
+[docs/PROGRAM_REFERENCE.md](docs/PROGRAM_REFERENCE.md) and
+`reports/moon_ai_function_inventory.json`.
+
 ### Starting the terminal interface
 
 The following commands launch the brain-connected terminal REPL:

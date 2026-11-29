@@ -261,11 +261,23 @@ def _cmd_doctor() -> int:
         add(f"dir:{d}", p.is_dir(), "exists" if p.is_dir() else "could not be created",
             warn=not p.is_dir())
 
-    # 6. Databases
+    # 6. Databases — initialize them through the real store classes so `doctor`
+    #    leaves the installation in the state it reports as healthy, instead of
+    #    warning about files that were only created on first real use.
+    init_error = ""
+    try:
+        from app.agent_factory.store import AgentStore
+        from app.execution import ExecutionManager
+
+        AgentStore(Path("data/agents/agent_factory.db"))
+        ExecutionManager(Path("data/executions.db"))
+    except Exception as exc:  # noqa: BLE001
+        init_error = f" (initialization failed: {exc})"
+
     for db in ("data/agents/agent_factory.db", "data/executions.db"):
         p = Path(db)
-        add(f"db:{db}", p.is_file(), "exists" if p.is_file() else "not created yet (will be on first run)",
-            warn=not p.is_file())
+        detail = "exists" if p.is_file() else f"not created yet{init_error}"
+        add(f"db:{db}", p.is_file(), detail, warn=not p.is_file())
 
     # 7. Model runtime (Ollama reachability, optional)
     import urllib.request

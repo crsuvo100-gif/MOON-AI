@@ -10,5 +10,6 @@ Utility & maintenance scripts for MOON-AI:
 - **.scan_imports.py** — dependency scanner
 - **example.py**, **script.py** — usage examples
 - **gen_model_registry.py** — model registry generator
+- **generate_program_inventory.py** — writes the full class/function map to `reports/moon_ai_function_inventory.json` and `docs/PROGRAM_REFERENCE.md`
 
 Each script is self-contained and documented inline.

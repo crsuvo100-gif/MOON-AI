@@ -52,3 +52,22 @@
 - Post-change `make verify-full` → exit 0 with `SUMMARY: 21/21 checks passed`; `python3 -m py_compile`, `bash -n`, and focused pytest on the new bootstrap test all passed.
 - Fresh GitHub proof: cloned `git@github.com:crsuvo100-gif/MOON-AI.git` at `18e8a8e` into a clean scratch directory, ran `python3 scripts/setup_repo.py --yes --no-clone --venv-name .venv --extras ''`, and got exit 0. It created `.venv`, installed `moon-ai-agent 0.1.0` editable from the clone, seeded `.env` from the example, and `moon doctor` reported `WARN (2 warnings, 0 failed)` (only first-run DB files absent). `.venv/bin/moon version` printed `moon-ai-agent 0.1.0` and the clone stayed clean (`git status --short --branch` = `## main...origin/main`).
 - Branch checks for `18e8a8e`: `typecheck` and `build` both `success/completed`.
+
+## First-run database warnings — resolved
+
+- Root cause: `main._cmd_doctor` only did `Path.is_file()` checks; it never created
+  `data/agents/agent_factory.db` or `data/executions.db`. Those SQLite files are
+  generated state created lazily by `AgentStore._ensure_schema()` and
+  `ExecutionManager._init_db()`, so a fresh clone legitimately had neither file.
+- Fix: `main._cmd_doctor` now constructs `AgentStore(Path("data/agents/agent_factory.db"))`
+  and `ExecutionManager(Path("data/executions.db"))` before reporting, so the doctor
+  leaves the installation in the state it reports as healthy. Runtime DB files remain
+  gitignored and are never committed.
+- Added `tests/test_doctor_databases.py`: in a clean temporary checkout the doctor
+  creates both databases, reports `[PASS] ... exists`, no longer prints
+  `not created yet`, and returns 0. Focused pytest → 3 passed (including the two
+  setup-bootstrap tests).
+- Added a reproducible whole-program map: `scripts/generate_program_inventory.py`
+  writes `reports/moon_ai_function_inventory.json` (500 modules, 932 classes,
+  4,800 functions/methods) and `docs/PROGRAM_REFERENCE.md`; linked from README and
+  `scripts/README.md`. Regenerate with `python3 scripts/generate_program_inventory.py`.
