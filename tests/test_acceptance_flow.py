@@ -39,6 +39,8 @@ def test_acceptance_flow(repo_copy):
         # Fallback to nested layout where the package resides in a 'MOON-AI' subdirectory.
         script = repo_copy / "MOON-AI" / "scripts" / "acceptance_test.py"
     script.chmod(0o755)
-    result = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+    result = subprocess.run(
+        [sys.executable, str(script)], capture_output=True, text=True, cwd=repo_copy
+    )
     assert result.returncode == 0, f"Non-zero exit: {result.returncode}\n{result.stderr}"
     assert "Summar" in result.stdout or "All tests passed" in result.stdout, "No summary report found"
