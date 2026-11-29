@@ -27,12 +27,15 @@ def install_requirements() -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, "-m", "pip", "install", "-r", str(req_file)], capture_output=True, text=True)
 
 def main():
-    print(f"Scanning project at {Path.cwd()}")
+    # Keep generated reports deterministic: avoid embedding an absolute path that
+    # changes between developer machines, CI runners, and fresh clones.
+    scan_label = "Scanning project at ."
+    print(scan_label)
     print("Starting local session (placeholder)…")
     result = run_pytest()
     print(result.stdout)
     report = {
-        "scan": f"Scanning project at {Path.cwd()}",
+        "scan": scan_label,
         "first_run": {
             "returncode": result.returncode,
             "stdout": result.stdout,
