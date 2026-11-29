@@ -1,6 +1,7 @@
 name: Pyrefly Type Check
 
 on:
+  push:
   pull_request:
     branches: [main]
 
