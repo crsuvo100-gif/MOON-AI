@@ -38419,7 +38419,7 @@
           "name": "_doc",
           "qualname": "_doc",
           "line": 34,
-          "signature": "def _doc(node: ast.AST) -> str:",
+          "signature": "def _doc(node: Any) -> str:",
           "doc": ""
         },
         {
