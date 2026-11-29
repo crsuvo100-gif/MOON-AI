@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -178,7 +178,13 @@ class Settings(BaseSettings):
     # The `tunnel` launcher mode generates/uses this so remote exposure is never open.
     terminal_access_token: str = Field(
         default="",
-        description="Token for MOON-AI_TERMINAL_TOKEN. When set, the Terminal requires Bearer auth.",
+        validation_alias=AliasChoices(
+            "MOON_TERMINAL_TOKEN",          # canonical, documented in .env.example
+            "MOON-AI_TERMINAL_TOKEN",       # legacy tunnel launcher name
+            "TERMINAL_ACCESS_TOKEN",        # raw pydantic field name
+            "terminal_access_token",
+        ),
+        description="Token for MOON_TERMINAL_TOKEN. When set, the Terminal requires Bearer auth.",
     )
 
     # Per-agent models: each agent can pull/install and run on its OWN model

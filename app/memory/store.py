@@ -14,6 +14,7 @@ import os
 import sqlite3
 import threading
 import time
+import weakref
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,17 @@ logger = logging.getLogger(__name__)
 DEFAULT_MEMORY_DIR = Path(os.environ.get("MOON-AI_MEMORY_PATH", "") or (Path.home() / ".moon" / "memory"))
 
 SCHEMA_VERSION = 1
+
+
+def _close_connections(conns: dict[str, sqlite3.Connection]) -> None:
+    """Close every SQLite handle (used by both close() and the GC finalizer)."""
+    for conn in conns.values():
+        try:
+            conn.commit()
+            conn.close()
+        except Exception:  # noqa: BLE001
+            pass
+
 
 def default_db_path(memory_type: str | None = None) -> Path:
     """Return the default SQLite database path.
@@ -177,6 +189,9 @@ class LocalMemoryStore(MemoryStore):
                 self._migrate_conn(conn)
         # Store the latest schema version for health reporting.
         self._schema_version = SCHEMA_VERSION
+        # Ensure handles are closed even if callers forget close() (the source
+        # of intermittent ResourceWarning: unclosed SQLite connection).
+        self._finalizer = weakref.finalize(self, _close_connections, self._conns)
 
     # ------------------------------------------------------------------
     # Connection helpers
@@ -535,12 +550,9 @@ class LocalMemoryStore(MemoryStore):
             return {"store": self.name, "online": False, "error": str(exc)}
 
     def close(self) -> None:
-        for conn in self._conns.values():
-            try:
-                conn.commit()
-                conn.close()
-            except Exception:  # noqa: BLE001
-                pass
+        finalizer = getattr(self, "_finalizer", None)
+        if finalizer is not None:
+            finalizer()
 
     def purge_expired(self) -> dict[str, int]:
         """Delete or archive records that exceed their layer's retention policy.

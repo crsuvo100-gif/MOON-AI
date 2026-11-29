@@ -22,4 +22,6 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 8777
 
 # `pip install -e .` installs into the system interpreter (no .venv in image).
-CMD ["python", "main.py", "terminal"]
+# The interactive REPL has no listening socket; serve the FastAPI app instead
+# so the published port and the container healthcheck actually work.
+CMD ["python", "-m", "uvicorn", "app.terminal_interface:app", "--host", "0.0.0.0", "--port", "8777"]

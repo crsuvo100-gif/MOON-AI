@@ -248,10 +248,17 @@ def _cmd_doctor() -> int:
         warn=not env_path.is_file())
     add(".env.example present", env_example.is_file(), "template exists")
 
-    # 5. Required runtime directories (recreated on first run -> WARN if missing)
+    # 5. Required runtime directories (create them here so `doctor` leaves the
+    #    installation in the state it reports as healthy, instead of warning
+    #    about directories the app will only create on first real use).
     for d in ("data", "data/agents", "data/memory", "data/knowledge", "app/logs"):
         p = Path(d)
-        add(f"dir:{d}", p.is_dir(), "exists" if p.is_dir() else "missing (recreated on first run)",
+        if not p.is_dir():
+            try:
+                p.mkdir(parents=True, exist_ok=True)
+            except OSError:
+                pass
+        add(f"dir:{d}", p.is_dir(), "exists" if p.is_dir() else "could not be created",
             warn=not p.is_dir())
 
     # 6. Databases

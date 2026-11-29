@@ -1,0 +1,50 @@
+# MOON-AI — Current Project Status
+
+**Verified:** 2026-11-28 · **Branch:** `main` · **HEAD at audit:** `7e8a8f2`
+**Canonical root:** `/home/meow/Projects/MOON-AI` (the older `/home/meow/Projects/MOON`
+path in historical documents no longer exists).
+
+This file supersedes stale path/branch/test-count claims in `gap_analysis.md`,
+`DISCOVERY_REPORT.md` and the dated reports under `docs/` and `reports/`.
+
+## Measured facts
+
+| Item | Measured value |
+| --- | --- |
+| Python | 3.14.10 (repo `.venv`) |
+| Test suite | 1051 collected: **1050 passed, 1 skipped** (exit 0) |
+| OpenAPI | 94 operations, 94 unique operation IDs, 0 duplicates |
+| `python -m moon doctor` | **16 PASS / 0 WARN / 0 FAIL**, RESULT: PASS |
+| Agents / tools | 41 agents, 41 tools registered |
+| Model runtime | Ollama reachable at `127.0.0.1:11434`, 4 models ready |
+| Secrets | No live credentials found in tracked text; matches were placeholders/test fixtures |
+
+## Functional inventory
+
+Working and verified: CLI (`run`, `doctor`, `status`, `backup`, `restore`, `models`),
+41 agents + 41 tools, orchestrator, memory API, WS/REST terminal, CYCLONE proxy,
+application interface, auth middleware, SQLite persistence, full pytest suite.
+
+Not verified in this pass: live browser HUD, Telegram bridge, ACP bridge, cloud
+provider integrations, clean-wheel install, systemd units (historically pointed
+at the removed `/home/meow/Projects/MOON` path — see `reports/run_report_2026-11-28.md`).
+
+## Security posture
+
+Auth is intentionally OFF by default for local use. Token gate is enabled by
+setting `MOON_TERMINAL_TOKEN` (legacy aliases `MOON-AI_TERMINAL_TOKEN` and
+`TERMINAL_ACCESS_TOKEN` are still accepted). CORS defaults to `http://127.0.0.1:8777`.
+Command-execution surfaces are behind the same token gate.
+
+## Stage B fixes applied
+
+| ID | Fix |
+| --- | --- |
+| D-01 | Documented env var now actually enables the terminal token gate (aliases + resolver). |
+| D-02 | Docker CMD serves the API on `0.0.0.0:8777`; compose volumes, Ollama env and liveness healthcheck corrected. |
+| D-03 | Unique OpenAPI operation IDs for all `/api/*` and `/moon/*` proxy methods. |
+| D-04 | Duplicate/conflicting dependency bounds removed from `requirements.txt`. |
+| D-05 | This status file + `TEST_REPORT.md` provide an authoritative, measured snapshot. |
+| D-06 | `doctor` creates missing runtime dirs; SQLite connections closed via finalizer. |
+
+See `TEST_REPORT.md` for exact commands and evidence.

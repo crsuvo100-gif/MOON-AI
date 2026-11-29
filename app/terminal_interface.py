@@ -134,16 +134,38 @@ async def hud_catch(ext: str):
     return await ui_hud()
 
 # --- Remote-access authorization gate ----------------------------------------
-# When MOON-AI_TERMINAL_TOKEN / settings.terminal_access_token is set, the Terminal
+# When MOON_TERMINAL_TOKEN (canonical) or MOON-AI_TERMINAL_TOKEN (legacy) is set, the Terminal
 # interface REQUIRES a matching `Authorization: Bearer <token>` on the WebSocket
 # and /status. This is the ONLY safe way to expose MOON-AI beyond loopback (pair with
 # a tunnel/relay). When unset, MOON-AI stays local-only (no token checked) -- her
 # default, safest posture.
+def _resolve_terminal_token() -> str:
+    """Resolve the Terminal bearer token from every supported source.
+
+    ``MOON_TERMINAL_TOKEN`` is the canonical, documented name (.env.example).
+    The older ``MOON-AI_TERMINAL_TOKEN`` and the raw pydantic field name are
+    still accepted so existing deployments do not lose their auth gate.
+    Explicit environment variables take precedence over a blank .env value,
+    but a value loaded through Settings (including from .env) wins when set.
+    """
+    values = []
+    try:
+        from app.config.settings import get_settings
+        values.append(get_settings().terminal_access_token)
+    except Exception:  # noqa: BLE001 - auth must never prevent startup
+        pass
+    for name in ("MOON_TERMINAL_TOKEN", "MOON-AI_TERMINAL_TOKEN", "TERMINAL_ACCESS_TOKEN"):
+        values.append(os.environ.get(name, ""))
+    for value in values:
+        if value and str(value).strip():
+            return str(value).strip()
+    return ""
+
+
 try:
-    from app.config.settings import get_settings
-    TERMINAL_TOKEN = get_settings().terminal_access_token.strip() or os.environ.get("MOON-AI_TERMINAL_TOKEN", "").strip()
+    TERMINAL_TOKEN = _resolve_terminal_token()
 except Exception:  # noqa: BLE001
-    TERMINAL_TOKEN = os.environ.get("MOON-AI_TERMINAL_TOKEN", "").strip()
+    TERMINAL_TOKEN = ""
 
 
 def _token_ok(ws_or_headers) -> bool:
@@ -907,6 +929,17 @@ async def api_voice_set(req: VoiceSetRequest, request: Request):
                              "message": "voice set" if ok else "unknown voice name"})
     except Exception as e:  # noqa: BLE001
         return JSONResponse({"ok": False, "error": str(e)}, status_code=500)
+
+
+@app.get("/health", include_in_schema=False)
+async def liveness_health():
+    """Cheap liveness probe for container orchestrators.
+
+    /api/health performs full subsystem diagnostics and can legitimately return
+    503 while the HTTP server itself is healthy; a container healthcheck must
+    not restart a running app because a backend dependency is down.
+    """
+    return {"status": "ok"}
 
 
 @app.get("/api/health")

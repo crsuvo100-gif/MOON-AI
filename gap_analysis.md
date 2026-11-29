@@ -1,5 +1,8 @@
 # MOON Gap Analysis
 
+> **Historical document.** Root/branch/inventory figures below are from an older
+> checkout. Authoritative current facts are in `PROJECT_STATUS.md` and `TEST_REPORT.md`.
+
 ## Phase 0 — DISCOVERY (COMPLETE)
 - Project root confirmed: /home/meow/Projects/MOON
 - Branch: feat/repl-version-command

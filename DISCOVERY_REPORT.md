@@ -1,4 +1,8 @@
 # 🔍 PROJECT DISCOVERY REPORT — MOON-AI-AGENT
+
+> **Historical document.** Paths and metrics below are from an older checkout.
+> Authoritative current facts are in `PROJECT_STATUS.md` and `TEST_REPORT.md`.
+
 **Generated:** 2026-10-27 02:05 (local) | **Project root:** /home/meow/Projects/MOON
 **Safety backup:** /home/meow/backup-20261027-020400.tar.gz (3.2G)
 

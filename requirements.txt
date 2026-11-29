@@ -33,14 +33,10 @@ PyYAML>=6.0
 pytest>=8.0
 pytest-asyncio>=0.23
 
-# Optional runtime extras (installed best-effort by install.sh;
-# MOON degrades gracefully when these are absent):
-#   asyncpg   -> PostgreSQL cloud memory store
-#   scipy     -> audio DSP utilities
-#   kokoro-onnx -> offline female voice engine
-#   langdetect -> multilingual TTS language auto-detect
-#   torch/torchaudio -> F5-TTS voice cloning (optional)
+# Optional runtime extras (voice cloning, cloud store, embeddings) are listed
+# in requirements-optional.txt and installed best-effort by install.sh.
+# Runtime extras imported directly by the app (ASGI helpers, WebSocket gate).
+# Keep a single, strongest bound per package: duplicate lower bounds elsewhere
+# in this file are silently ignored by pip and only confuse dependency audits.
 starlette>=0.27
-uvicorn[standard]>=0.27
 websockets>=10.0
-openai>=1.0

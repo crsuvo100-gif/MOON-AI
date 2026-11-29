@@ -8,14 +8,20 @@ services:
       - "8777:8777"
     environment:
       - MOON_PORT=8777
+      - OLLAMA_HOST=host.docker.internal:11434
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - MODEL_BASE_URL=http://host.docker.internal:11434/v1
       - PYTHONUNBUFFERED=1
+    # Required for host.docker.internal on Linux.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # data/ holds the agent DB and executions; memory/ lives at ~/.moon/memory.
     volumes:
-      - ./MOON_HOME:/app/MOON_HOME
-      - moon_memory:/app/memory
+      - ./data:/app/data
+      - moon_memory:/root/.moon/memory
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8777/api/health"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8777/health"]
       interval: 30s
       timeout: 5s
       retries: 3

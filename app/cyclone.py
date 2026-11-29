@@ -78,7 +78,10 @@ def get_cyclone_router() -> APIRouter:
     """Return a router that proxies CYCLONE's /api/* to the real Node.js server."""
     router = APIRouter()
 
-    @router.api_route("/api/{full_path:path}", methods=_ALLOWED_METHODS)
+    # One route per HTTP method: a single api_route with several methods makes
+    # FastAPI derive the SAME operation_id for every method of this catch-all
+    # path, producing duplicate-operation-id warnings and unusable generated
+    # clients. Explicit, unique ids keep the OpenAPI schema valid.
     async def _cyclone_api(request: Request, full_path: str):
         # full_path is the remainder after MOON-AI's "/cyclone/api" mount, e.g.
         # "health" from "/cyclone/api/health". Cyclone's own apiBase is /api, so
@@ -122,6 +125,14 @@ def get_cyclone_router() -> APIRouter:
             media_type=response.headers.get("content-type", "application/json"),
         )
 
+    for _method in _ALLOWED_METHODS:
+        router.add_api_route(
+            "/api/{full_path:path}",
+            _cyclone_api,
+            methods=[_method],
+            operation_id=f"cyclone_proxy_{_method.lower()}",
+        )
+
     return router
 
 
@@ -140,7 +151,7 @@ def get_moon_router() -> APIRouter:
     """
     router = APIRouter()
 
-    @router.api_route("/moon/{full_path:path}", methods=_ALLOWED_METHODS)
+    # See get_cyclone_router(): unique operation ids per HTTP method.
     async def _moon_api(request: Request, full_path: str):
         url = f"{_CYCLONE_BASE}/api/moon/{full_path}" if full_path else f"{_CYCLONE_BASE}/api/moon"
 
@@ -176,6 +187,14 @@ def get_moon_router() -> APIRouter:
             status_code=response.status_code,
             headers=response.headers,
             media_type=response.headers.get("content-type", "application/json"),
+        )
+
+    for _method in _ALLOWED_METHODS:
+        router.add_api_route(
+            "/moon/{full_path:path}",
+            _moon_api,
+            methods=[_method],
+            operation_id=f"moon_proxy_{_method.lower()}",
         )
 
     return router
