@@ -4,6 +4,7 @@
 [![Pyrefly](https://github.com/crsuvo100-gif/MOON-AI/actions/workflows/pyrefly-check.yml/badge.svg)](https://github.com/crsuvo100-gif/MOON-AI/actions/workflows/pyrefly-check.yml)
 [![Vercel](https://img.shields.io/github/deployments/crsuvo100-gif/MOON-AI/production?label=vercel)](https://github.com/crsuvo100-gif/MOON-AI/deployments)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![Release](https://img.shields.io/github/v/release/crsuvo100-gif/MOON-AI?label=release)](https://github.com/crsuvo100-gif/MOON-AI/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A self-hosted autonomous AI agent with its own "brain", connected per-agent

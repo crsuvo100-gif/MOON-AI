@@ -81,9 +81,15 @@ Record the final values:
 ```text
 TARGET_REPO=crsuvo100-gif/MOON-AI
 TARGET_BRANCH=main
-TARGET_COMMIT=<full SHA>
-TARGET_TREE=<tree SHA>
+TARGET_COMMIT=b124431d2613a95c37041d33b63710aeb77b37a4
+TARGET_TREE=7e8b9fee5ac95619cadfedf76ff689f0c055b4cd
+RELEASE_TAG=v0.1.2
+RELEASE_URL=https://github.com/crsuvo100-gif/MOON-AI/releases/tag/v0.1.2
 ```
+
+The values above record the `v0.1.2` release. After a later documentation-only
+commit, re-run `verify_release.py` and update this block only when cutting a new
+release tag.
 
 A release is complete only when every check above passes and the values are
 recorded in the release notes.
