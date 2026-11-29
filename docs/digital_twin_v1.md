@@ -53,7 +53,7 @@ Prepared: 2026-10-16 | Status: BASELINE COMPLETE (no changes made)
   requirements-optional.txt, Makefile, Dockerfile
 - .env                         : MOON_DATABASE_URL=postgresql://meow@localhost:5432/moon_memory
                                  MOON_MEMORY_PATH=/home/meow/.moon/memory
-- .env.example, .gitignore, .gitmodules (regexr submodule)
+- .env.example, .gitignore, scripts/setup_repo.py (cross-platform bootstrap; no git submodules used)
 - .github/workflows/           : CI pipelines
 - doc/                           : digital_twin_v1.md (baseline README, §0-13) +
                                  digital_twin_v1.docx (DOCX addendum — directive §70

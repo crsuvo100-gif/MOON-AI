@@ -36,3 +36,17 @@
 - `make verify-full` → full byte-compilation, full pytest suite, and 21/21 live smoke checks passed.
 - `ruff check`, `mypy app`, and `pyrefly check` → no errors (pyrefly only pre-existing non-blocking warnings).
 - No failing test was found; no new code fix was needed. The previously committed dependency and import fixes already cover the CI/Python-version gaps that could surface as test failures.
+
+## Fresh-machine installability (GitHub → any OS)
+
+- Added `scripts/setup_repo.py`, a single portable bootstrap for Linux, macOS and Windows:
+  - accepts `--yes`, `--repo-url`, `--ssh`, `--target`, `--no-clone`, `--python`, `--venv-name`, `--no-venv`, `--extras`, `--skip-doctor`, `--dry-run`;
+  - uses Python 3.10+ only and reuses the current checkout or clones the canonical repo;
+  - creates `.venv` unless disabled, installs the package with optional extras, seeds `.env` from `.env.example` only when `.env` is absent, and runs `moon doctor` non-fatally.
+- Rewrote `docs/INSTALLATION.md` with correct `MOON-AI.git` URLs, removed stale `setup_wizard.py` references, and added cross-platform commands.
+- Updated `README.md` quick-start, install, and recovery sections to use the bootstrap and avoid the old `cd MOON` / `setup_wizard.py` instructions.
+- Reworked `scripts/install.sh` to derive paths from its own location, use the active interpreter consistently, avoid hardcoded Python site-packages paths, never overwrite `.env`, and drop the removed wizard call.
+- Added `tests/test_setup_repo.py` covering portable options and a dry run; `pytest tests/test_setup_repo.py` → 2 passed.
+- Removed stale `.gitmodules` (two entries had no gitlink) and corrected the digital-twin doc that referenced it.
+- Dry-run proof from the checkout: `python3 scripts/setup_repo.py --yes --no-clone --skip-doctor --dry-run --extras hf,data` completed with exit 0 and printed the exact pip commands without changing files.
+- Post-change `make verify-full` → exit 0 with `SUMMARY: 21/21 checks passed`; `python3 -m py_compile`, `bash -n`, and focused pytest on the new bootstrap test all passed.

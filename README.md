@@ -22,6 +22,23 @@ conversation have not been verified.
 
 ## Quick start
 
+### Fresh machine (Linux, macOS, or Windows)
+
+```bash
+git clone https://github.com/crsuvo100-gif/MOON-AI.git
+cd MOON-AI
+
+# Linux / macOS
+python3 scripts/setup_repo.py --yes
+
+# Windows PowerShell instead:
+# py -3 scripts\setup_repo.py --yes
+```
+
+The bootstrap creates `.venv`, installs MOON-AI, copies `.env.example` to `.env`
+only when `.env` is absent, and runs `moon doctor`. Full guide:
+[docs/INSTALLATION.md](docs/INSTALLATION.md).
+
 ### Starting the terminal interface
 
 The following commands launch the brain-connected terminal REPL:
@@ -33,15 +50,15 @@ python -m moon terminal
 Running `python -m moon` without arguments launches the same REPL. To submit a
 single task instead, use `python -m moon run "Your task"`.
 
+Manual source setup (without the bootstrap):
 
 ```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env
-make serve          # interactive terminal REPL
-
-# Optional HTTP API and browser HUD:
-.venv/bin/python -m uvicorn app.terminal_interface:app --host 127.0.0.1 --port 8777
-# Open http://127.0.0.1:8777/ui
+python3 -m venv .venv
+source .venv/bin/activate              # Windows: .venv\Scripts\Activate.ps1
+python -m pip install -e .
+cp -n .env.example .env                # Windows: Copy-Item .env.example .env
+python -m moon doctor
+make serve            # interactive terminal REPL
 ```
 
 > ### GitHub login prompt when cloning? (read this)
@@ -110,12 +127,24 @@ MOON talks to an **OpenAI-compatible** endpoint. Options:
   in `.env` for the hosted fallback chain.
 
 ### Install (Python)
+
+Cross-platform bootstrap (recommended):
+
 ```bash
-git clone git@github.com:crsuvo100-gif/MOON-AI.git
-cd MOON
-python -m venv .venv && .venv/bin/pip install -e .
-cp .env.example .env          # then fill in secrets (NEVER commit .env)
-python -m moon install        # bootstrap venv + deps + (best-effort) models
+git clone https://github.com/crsuvo100-gif/MOON-AI.git
+cd MOON-AI
+python3 scripts/setup_repo.py --yes --no-clone   # Windows: py -3 scripts\setup_repo.py --yes --no-clone
+```
+
+Or manually:
+
+```bash
+git clone https://github.com/crsuvo100-gif/MOON-AI.git
+cd MOON-AI
+python3 -m venv .venv && .venv/bin/pip install -e .
+cp -n .env.example .env          # then fill in secrets (NEVER commit .env)
+python -m moon install           # bootstrap venv + deps + (best-effort) models
+python -m moon doctor            # verify the machine is ready
 ```
 
 ### Commands (all Python — `python -m moon <cmd>`)
@@ -143,11 +172,9 @@ merges the selected runtime paths and does not delete unrelated live files.
 
 ### Recovery workflow (clean compatible machine)
 ```bash
-git clone git@github.com:crsuvo100-gif/MOON-AI.git
-cd MOON
-python -m venv .venv && .venv/bin/pip install -e .
-cp .env.example .env            # supply real secrets
-python -m moon install          # venv + dependencies (+ local models if Ollama present)
+git clone https://github.com/crsuvo100-gif/MOON-AI.git
+cd MOON-AI
+python3 scripts/setup_repo.py --yes --no-clone  # Windows: py -3 scripts\setup_repo.py --yes --no-clone
 python -m moon doctor           # verify the machine is ready
 python -m moon                  # launch -> complete MOON (agents, tools, services, UI)
 ```

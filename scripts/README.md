@@ -2,8 +2,10 @@
 
 Utility & maintenance scripts for MOON-AI:
 
+- **setup_repo.py** — cross-platform fresh-machine bootstrap (Linux/macOS/Windows): clone if needed, create `.venv`, install the package, safely seed `.env`, run `moon doctor`.
+- **install.sh** — legacy Linux/macOS one-command installer (superseded by `setup_repo.py` for new machines).
 - **deploy.sh** — one-click deployment
-- **setup-cybersecurity-mode.sh** — toggle cybersecurity mode
+- **setup-cybersecurity-mode.sh** — enables cybersecurity-focused settings
 - **uninstall_moon.py** — safe uninstaller
 - **.scan_imports.py** — dependency scanner
 - **example.py**, **script.py** — usage examples
