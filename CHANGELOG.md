@@ -26,6 +26,10 @@ and this project claims adherence to [Semantic Versioning](https://semver.org/).
   `moon-terminal.service`, `moon-watchdog.service`, monitor units, etc.).
 
 ### Fixed
+- CYCLONE versions unified at `10.0.0`: stale `V8`/`V9`/`3.0.0` labels in
+  `apps/cyclone/server.js`, `apps/cyclone/package.json` and
+  `apps/cyclone/config.js` now match `/api/health` and the terminal UI;
+  `apps/cyclone/test.js` guards against the labels drifting again.
 - `scripts/install.sh` — corrected repo-root path handling for the editable
   install, the `moon` symlink, the moon-terminal symlink, and the health-check
   launcher (`python -m moon` instead of relying on cwd).

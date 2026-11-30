@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### CYCLONE version labels unified at 10.0.0 (verified)
+- `server.js` startup/persona/listen log, `package.json` description and
+  `config.js` no longer advertise stale `V8`/`V9`/`3.0.0` versions.
+- Added a regression check in `apps/cyclone/test.js`; CYCLONE suite now 18 PASS.
+- No behavior, API or architecture change; `pytest` = 1053 passed, 2 skipped.
+
 ### CYCLONE telemetry integrity (verified)
 - Added `GET /api/metrics` to `apps/cyclone/server.js`: real process RSS/heap/CPU, system memory, load average, event-loop lag and uptime only.
 - Replaced randomized browser telemetry with live `/api/metrics` samples, measured round-trip latency, real sparkline and explicit `—`/`OFFLINE` states.

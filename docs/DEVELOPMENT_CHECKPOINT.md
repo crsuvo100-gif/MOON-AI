@@ -7,7 +7,18 @@ Phase 20 — Final project-wide audit (in progress for this continuation). Earli
 - Repository root: `/home/meow/Projects/MOON-AI`; GitHub target: `crsuvo100-gif/MOON-AI`.
 - Python backend/agent stack (`app/`, `main.py`, REST API, memory, tools, skills) plus the real CYCLONE terminal at `apps/cyclone/` (Node.js, no npm dependencies; browser UI + local HTTP API on `127.0.0.1:8765`).
 - CYCLONE is not a duplicate: `apps/cyclone/server.js`, `app.js`, `index.html`, `styles.css`, `config.js`, `test.js`, `README.md` are the canonical terminal implementation. MOON bridge routes live under `/api/moon/*`.
-- Final verification after edits: `pytest` = 1053 passed, 1 skipped; `npm test --prefix apps/cyclone` = 17 PASS.
+- Final verification after edits: `pytest` = 1053 passed, 2 skipped; `npm test --prefix apps/cyclone` = 18 PASS.
+
+## Version-label consistency (resumed continuation)
+- The CYCLONE runtime advertised `10.0.0` via `/api/health`, `package.json` and
+  the terminal UI, but its startup/persona/listen log still said `V8`, the
+  package description said `V9`, and `config.js` said `3.0.0`.
+- Unified all labels at `10.0.0` in `apps/cyclone/server.js`,
+  `apps/cyclone/package.json` and `apps/cyclone/config.js`; added a regression
+  check in `apps/cyclone/test.js`. No behavior, API or architecture changed.
+- Re-verified: `node --check` on all three JS files, `git diff --check`,
+  `npm test --prefix apps/cyclone` (18 PASS), `pytest -q` (1053 passed,
+  2 skipped). CI run for the prior head `ad2d2c1` was green on both workflows.
 
 ## Deep audit result (this continuation)
 - Confirmed working: safe filesystem endpoints, approval-gated writes + rollback, persisted workflows/agent bindings without secret persistence, bounded source search, MOON bridge routes, UI shell and settings, package/build config.

@@ -86,8 +86,8 @@ async function ai(message,memory=[]) {
     finally{clearTimeout(timer);}
   }
   const q=prompt.toLowerCase();let reply;
-  if(/\b(hello|hi|hey)\b/.test(q))reply='CYCLONE V8 online. Local orchestration is ready. Configure CYCLONE_AI_API_KEY to enable remote model reasoning.';
-  else if(q.includes('who are you'))reply='I am CYCLONE V8, a modular AI terminal with project inspection, bounded file search, local memory, task staging and an optional server-side model connection.';
+  if(/\b(hello|hi|hey)\b/.test(q))reply='CYCLONE V10 online. Local orchestration is ready. Configure CYCLONE_AI_API_KEY to enable remote model reasoning.';
+  else if(q.includes('who are you'))reply='I am CYCLONE V10, a modular AI terminal with project inspection, bounded file search, local memory, task staging and an optional server-side model connection.';
   else if(q.includes('what can you do'))reply='I can help reason about requests, inspect files within this project, search source, track tasks and notes, and connect to a compatible AI provider when configured. Local mode is rule-based, not a full LLM.';
   else if(q.includes('status'))reply='Core online. Local orchestrator active. '+(process.env.CYCLONE_AI_API_KEY?'Remote provider configured.':'No remote provider configured; local fallback active.');
   else reply='Local core received: '+prompt+'\n\nFor full language-model reasoning, configure CYCLONE_AI_API_KEY and optionally CYCLONE_AI_BASE_URL / CYCLONE_AI_MODEL in the server environment. No secret is needed in the browser.';
@@ -168,5 +168,5 @@ const server=http.createServer(async(req,res)=>{
   if(!fs.existsSync(file)||!fs.statSync(file).isFile())return send(res,404,'Not found','text/plain; charset=utf-8');
   const ext=path.extname(file).toLowerCase();headers(res,mime[ext]||'application/octet-stream');res.statusCode=200;if(req.method==='HEAD')return res.end();fs.createReadStream(file).pipe(res);
 });
-server.listen(port,'127.0.0.1',()=>console.log(`CYCLONE V8 running at http://127.0.0.1:${port}`));
+server.listen(port,'127.0.0.1',()=>console.log(`CYCLONE V10 running at http://127.0.0.1:${port}`));
 server.on('clientError',(_err,socket)=>socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'));
