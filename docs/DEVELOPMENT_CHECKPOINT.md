@@ -61,4 +61,5 @@ Phase 20 — Final project-wide audit (in progress for this continuation). Earli
 ## Completion record
 - Committed as `d0bef61` and pushed to `origin/main` (`crsuvo100-gif/MOON-AI`).
 - GitHub Actions runs `46327759606` and `46327759598` completed with `success` for head `d0bef61b70dc1ebb9d4aa08d7633189f3e1d0a87`.
+- Version-label fix committed as `9de486d` and pushed to `origin/main`; GitHub Actions runs `46343254495` (MOON CI) and `46343254599` (Pyrefly Type Check) both completed with `success` for that head.
 - Re-run `npm test --prefix apps/cyclone` and `pytest` from a fresh clone when verifying installation on a new machine.
