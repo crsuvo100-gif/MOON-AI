@@ -20,6 +20,15 @@ Phase 20 — Final project-wide audit (in progress for this continuation). Earli
   `npm test --prefix apps/cyclone` (18 PASS), `pytest -q` (1053 passed,
   2 skipped). CI run for the prior head `ad2d2c1` was green on both workflows.
 
+## Final verification report (continuation)
+- Generated `docs/FINAL_VERIFICATION_2026_11_30.md` from direct evidence at head
+  `b4c772f`: 322/322 module imports, `compileall` exit 0, full pytest
+  1053 passed / 2 skipped, CYCLONE 18 PASS, both CI workflows green.
+- Corrected four stale absolute-path references to the pre-rename directory in
+  `docs/source/moon-online.md`, `docs/architecture/REORGANIZATION_MAP.md`,
+  `docs/HERMES_RULE.md` and `docs/TASK_TRACKER.md`.
+- No runtime, API, taxonomy or storage change; documentation only.
+
 ## Deep audit result (this continuation)
 - Confirmed working: safe filesystem endpoints, approval-gated writes + rollback, persisted workflows/agent bindings without secret persistence, bounded source search, MOON bridge routes, UI shell and settings, package/build config.
 - Gap found (classification B/C): CYCLONE telemetry used five `Math.random()` calls and hard-coded HTML/CSS values (`97.4%`, `68%`, `84%`, `42%`, `28 ms`, `6.8 GB`) despite README documenting "illustrative" visuals. This violated the active requirement "Never display fabricated system metrics."

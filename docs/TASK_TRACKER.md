@@ -28,7 +28,7 @@ Acceptance bar: launch-ready system with `make test` / `make build` passing
 14. Verify live: /api/health 11/11, /hud MOON-AI NEURAL CORE, /api/capabilities huggingface verified, /api/agents 41, /api/run, WS /ws + /ws/events on 127.0.0.1:8777.
 
 ### Done — Build project mode (this session)
-15. [DONE] Project task tracker saved into /home/meow/Projects/MOON/docs/TASK_TRACKER.md (governing file; Hermes Rule verbatim embedded).
+15. [DONE] Project task tracker saved into /home/meow/Projects/MOON-AI/docs/TASK_TRACKER.md (governing file; Hermes Rule verbatim embedded).
 16. [DONE] Build project mode STARTED from system terminal. `python -m moon` server running on 127.0.0.1:8777.
 17. [DONE] make test PASS: full suite exit 0, 0 failures. (Earlier transient failure caused by a docstring corruption in app/agents/advanced/state_manager.py — file confirmed clean and imports OK; then 98→full-suite green.)
 18. [DONE] make build PASS: editable wheel built, all deps installed (flask, flask-socketio, python-engineio, simple-websocket, socketio, werkzeug, wsproto, etc.).

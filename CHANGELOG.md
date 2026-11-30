@@ -25,6 +25,10 @@ and this project claims adherence to [Semantic Versioning](https://semver.org/).
 - `deploy/` — systemd service/timer units (`moon-hud.service`,
   `moon-terminal.service`, `moon-watchdog.service`, monitor units, etc.).
 
+### Documentation
+- Added `docs/FINAL_VERIFICATION_2026_11_30.md` with direct test/CI evidence at
+  the current head; corrected four stale repository path references in docs.
+
 ### Fixed
 - CYCLONE versions unified at `10.0.0`: stale `V8`/`V9`/`3.0.0` labels in
   `apps/cyclone/server.js`, `apps/cyclone/package.json` and

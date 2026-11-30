@@ -5,7 +5,7 @@ This document reflects the actual, verified repository layout in the current wor
 ## 1) Verified root layout
 
 ```text
-/home/meow/Projects/MOON/
+/home/meow/Projects/MOON-AI/
 ├── main.py                     # project entry point for CLI / installer / orchestration
 ├── pyproject.toml             # packaging metadata and Python project config
 ├── README.md                  # user-facing start-up and command docs

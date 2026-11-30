@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Final verification snapshot (2026-11-30)
+- Added `docs/FINAL_VERIFICATION_2026_11_30.md`: 322/322 module imports,
+  1053 passed / 2 skipped, CYCLONE 18 PASS, both CI workflows green at `b4c772f`.
+- Corrected four stale `/home/meow/Projects/MOON/` path references to the
+  current `MOON-AI` directory.
+
 ### CYCLONE version labels unified at 10.0.0 (verified)
 - `server.js` startup/persona/listen log, `package.json` description and
   `config.js` no longer advertise stale `V8`/`V9`/`3.0.0` versions.

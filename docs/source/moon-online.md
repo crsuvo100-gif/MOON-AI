@@ -102,7 +102,7 @@ compatibility_date = "2025-06-01"
 #### Step 5: Deploy Worker
 
 ```bash
-cd /home/meow/Projects/MOON/scripts/cloudflare_worker
+cd /home/meow/Projects/MOON-AI/scripts/cloudflare_worker
 wrangler deploy
 ```
 

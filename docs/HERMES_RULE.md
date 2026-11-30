@@ -61,7 +61,7 @@ never deleted, overwritten with a different schema, or migrated.
 Run:
 
 ```bash
-source /home/meow/Projects/MOON/.venv/bin/activate
+source /home/meow/Projects/MOON-AI/.venv/bin/activate
 python -m pytest tests/unit/test_hermes_rule.py -q
 python -m moon doctor
 ```
