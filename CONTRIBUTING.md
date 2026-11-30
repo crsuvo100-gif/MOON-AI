@@ -5,8 +5,8 @@ stepping on the project rules below.
 
 ## Rules for contributors
 
-1. **Save first.** Every task, work, and build is saved into the source folder
-   `/home/meow/Projects/MOON/` (or your local checkout) before any execution.
+1. **Save first.** Every task, work, and build is saved into your local checkout
+   of the repository before any execution.
 2. **Verify before you commit.** Run `make test` (or `pytest tests -q`). The
    CI suite must be green when you open a PR.
 3. **Nothing secret in Git.** `.env` is git-ignored and never committed.
@@ -18,13 +18,12 @@ stepping on the project rules below.
 ## Local workflow
 
 ```bash
-git clone git@github.com:crsuvo100-gif/MOON.git
-cd MOON
+git clone git@github.com:crsuvo100-gif/MOON-AI.git
+cd MOON-AI
 python -m venv .venv
 . .venv/bin/activate
 pip install -e .[runtime]
 cp .env.example .env          # supply real secrets; keep .env local
-make voice-install            # optional: espeak + sox (+ vosk for mic)
 make serve                    # Neural Brain Command Center
 ```
 
@@ -36,7 +35,7 @@ The `moon` console script is available after `pip install -e .`.
 - `pytest tests -q` — direct invocation with the project's options.
 - `pytest tests -q --tb=short` — full output with tracebacks.
 - Live-model tests are marked `@pytest.mark.live` and auto-skip when Ollama is
-  unreachable; CI (matrix `3.11`/`3.13`) runs them only when Ollama is up.
+  unreachable; CI runs on Python `3.10` (`.github/workflows/ci.yml`).
 
 ### Commit messages
 

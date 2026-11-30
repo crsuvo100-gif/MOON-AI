@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### CYCLONE telemetry integrity (verified)
+- Added `GET /api/metrics` to `apps/cyclone/server.js`: real process RSS/heap/CPU, system memory, load average, event-loop lag and uptime only.
+- Replaced randomized browser telemetry with live `/api/metrics` samples, measured round-trip latency, real sparkline and explicit `—`/`OFFLINE` states.
+- Added `metrics` terminal command; removed duplicate `health` command from the index.
+- Removed fabricated static UI values; neutral ring/meters until real data arrives.
+- Added regression tests: 17 PASS for CYCLONE (was 15). README and checkpoint updated.
+
 ### Added
 - 50+ specialist agents across 8 categories (cyber, research, coding, security, voice, admin, creative, monitor)
 - 120 tools across 3 tiers (core, professional, advanced)

@@ -29,7 +29,7 @@ Set `CYCLONE_AI_API_KEY`, and optionally `CYCLONE_AI_BASE_URL` and `CYCLONE_AI_M
 - No arbitrary OS shell execution is exposed.
 - File operations stay inside this project folder and deny sensitive paths.
 - The editor permits only selected text/source extensions, caps writes at 64 KiB, and asks for user confirmation before overwrite.
-- Telemetry visuals in the browser are illustrative; use `/api/health` for real server diagnostics.
+- **Real runtime telemetry:** browser telemetry is sourced from `/api/metrics` (process RSS/heap/CPU, system memory, load average, event-loop lag). Unavailable metrics display `—`, never invented values. Run `metrics` in the terminal for the full sample.
 - Voice recognition and a female voice depend on browser and OS support.
 
 

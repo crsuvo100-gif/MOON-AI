@@ -44,6 +44,21 @@ function headers(res, type='application/json; charset=utf-8') {
 }
 function send(res, status, data, type='application/json; charset=utf-8') { headers(res,type); res.statusCode=status; res.end(typeof data==='string'?data:JSON.stringify(data)); }
 function fail(res,status,message){send(res,status,{ok:false,error:message});}
+// Real process/system telemetry only. No fabricated or simulated values are exposed here.
+const cpuBaseline={usage:process.cpuUsage(),at:process.hrtime.bigint()};
+const round=(value,digits=2)=>Number(Number(value||0).toFixed(digits));
+async function realMetrics(){
+  const mem=process.memoryUsage(),cpu=process.cpuUsage();
+  const elapsedNs=Number(process.hrtime.bigint()-cpuBaseline.at);
+  const cpuMicros=(cpu.user-cpuBaseline.usage.user)+(cpu.system-cpuBaseline.usage.system);
+  const cpuPercent=elapsedNs>0?Math.max(0,Math.min(100,cpuMicros/(elapsedNs/1000)*100)):0;
+  const eventLoopLagMs=await new Promise(resolve=>{const t=process.hrtime.bigint();setTimeout(()=>resolve(Number(process.hrtime.bigint()-t)/1e6),0)});
+  const totalMb=os.totalmem()/1048576,freeMb=os.freemem()/1048576;
+  return {ok:true,at:new Date().toISOString(),uptime:round(process.uptime(),3),node:process.version,
+    process:{pid:process.pid,rssMb:round(mem.rss/1048576),heapUsedMb:round(mem.heapUsed/1048576),heapTotalMb:round(mem.heapTotal/1048576),cpuPercent:round(cpuPercent)},
+    system:{totalMb:round(totalMb,1),freeMb:round(freeMb,1),usedPercent:round(totalMb>0?(totalMb-freeMb)/totalMb*100:0),loadAvg:os.loadavg().map(x=>round(x))},
+    eventLoopLagMs:round(eventLoopLagMs),workflows:workflowRuns.size,approvals:editApprovals.size,backups:editBackups.size};
+}
 function safePath(input='.') {
   let decoded; try { decoded=decodeURIComponent(String(input)); } catch { throw Error('Malformed path'); }
   if (decoded.includes('\0') || path.isAbsolute(decoded)) throw Error('Path denied');
@@ -84,7 +99,8 @@ const server=http.createServer(async(req,res)=>{
   if(rateLimit(req,res))return;
   let url;try{url=new URL(req.url,'http://localhost');}catch{return fail(res,400,'Invalid URL');}
   if(req.method==='GET'&&url.pathname==='/api/persistence')return send(res,200,{ok:true,storage:'local-user-data',stateFile:'~/.cyclone-terminal-ai/state-v10.json',workflows:workflowRuns.size,rollbackSnapshots:editBackups.size,agentBindings:[...agentBindings.values()].filter(x=>x.enabled).length,secretsPersisted:false,backupLimit:50,workflowLimit:100});
-  if(req.method==='GET'&&url.pathname==='/api/health')return send(res,200,{ok:true,name:'CYCLONE',version:'10.0.0',uptime:process.uptime(),node:process.version,platform:process.platform,arch:process.arch,load:os.loadavg(),memory:{total:os.totalmem(),free:os.freemem()},provider:providerConfig.apiKey?'configured':'local-fallback',model:providerConfig.model,features:['safe-filesystem','bounded-source-search','diff-preview','edit-rollback','approval-gated-writes','multi-agent-workflow','provider-config','external-agent-bindings','role-specific-ai-routing','task-execution-checkpoints','skill-engine-client','ai-router','rate-limit','csp','local-memory-client','voice-client','durable-workflows','persistent-rollback-snapshots','persistent-agent-binding-metadata','optimistic-concurrency','operator-audit-trail']});
+  if(req.method==='GET'&&url.pathname==='/api/health')return send(res,200,{ok:true,name:'CYCLONE',version:'10.0.0',uptime:process.uptime(),node:process.version,platform:process.platform,arch:process.arch,load:os.loadavg(),memory:{total:os.totalmem(),free:os.freemem()},provider:providerConfig.apiKey?'configured':'local-fallback',model:providerConfig.model,features:['safe-filesystem','bounded-source-search','diff-preview','edit-rollback','approval-gated-writes','multi-agent-workflow','provider-config','external-agent-bindings','role-specific-ai-routing','task-execution-checkpoints','skill-engine-client','ai-router','rate-limit','csp','local-memory-client','voice-client','durable-workflows','persistent-rollback-snapshots','persistent-agent-binding-metadata','optimistic-concurrency','operator-audit-trail','real-process-metrics']});
+  if(req.method==='GET'&&url.pathname==='/api/metrics')return realMetrics().then(m=>send(res,200,m)).catch(e=>fail(res,500,'Metrics unavailable: '+e.message));
   if(req.method==='GET'&&url.pathname==='/api/fs'){try{const p=url.searchParams.get('path')||'.';const target=safePath(p);if(fs.statSync(target).isDirectory())return send(res,200,{path:rel(target),items:listDir(p)});return send(res,200,{...readFile(p)});}catch(e){return fail(res,403,e.message);}}
   if(req.method==='GET'&&url.pathname==='/api/read'){try{return send(res,200,readFile(url.searchParams.get('path')||''));}catch(e){return fail(res,400,e.message);}}
   if(req.method==='GET'&&url.pathname==='/api/search'){try{return send(res,200,searchFiles(url.searchParams.get('q')));}catch(e){return fail(res,400,e.message);}}

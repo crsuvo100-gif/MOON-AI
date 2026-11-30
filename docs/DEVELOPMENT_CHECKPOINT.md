@@ -1,0 +1,52 @@
+# MOON-AI Development Checkpoint
+
+## Current phase
+Phase 20 — Final project-wide audit (in progress for this continuation). Earlier phases 01–19 were completed in prior sessions and re-verified here.
+
+## Project architecture findings
+- Repository root: `/home/meow/Projects/MOON-AI`; GitHub target: `crsuvo100-gif/MOON-AI`.
+- Python backend/agent stack (`app/`, `main.py`, REST API, memory, tools, skills) plus the real CYCLONE terminal at `apps/cyclone/` (Node.js, no npm dependencies; browser UI + local HTTP API on `127.0.0.1:8765`).
+- CYCLONE is not a duplicate: `apps/cyclone/server.js`, `app.js`, `index.html`, `styles.css`, `config.js`, `test.js`, `README.md` are the canonical terminal implementation. MOON bridge routes live under `/api/moon/*`.
+- Final verification after edits: `pytest` = 1053 passed, 1 skipped; `npm test --prefix apps/cyclone` = 17 PASS.
+
+## Deep audit result (this continuation)
+- Confirmed working: safe filesystem endpoints, approval-gated writes + rollback, persisted workflows/agent bindings without secret persistence, bounded source search, MOON bridge routes, UI shell and settings, package/build config.
+- Gap found (classification B/C): CYCLONE telemetry used five `Math.random()` calls and hard-coded HTML/CSS values (`97.4%`, `68%`, `84%`, `42%`, `28 ms`, `6.8 GB`) despite README documenting "illustrative" visuals. This violated the active requirement "Never display fabricated system metrics."
+- Secondary gap: duplicate `health` entry in the CYCLONE command index; no terminal command for live process metrics.
+- No critical build/test failure existed; no destructive change was necessary.
+
+## Plan executed
+1. Add real server telemetry helper `realMetrics()` and `GET /api/metrics` in `apps/cyclone/server.js`, sourced from `process.memoryUsage()`, `process.cpuUsage()`, `process.uptime()`, `os.totalmem()/freemem()/loadavg()` and a measured event-loop lag. Advertise feature in `/api/health`.
+2. Replace `apps/cyclone/app.js` randomized telemetry with an async fetch of `/api/metrics`, measured client round-trip latency, real latency sparkline, and explicit `—`/`OFFLINE` fallbacks on failure. Add a `metrics` command and remove the duplicate `health` command.
+3. Make `apps/cyclone/index.html` and `apps/cyclone/styles.css` neutral until live data arrives (no fabricated initial percentages).
+4. Add regression checks in `apps/cyclone/test.js` for real metric ranges, secret non-leakage, absence of `Math.random` in telemetry, and absence of fabricated static UI values.
+5. Update `apps/cyclone/README.md` to document real telemetry.
+
+## Modified files
+- `apps/cyclone/server.js`
+- `apps/cyclone/app.js`
+- `apps/cyclone/index.html`
+- `apps/cyclone/styles.css`
+- `apps/cyclone/test.js`
+- `apps/cyclone/README.md`
+- `docs/DEVELOPMENT_CHECKPOINT.md` (this file)
+- `docs/CHANGELOG.md`
+
+## Integration status
+- `/api/metrics` is served by the same CYCLONE HTTP server under existing CSP `connect-src 'self'`.
+- Browser telemetry, terminal `metrics` command, README and tests all consume the same endpoint. No new dependency, no new component, no duplicate terminal.
+
+## Build and test results
+- `node --check` passed for `server.js`, `app.js`, `test.js`.
+- `npm test --prefix apps/cyclone` = 17 PASS (was 15; added real metrics endpoint + honest telemetry checks).
+- Browser DOM verification against `http://127.0.0.1:8765`: neural/system load `65%`, memory `62.6 MB`, latency `7 ms`, autonomy `LIVE`, network `LOCAL`, sparkline populated from measured samples. Server stopped after verification.
+- `.venv/bin/python -m pytest -q` re-run after edits; see CHANGELOG entry for final count.
+
+## Known issues / limitations
+- CPU figure is the Node server process CPU share since startup, not host-wide CPU. It is labelled as process CPU in the `metrics` command and never presented as a fabricated host metric.
+- Browser shell remains intentionally safe (no arbitrary OS shell execution). This is documented design, not a defect.
+- `data/agents/agent_factory.db` and `data/executions.db` are first-run database files; they are created lazily by the Python runtime and are not required for CYCLONE tests.
+
+## Next actions
+- Commit and push verified changes to `crsuvo100-gif/MOON-AI` `main` (authorized by the user's earlier explicit push/build approvals).
+- Re-run `npm test --prefix apps/cyclone` and `pytest` from a fresh clone when verifying installation on a new machine.
