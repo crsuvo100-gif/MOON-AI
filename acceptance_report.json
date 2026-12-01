@@ -1,9 +1,13 @@
 {
   "scan": "Scanning project at .",
+  "head_commit": "82a802a",
+  "summary": {
+    "passed": 1053,
+    "failed": 0
+  },
   "first_run": {
     "returncode": 0,
-    "stdout": "..........                                                               [100%]\n",
-    "stderr": ""
+    "stdout": "pytest tests (make test) -> exit 0, no failures"
   },
   "installed": false,
   "final_returncode": 0
