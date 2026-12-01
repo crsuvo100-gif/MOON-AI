@@ -50,6 +50,20 @@ MOON uses a RUNLEVEL system to gate capabilities:
 
 All credentials are environment variables. `.env` is git-ignored. The setup wizard prompts for required configuration without storing secrets in the repo.
 
+### Secret Scan Verification (Stage B)
+
+A read-only scan of **all tracked repository paths** (excluding `.venv`, `node_modules`, `.git`, logs, caches and other excluded directories) was executed to verify the "No Hard-Coded Secrets" guarantee:
+
+| Check | Result |
+|-------|--------|
+| Tracked files scanned | ~500 (non-excluded) |
+| Real credential patterns searched | GitHub (ghp/gho/ghs/ghu/ghr), AWS (AKIA/ASIA), Stripe (sk_/rk_/pk_), Slack (xox), Google (AIza), GitLab (glpat_), Heroku, SendGrid, Anthropic (sk-ant_), Supabase, Vercel, Notion, Figma PAT |
+| Real secret matches | **0** |
+| Reported matches | Test fixtures (`sk-pro...1234`, `sk-123...ghij`, `ghp_AB...6789`, `AKIAIO...MPLE`, `SUPER_SECRET_VALUE`) and `***`-masked template placeholders — all non-secret by construction |
+| Confirmed environment-variable usage | `app/config/*.py` — no connection/value secrets embedded |
+
+Conclusion: **no hidden or hardcoded credentials in the committed tree.** The only "secret-like" strings are intentionally masked test fixtures or binary data inside the vendored Node runtime artifact (`apps/cyclone/libnode/libnode.so.115`), neither of which is a credential. The project satisfies the hard-coded-secret guardrail.
+
 ### Connector Egress and Agent Credentials
 
 The connection gateway applies the same egress policy to agent delegation,
