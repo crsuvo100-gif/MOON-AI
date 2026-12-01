@@ -531,7 +531,7 @@ Both files are runtime state and stay ignored by git. They must not be committed
 | `tests/test_specialist_agents` | tests | 3 | 20 | Tests for specialist agents — WebAgent, SecurityAgent, GitHubAgent. |
 | `tests/test_supervision_dashboard` | tests | 4 | 15 | Tests for Agent Supervision Dashboard (spec 41). |
 | `tests/test_synthesis` | tests | 8 | 15 | Tests for Result Synthesis Pipeline (spec 39). |
-| `tests/test_synthesis_plugins_config_ratelimit` | tests | 1 | 13 | Tests for spec 39/40 (synthesis), 45 (plugins), 46 (agent config), 51 (rate limiting). |
+| `tests/test_synthesis_plugins_config_ratelimit` | tests | 1 | 12 | Tests for spec 39/40 (synthesis), 45 (plugins), 46 (agent config), 51 (rate limiting). |
 | `tests/test_task_record` | tests | 2 | 3 | — |
 | `tests/test_terminal` | tests | 14 | 54 | Tests for MOON-AI terminal system. |
 | `tests/test_ui_launch` | tests | 0 | 1 | — |
