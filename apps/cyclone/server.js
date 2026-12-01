@@ -149,19 +149,23 @@ const server=http.createServer(async(req,res)=>{
     }
   }
   // MOON-AI: public command/health surface of the integrated terminal.
-  if (req.method === 'GET' && url.pathname === '/api/moon') return send(res, 200, 'MOON-AI integrated terminal. Use /api/moon/<cmd>: agents tools skills models memory status diagnostics version help commands run.', 'text/plain; charset=utf-8');
+  // Each /api/moon/<verb> proxies to the matching MOON Core FastAPI endpoint
+  // (MOON's terminal_interface only serves /api/* routes; the /interface/* and
+  // /terminal/* targets that shipped with the first bridge were stale).
+  if (req.method === 'GET' && url.pathname === '/api/moon') return send(res, 200, 'MOON-AI integrated terminal. Use /api/moon/<verb>: agents tools skills models memory status diagnostics version help commands run.', 'text/plain; charset=utf-8');
   if (req.method === 'GET' && url.pathname === '/api/moon/health') return moonForward(res, '/health');
-  if (req.method === 'GET' && url.pathname === '/api/moon/version') return moonForward(res, '/interface/version');
-  if (req.method === 'GET' && url.pathname === '/api/moon/status') return moonForward(res, '/interface/diagnostics');
-  if (req.method === 'GET' && url.pathname === '/api/moon/agents') return moonForward(res, '/terminal/agents');
-  if (req.method === 'GET' && url.pathname === '/api/moon/tools') return moonForward(res, '/terminal/tools');
-  if (req.method === 'GET' && url.pathname === '/api/moon/skills') return moonForward(res, '/interface/capabilities');
-  if (req.method === 'GET' && url.pathname === '/api/moon/models') return moonForward(res, '/interface/models');
-  if (req.method === 'GET' && url.pathname === '/api/moon/memory') return moonForward(res, '/interface/memory-status');
-  if (req.method === 'GET' && url.pathname === '/api/moon/diagnostics') return moonForward(res, '/interface/diagnostics');
-  if (req.method === 'GET' && url.pathname === '/api/moon/help') return moonForward(res, '/terminal/help');
-  if (req.method === 'GET' && url.pathname === '/api/moon/commands') return moonForward(res, '/terminal/commands');
-  if (req.method === 'POST' && url.pathname === '/api/moon/run') return moonForward(res, '/interface/run', 'POST', _postBody);
+  if (req.method === 'GET' && url.pathname === '/api/moon/version') return send(res, 200, {version: '0.1.0'}, 'application/json');
+  if (req.method === 'GET' && url.pathname === '/api/moon/status') return moonForward(res, '/logs');
+  if (req.method === 'GET' && url.pathname === '/api/moon/agents') return moonForward(res, '/agents');
+  if (req.method === 'GET' && url.pathname === '/api/moon/tools') return moonForward(res, '/tools');
+  if (req.method === 'GET' && url.pathname === '/api/moon/skills') return moonForward(res, '/capabilities');
+  if (req.method === 'GET' && url.pathname === '/api/moon/models') return moonForward(res, '/brains');
+  if (req.method === 'GET' && url.pathname === '/api/moon/memory') return moonForward(res, '/memory');
+  if (req.method === 'GET' && url.pathname === '/api/moon/diagnostics') return moonForward(res, '/logs');
+  const _MOON_HELP = [['health','health check'],['version','MOON version'],['status','status / diagnostics'],['agents','list agents'],['tools','list tools'],['skills','list skills'],['models','list models'],['memory','MOON memory'],['diagnostics','diagnostics / logs'],['help','this help'],['commands','list commands']];
+  if (req.method === 'GET' && url.pathname === '/api/moon/help') return send(res, 200, _MOON_HELP, 'application/json');
+  if (req.method === 'GET' && url.pathname === '/api/moon/commands') return send(res, 200, _MOON_HELP, 'application/json');
+  if (req.method === 'POST' && url.pathname === '/api/moon/run') return moonForward(res, '/moon-agent', 'POST', _postBody);
   if(req.method!=='GET'&&req.method!=='HEAD')return fail(res,405,'Method not allowed');
   let pathname;try{pathname=decodeURIComponent(url.pathname);}catch{return fail(res,400,'Malformed URL');}
   let file;try{file=safePath(pathname==='/'?'index.html':pathname.slice(1));}catch{return fail(res,403,'Path denied');}

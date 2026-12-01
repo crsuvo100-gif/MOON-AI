@@ -1,0 +1,39 @@
+{
+  "task_id": "33de2dff82dd",
+  "content": "what is 2+2",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "writing",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "The answer to 2+2 is 4.",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796060785.429686,
+  "created_at": 1796060785.4297292,
+  "updated_at": 1796060785.4297295,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-11-30T17:46:25.430497+00:00"
+}

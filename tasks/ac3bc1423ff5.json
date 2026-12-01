@@ -1,0 +1,39 @@
+{
+  "task_id": "ac3bc1423ff5",
+  "content": "probe",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "writing",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "I'm ready to assist with your query. Please provide more details or clarify what you would like to know.",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796060519.1934915,
+  "created_at": 1796060519.193531,
+  "updated_at": 1796060519.1935313,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-11-30T17:41:59.193884+00:00"
+}

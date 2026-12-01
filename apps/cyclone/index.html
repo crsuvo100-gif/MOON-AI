@@ -74,8 +74,25 @@
           <div class="terminal-head">
             <div class="terminal-tabs"><button class="terminal-tab active">CYCLONE://MAIN</button><button class="terminal-tab">AI://CHAT</button><button class="terminal-tab">SYS://MONITOR</button></div>
             <div class="terminal-meta"><span class="led"></span><span id="connectionLabel">LOCAL CORE</span><span class="divider"></span><span id="clock">--:--:--</span></div>
+            <button class="split-toggle" id="splitToggle" title="Toggle split terminal view">⧉</button>
           </div>
-          <div class="terminal-body" id="terminalOutput" aria-live="polite"></div>
+          <div class="terminal-body" id="terminalArea">
+            <div id="terminalOutput" class="terminal-output" aria-live="polite"></div>
+            <div id="panelMain" class="terminal-panel"></div>
+            <div id="panelAi" class="terminal-panel" hidden></div>
+            <div id="panelMonitor" class="terminal-panel" hidden></div>
+            <div id="splitView" class="split-view" hidden>
+              <div id="splitTop" class="panel-cell"></div>
+              <div id="splitBottom" class="panel-cell"></div>
+            </div>
+            <div id="splitBar" class="split-bar" hidden>
+              <span class="prompt">cyclone@core:<b id="splitPanelLabel">main</b>$</span>
+              <input id="commandInput2" spellcheck="false" aria-label="Terminal command for active split" placeholder="type a command for the active split...">
+              <button id="switchTop" class="panel-tab" data-panel="top">↑ TOP</button>
+              <button id="switchBottom" class="panel-tab" data-panel="bottom">↓ BOTTOM</button>
+              <button class="run-btn" id="splitRun" type="button">RUN</button>
+            </div>
+          </div>
           <form class="terminal-input-row" id="commandForm" autocomplete="off">
             <span class="prompt">cyclone@core:~$</span>
             <input id="commandInput" spellcheck="false" aria-label="Terminal command" placeholder="type a command or ask the AI...">

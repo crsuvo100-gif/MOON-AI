@@ -37,3 +37,20 @@ body[data-mode="dense"] .terminal-body{height:390px}body[data-mode="focus"] .sid
 
 /* V10 durable workspace, improved keyboard focus and interactive cards */
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.workspace-tools h3{color:var(--cyan);font-size:12px;letter-spacing:.08em;margin:10px 0}.workspace-tools details{margin-top:8px;padding:9px;border:1px solid var(--line);border-radius:7px;background:rgba(0,180,220,.035)}.workspace-tools summary{cursor:pointer;color:var(--accent)}.workspace-tools .file-row{flex-wrap:wrap}.workspace-tools .file-row b{color:#dffaff}.workspace-tools .dim{color:var(--muted);font-size:10px;overflow-wrap:anywhere}.deck-action:active,.quick-action:active,.icon-btn:active{transform:translateY(1px) scale(.99)}.workspace-tools{scrollbar-color:var(--accent) rgba(0,0,0,.25);scrollbar-width:thin}.workspace-tools .codeview{max-width:100%;overflow-wrap:anywhere}body[data-mode="dense"] .workspace-tools{max-height:280px}body[data-mode="focus"] .workspace-tools{max-width:1400px;margin-left:auto;margin-right:auto}
+/* CYCLONE V10 advanced terminal: split panels + workspace sessions */
+.split-view{display:flex;gap:1px;background:#0a2029}
+.split-view[hidden]{display:none}
+.split-view .panel-cell{flex:1;min-width:0;height:100%;overflow:auto;background:#02080d;color:#d9faff;font:12px/1.5 ui-monospace,monospace;padding:10px;white-space:pre-wrap;word-break:break-word}
+.split-bar{display:flex;gap:6px;align-items:center;background:#061321;border:1px solid var(--line);border-top:none;padding:6px;flex-wrap:wrap}
+.split-bar[hidden]{display:none}
+.split-bar input{background:#02080d;color:#d9faff;border:1px solid var(--line);padding:6px;border-radius:5px;font:12px/1.4 ui-monospace,monospace;flex:1;min-width:120px}
+.split-bar .prompt{color:#4ade80;font:600 11px ui-monospace,monospace}
+.split-bar .panel-tab{background:#061321;color:#93c5fd;border:1px solid var(--line);padding:4px 8px;border-radius:4px;font:11px ui-monospace,monospace}
+.split-bar .run-btn{background:#e8712c;color:#1f2937;border:1px solid #b4531a;padding:5px 10px;border-radius:4px;font:12px sans-serif}
+.terminal-panel{display:none;height:100%;overflow:auto;padding:10px;font:12px/1.5 ui-monospace,monospace;color:#d9faff;background:#0a2029}
+.terminal-panel:not([hidden]){display:block}
+.terminal-output{display:none}
+.workspace-list{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.workspace-option{background:#061321;color:#93c5fd;border:1px solid var(--line);padding:5px 9px;border-radius:5px;font:12px ui-monospace,monospace;text-align:left;cursor:pointer;transition:background .15s}
+.workspace-option:hover{background:#111827;color:#f9fafb;border-color:#374151}
+.compact{width:130px;background:#02080d;color:#d9faff;border:1px solid var(--line);padding:5px;border-radius:5px;font:12px ui-monospace,monospace}

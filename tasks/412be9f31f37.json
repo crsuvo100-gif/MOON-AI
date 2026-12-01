@@ -1,0 +1,39 @@
+{
+  "task_id": "412be9f31f37",
+  "content": "probe",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "writing",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "To probe means to investigate deeply or ask detailed questions about something. It involves seeking out the essence or the underlying reasons behind a situation or an issue.",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796060482.3382099,
+  "created_at": 1796060482.3382602,
+  "updated_at": 1796060482.3382604,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-11-30T17:41:22.339377+00:00"
+}
