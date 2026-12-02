@@ -22,8 +22,11 @@ import pytest
 
 def _ollama_reachable() -> bool:
     host = os.environ.get("OLLAMA_HOST", "127.0.0.1:11434")
-    # Allow forcing offline for CI / dry-runs.
-    if os.environ.get("MOON-AI_OFFLINE") in ("1", "true", "yes"):
+    # Allow forcing offline for CI / dry-runs. Note: shell variables cannot
+    # contain hyphens, so the canonical name uses an underscore: MOON_AI_OFFLINE.
+    # Legacy hyphenated name is still accepted for backwards compatibility.
+    offline_val = os.environ.get("MOON-AI_OFFLINE", os.environ.get("MOON_AI_OFFLINE", ""))
+    if offline_val in ("1", "true", "yes"):
         return False
     url = f"http://{host}/api/tags"
     try:
