@@ -74,6 +74,9 @@ def _tools_from_module(mod: Any) -> list[Any]:
                 continue
             if obj.__module__ != mod.__name__:
                 continue  # imported, not defined here
+            # a falsy ``enabled`` flag excludes the tool from registration
+            if not getattr(obj, "enabled", True):
+                continue
             try:
                 sig = inspect.signature(obj)
                 if any(p.default is inspect.Parameter.empty

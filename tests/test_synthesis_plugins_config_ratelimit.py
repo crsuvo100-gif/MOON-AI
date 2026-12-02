@@ -70,6 +70,46 @@ def test_plugin_loader_tolerates_missing_dirs() -> None:
     assert load_plugins(ToolRegistry()) is not None
 
 
+def test_plugin_loader_respects_tool_enabled_flag(monkeypatch, tmp_path) -> None:
+    import plugins
+
+    from plugins.loader import _PLUGIN_DIRS, load_plugins
+    from app.tools.registry import ToolRegistry
+
+    enabled = tmp_path / "enabled.py"
+    disabled = tmp_path / "disabled.py"
+    enabled.write_text(
+        "from app.tools.base import BaseTool\n"
+        "class EnabledTool(BaseTool):\n"
+        "    name = 'enabled_tool'\n"
+        "    enabled = True\n\n"
+        "    async def execute(self, **_):\n"
+        "        return 'yes'\n"
+        "\n"
+        "class DisabledTool(BaseTool):\n"
+        "    name = 'disabled_tool'\n"
+        "    enabled = False\n\n"
+        "    async def execute(self, **_):\n"
+        "        return 'no'\n",
+        encoding="utf-8",
+    )
+    disabled.write_text(
+        "from app.tools.base import BaseTool\n"
+        "class LockedTool(BaseTool):\n"
+        "    name = 'locked_tool'\n"
+        "    enabled = False\n\n"
+        "    async def execute(self, **_):\n"
+        "        return 'locked'\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(plugins.loader, "_PLUGIN_DIRS", [tmp_path])
+    reg = ToolRegistry()
+    summary = load_plugins(reg)
+    assert summary["enabled.py"] is True
+    names = {t.name for t in reg.all()}
+    assert names == {"enabled_tool"}
+
+
 # ------------------------------------------------------- §46 agent config
 def test_agent_config_file_exists_and_is_valid() -> None:
     cfg = json.loads((ROOT / "app" / "config" / "agents.json").read_text())
