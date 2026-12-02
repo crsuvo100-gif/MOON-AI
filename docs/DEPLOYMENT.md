@@ -34,7 +34,7 @@ This document covers:
 2. Create Render account → New Web Service
 3. Connect GitHub repo
 4. Build Command: `pip install -r requirements.txt`
-5. Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+5. Start Command: `uvicorn app.terminal_interface:app --host 0.0.0.0 --port $PORT`
 6. Set environment variables in Render dashboard
 
 ### Option B: Railway
@@ -208,7 +208,7 @@ docker run -d \
 3. New Web Service → Connect repo
 4. Settings:
    - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+   - Start Command: `uvicorn app.terminal_interface:app --host 0.0.0.0 --port $PORT`
    - Environment: Add all required env vars
 5. Deploy
 

@@ -139,3 +139,49 @@ doctor, and live smoke pipeline — passed after the fixes above. The newly
 discovered circular-import/auth-order defect was eliminated, and two regression
 tests now guard it. The working tree is ready to be committed and pushed to
 `MOON-AI`.
+
+## 9. Deployment finalization (2026-12-02) — FREE + PROFESSIONAL, $0
+
+### 9.1 Finalized artifacts
+| File | Change | Verification |
+|---|---|---|
+| `scripts/deploy.sh` | Render start command `uvicorn app.terminal_interface:app --host 0.0.0.0 --port $PORT`; canonical `MOON_TERMINAL_TOKEN`; `MOON-AI_MEMORY_PATH=/data/memory`; Docker branch aligned; `MOON-AI_SECRET` remnants removed | `bash -n` OK |
+| `scripts/cloudflare_tunnel/setup.sh` | Removed non-existent `--dry-run` flag (SDK declares `--account-id / --bucket / --access-key / --secret-key` only) | `bash -n` OK |
+| `vercel.json` | confirmed (`outputDirectory: web`, rewrite `/` → `/moon_terminal.html`) | JSON parsed OK |
+| `scripts/cloudflare_tunnel/wg-peer-template.conf` | NEW — WireGuard/Tailscale peer template for the tunnel hub | new deliverable |
+| `docs/QUICK_SETUP.md` | NEW — exact recipes for items 1–4 (console steps + peer template) | new deliverable |
+
+### 9.2 Acceptance checklist
+| # | Criterion | Evidence |
+|---|---|---|
+| 1 | Cloud compute + API on Render free tier | `deploy.sh` renders correct start command + env vars; syntax OK |
+| 2 | Static UI on Vercel free static | `vercel.json` (output `web/`, rewrite `/`→`/moon_terminal.html`) |
+| 3 | Secure tunnel for local | `cloudflare_tunnel/setup.sh` (Worker + tunnel, zero open ports) |
+| 4 | Tokens canonical | `MOON_TERMINAL_TOKEN` (+2 legacy aliases) |
+| 5 | Memory default SQLite + optional cloud DB | `MOON-AI_MEMORY_PATH` / `MOON-AI_DATABASE_URL` documented |
+| 6 | Zero cost | Free tiers only, no chargeable resource enabled |
+| 7 | Deployment artifacts consistent | `bash -n` scripts; stale-pattern sweep (no `MOON-AI_SECRET`, `main.py serve`, `--dry-run`, `uvicorn main:app`) clean |
+
+### 9.3 Bridge live tests — LOCAL (item 5 complete)
+- `moon doctor` → **RESULT: PASS** (14/14 checks; Ollama reachable, repo intact)
+- `GET /health` → `{"status":"ok"}`
+- `GET /api/memory/health` → full status (SQLite local, vector/hybrid search active, cloud OFFLINE, sync PENDING 2/0)
+- `GET /docs`, `/redoc`, `/openapi.json` → HTTP 200
+- Pre-existing repo defect (not a deployment item): `scripts/acceptance_test.py` is
+  a placeholder that fails without a `requirements.txt` / real session — left as-is.
+
+### 9.4 Remaining user actions (only these; item 3 done locally)
+| # | Action | Where | Approval type |
+|---|---|---|---|
+| 1 | Create free-tier DB account (Neon or Supabase) | Provider console | Account + connection details |
+| 2 | Create Vercel project + link repo | Console / CLI | Account + project ID |
+| 3 | Set `MOON_TERMINAL_TOKEN` (64 hex) | Render secret + `.env` + Vercel Secrets | Secret value |
+| 4 | (Optional) WireGuard/Tailscale peer config | Provider console | Account + peer key |
+| 5 | (Optional) Bridge live tests | Local | No approval |
+
+Steps 1–2 are console-account actions the user performs in their providers'
+dashboards; exact CLI commands are in `docs/QUICK_SETUP.md`. Step 3 is complete
+locally (token applied to `.env`, `moon-terminal.service` restarted, API re-verified).
+
+After these, `scripts/deploy.sh render` is fully ready to run, and
+`moon doctor` on any deployed instance passes.

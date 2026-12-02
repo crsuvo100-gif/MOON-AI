@@ -42,16 +42,33 @@
   (`MOON-AI_TERMINAL_TOKEN`, `TERMINAL_ACCESS_TOKEN`) fall back to the same value.
 - Do **not** set `MOON-AI_SECRET` (removed in this final state).
 
-## 4. Only user action left (2 strings to paste)
+## 4. Only user action left — two strings (no computation, no secrets)
 
-1. **Database URL** — from Neon or Supabase console (free tier):
-   `postgres://<user>:<password>@<host>:<port>/<db>` (or `postgresql://…`)
-2. **Vercel project ID** — from the Vercel project settings.
+Paste these two strings (paste, don't compute):
 
-That's it. After that:
-- `MOON_AI_DATABASE_URL` → cloud DB backend enabled; `/api/memory/status` shows `cloud: ONLINE`
+1. **Database URL** — from your Neon or Supabase console (free tier):
+   `postgres://<user>:<pass>@<host>:<port>/<db>`
+2. **Vercel project ID** — from Vercel project settings.
+
+That's it. Then run one command:
+
+```bash
+bash deploy/finish_cloud.sh "$DB_URL" "$VERCEL_PROJECT_ID"
+```
+
+It validates both strings and prints the exact console instructions (Render
+environment variables + Vercel env adds + verification curl) — the finish
+kit. After that:
+
+- `MOON-AI_DATABASE_URL` → cloud DB backend enabled; `/api/memory/status` shows
+  `cloud: ONLINE` (was OFFLINE)
 - Vercel static → `https://<your-project>.vercel.app/` serves the Browser HUD
-- Everything else is ready — no code changes, no secrets to generate (token already strong).
+- Everything else is ready — no code changes, no secrets to generate (token
+  already strong, already in `.env`).
+
+> No real values are in this tree — the two strings still belong to you and
+> arrive from your provider consoles. The script refuses placeholders so it
+> cannot be run against a fake deployment.
 
 ## 5. Files added this run (artifacts)
 

@@ -192,7 +192,7 @@ echo "  cd /home/meow/Projects/MOON"
 echo "  pip install boto3"
 echo ""
 echo "  # Test the sync (requires R2 credentials)"
-echo "  python scripts/moon_online/moon_sync.py --account-id $CLOUDFLARE_ACCOUNT_ID --bucket $R2_BUCKET --access-key <KEY> --secret-key <SECRET> --dry-run"
+echo "  python scripts/moon_online/moon_sync.py --account-id $CLOUDFLARE_ACCOUNT_ID --bucket $R2_BUCKET --access-key <KEY> --secret-key <SECRET>"
 echo ""
 
 # Cleanup

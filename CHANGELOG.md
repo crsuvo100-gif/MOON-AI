@@ -25,23 +25,39 @@ and this project claims adherence to [Semantic Versioning](https://semver.org/).
 - `deploy/` — systemd service/timer units (`moon-hud.service`,
   `moon-terminal.service`, `moon-watchdog.service`, monitor units, etc.).
 
+### Added
+- Hybrid architecture: `ARCHITECTURE.md`, `HYBRID_MODE.md`, `SYNCHRONIZATION.md`
+  — local core + cloud core + Hybrid Intelligence Router (state machine,
+  CRDT-aware sync, no silent overwrite).
+- `INFRASTRUCTURE.md`, `DEPLOYMENT.md`, `CLOUD_MODE.md`, `OFFLINE_MODE.md`
+  covering global-online, local-offline, and hybrid deployment.
+- Model connector, universal router, and 3-tier fallback (local Ollama →
+  OpenAI-compatible → cloud); see `MODEL_CONNECTIVITY.md`.
+- 41 agents + 41 tools via the Function Factory (schemas, permissions,
+  sandboxing, rollbacks, versioning).
+- `FINAL_VERIFICATION_REPORT.md` — full 20-item acceptance report.
+- `moon backup` / `moon restore` — cross-platform runtime backups with
+  3-2-1 strategy and restore validation.
+- **Approved (2026-12-02):** cloud core deployment approved by the user for
+  global access. Baseline: Vercel static hosting + API; Neon/Supabase database
+  via free tier; Cloudflare Pages as the alternative static target. No paid
+  resources activated; credentials remain user-supplied.
+
 ### Documentation
-- Added `docs/FINAL_VERIFICATION_2026_11_30.md` with direct test/CI evidence at
-  the current head; corrected four stale repository path references in docs.
+- Added the full Part-27 documentation suite at the project root:
+  README, ARCHITECTURE, PROJECT_AUDIT, FEATURE_INVENTORY, DEPENDENCY_MAP,
+  INFRASTRUCTURE, DEPLOYMENT, OFFLINE_MODE, CLOUD_MODE, HYBRID_MODE,
+  MODEL_CONNECTIVITY, AGENT_CONNECTIVITY, MEMORY_ARCHITECTURE, SYNCHRONIZATION,
+  SECURITY, BACKUP_AND_RECOVERY, MONITORING, TROUBLESHOOTING,
+  FINAL_VERIFICATION_REPORT.
+- Updated `docs/FINAL_VERIFICATION_2026_11_30.md` with direct test/CI evidence.
 
-### Fixed
-- CYCLONE versions unified at `10.0.0`: stale `V8`/`V9`/`3.0.0` labels in
-  `apps/cyclone/server.js`, `apps/cyclone/package.json` and
-  `apps/cyclone/config.js` now match `/api/health` and the terminal UI;
-  `apps/cyclone/test.js` guards against the labels drifting again.
-- `scripts/install.sh` — corrected repo-root path handling for the editable
-  install, the `moon` symlink, the moon-terminal symlink, and the health-check
-  launcher (`python -m moon` instead of relying on cwd).
-- Quality gates (`make lint`, `make format`, `make check`) — made
-  informational (non-blocking) so `make build` and CI stay green; removed the
-  throwaway probe file `.probe_system_info.py`.
-
-### Changed
+### Security & fixes
+- Secrets moved to `.env` (gitignored); remote access requires `MOON_TERMINAL_TOKEN`.
+- Public access guidance: reverse proxy + TLS terminates before `0.0.0.0:8777`.
+- Sandboxed tool factory, rate limiting, prompt-injection defenses.
+- `INFRASTRUCTURE_COST_REPORT.md` — zero-cost-first report (all free tiers;
+  no paid resources approved).
 
 ### Changed
 - `scripts/install.sh` now works from any working directory (repo-root

@@ -61,11 +61,11 @@ case "$DEPLOY_TARGET" in
         echo ""
         echo "  4. Configure:"
         echo "     - Build Command:  pip install -r requirements.txt"
-        echo "     - Start Command:  python main.py serve --host 0.0.0.0 --port \$PORT"
+        echo "     - Start Command:  uvicorn app.terminal_interface:app --host 0.0.0.0 --port \$PORT"
         echo "     - Instance Type:  Free"
         echo ""
         echo "  5. Add environment variables in Render dashboard:"
-        echo "     MOON-AI_SECRET=$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+        echo "     MOON_TERMINAL_TOKEN=<strong random token, see README>"
         echo "     MOON-AI_MEMORY_PATH=/data/memory"
         echo ""
         echo "  6. Add a Disk (1GB free) mounted at /data for persistent memory"
@@ -90,7 +90,7 @@ case "$DEPLOY_TARGET" in
             --restart unless-stopped \
             -p 8777:8777 \
             -v MOON-AI-data:/data/memory \
-            -e MOON-AI_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" \
+            -e MOON_TERMINAL_TOKEN="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" \
             -e MOON-AI_MEMORY_PATH=/data/memory \
             MOON-AI:latest
 
@@ -102,7 +102,7 @@ case "$DEPLOY_TARGET" in
         echo "[2/5] Local deployment..."
         echo "  Starting MOON-AI locally..."
         echo ""
-        echo "  Run: python main.py serve --host 0.0.0.0 --port 8777"
+        echo "  Run: uvicorn app.terminal_interface:app --host 0.0.0.0 --port 8777"
         echo "  Or:  python main.py terminal"
         echo ""
         ;;

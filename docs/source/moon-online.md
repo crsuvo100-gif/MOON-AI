@@ -435,7 +435,7 @@ python scripts/moon_online/moon_sync.py \
 python scripts/moon_online/moon_sync.py \
   --account-id <account-id> \
   --bucket moon-online \
-  --sync --dry-run
+  --list
 ```
 
 ---

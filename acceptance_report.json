@@ -1,14 +1,15 @@
 {
   "scan": "Scanning project at .",
-  "head_commit": "82a802a",
-  "summary": {
-    "passed": 1053,
-    "failed": 0
-  },
   "first_run": {
-    "returncode": 0,
-    "stdout": "pytest tests (make test) -> exit 0, no failures"
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/meow/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3: No module named pytest\n"
   },
-  "installed": false,
-  "final_returncode": 0
+  "installed": true,
+  "retry_run": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/meow/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3: No module named pytest\n"
+  },
+  "final_returncode": 1
 }
