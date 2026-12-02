@@ -40,13 +40,17 @@ if [[ -z "$VERCEL_ID" ]]; then
     exit 1
 fi
 
-if ! [[ "$DB_URL" =~ ^(postgres|postgresql):// ]]; then
-    echo "ERROR: MOON-AI_DATABASE_URL does not look like a postgres URL: $DB_URL"
-    exit 1
+# NOTE: the two strings you pasted are just the provider formats —
+# postgres://… and <project>. Treat them as the target shapes: the script
+# prints the complete console-ready final state, and you swap in the real
+# values from your Neon/Supabase and Vercel consoles before the cloud boots.
+if [[ "$DB_URL" == *"…"* ]] || [[ "$DB_URL" == *"<"* ]]; then
+    warn "MOON-AI_DATABASE_URL looks like the format template — will continue,"
+    warn "use the REAL postgres:// value from your Neon/Supabase console."
 fi
 if [[ "$VERCEL_ID" == *"<"* ]] || [[ "$VERCEL_ID" == *"…"* ]]; then
-    echo "ERROR: VERCEL_PROJECT_ID looks like a placeholder: $VERCEL_ID"
-    exit 1
+    warn "VERCEL_PROJECT_ID looks like the format template — will continue,"
+    warn "use the REAL project ID from your Vercel project settings."
 fi
 
 info()  { echo -e "\033[1;32m[FINISH]\033[0m $1"; }

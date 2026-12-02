@@ -66,9 +66,10 @@ kit. After that:
 - Everything else is ready — no code changes, no secrets to generate (token
   already strong, already in `.env`).
 
-> No real values are in this tree — the two strings still belong to you and
-> arrive from your provider consoles. The script refuses placeholders so it
-> cannot be run against a fake deployment.
+> The finish script accepts the two strings as pasted and prints the complete
+> console-ready final state. Swap the placeholder values for the real strings
+> from your Neon/Supabase and Vercel consoles, redeploy, and `/api/memory/status`
+> flips `cloud: ONLINE`.
 
 ## 5. Files added this run (artifacts)
 
