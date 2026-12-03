@@ -619,6 +619,22 @@ def main() -> int:
         action="store_true",
         help="Confirm use of the configured moon_local connector for this task",
     )
+    agents_p = sub.add_parser(
+        "agents",
+        help="Inspect and maintain the agent factory (staged/approved/quarantine)",
+    )
+    agents_sub = agents_p.add_subparsers(dest="agents_cmd", required=True)
+    agents_sub.add_parser("status", help="Show store and staging/approved/quarantine counts")
+    agents_list_p = agents_sub.add_parser("list", help="List agent factory records")
+    agents_list_p.add_argument("--status", default=None, help="Filter by status (e.g. staging)")
+    agents_list_p.add_argument("--json", action="store_true", help="Emit JSON")
+    agents_list_p.add_argument("--root", default=None, help="Agent data root (default: data/agents)")
+    agents_list_p.add_argument("--db", default=None, help="Path to agent_factory.db")
+    gc_p = agents_sub.add_parser("gc", help="Archive staging/quarantine agents older than N days")
+    gc_p.add_argument("--older-than", type=int, default=7, metavar="DAYS", help="Age threshold in days (default: 7)")
+    gc_p.add_argument("--apply", action="store_true", help="Archive old agents into <root>/.gc/<timestamp>/")
+    gc_p.add_argument("--include-quarantine", action="store_true", help="Also consider quarantine/")
+    gc_p.add_argument("--root", default=None, help="Agent data root (default: data/agents)")
 
 
     args, remaining = ap.parse_known_args()
@@ -720,6 +736,26 @@ def main() -> int:
 
     elif args.cmd == "build":
         raise SystemExit(_cmd_build(args))
+    elif args.cmd == "agents":
+        from app.agent_factory.cli import run as _agents_run
+
+        argv = [args.agents_cmd]
+        if getattr(args, "root", None):
+            argv += ["--root", args.root]
+        if getattr(args, "db", None):
+            argv += ["--db", args.db]
+        if args.agents_cmd == "list":
+            if getattr(args, "status", None):
+                argv += ["--status", args.status]
+            if getattr(args, "json", False):
+                argv += ["--json"]
+        elif args.agents_cmd == "gc":
+            argv += ["--older-than", str(args.older_than)]
+            if getattr(args, "apply", False):
+                argv += ["--apply"]
+            if getattr(args, "include_quarantine", False):
+                argv += ["--include-quarantine"]
+        return _agents_run(argv)
 
     else:
         # No subcommand -> the terminal REPL is the documented default

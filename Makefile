@@ -196,6 +196,18 @@ rebuild-open:
 check-extensions:
 	bash scripts/rebuild.sh --check-extensions
 
+# --- database backups and restore drills (R-02) -------------------------------
+# Copies are made with the SQLite online-backup API, so a running server is
+# fine. These targets never modify a live database.
+db-backup:
+	.venv/bin/python scripts/db_backup.py backup
+
+db-verify:
+	.venv/bin/python scripts/db_backup.py verify
+
+db-drill:
+	.venv/bin/python scripts/db_restore_drill.py
+
 # --- ordered end-to-end pipeline --------------------------------------------
 pipeline:
 	$(MAKE) install

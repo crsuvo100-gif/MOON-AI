@@ -13,6 +13,7 @@ connections/
 data/
 data/agents/
 data/executions.db
+/backups/
 plugins/generated/
 
 # MOON runtime state
