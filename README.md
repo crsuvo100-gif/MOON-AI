@@ -17,6 +17,26 @@ or any internet connection.
 - **Cloud core** — globally accessible (configured; requires explicit approval + provisioning to go live).
 - **Hybrid router** — coordinates both environments.
 
+## Rebuild with the code-oss editor (extension included)
+
+MOON rebuilds reproducibly and checks that the code-oss extensions it relies on
+are actually installed. The Hermes Agent extension (`automaitiq.hermes-agent`),
+the ACP client (`formulahendry.acp-client` / `omercnet.vscode-acp`), and the
+Python tooling (`python`, `ruff`, `mypy-type-checker`, `pyrefly`, `black`,
+`pylint`, `debugpy`, `js-debug`) are all pre-installed in the code-oss
+extension directory.
+
+| Target | What it does |
+|--------|--------------|
+| `make rebuild` | venv → core deps → editable install → arrange → compile → package → pytest → live smoke → extension check |
+| `make rebuild-open` | same, then opens `moon.code-workspace` in code-oss |
+| `make check-extensions` | verifies the 15 core code-oss extensions (exit 1 if any is missing) |
+| `bash scripts/rebuild.sh --clean-venv` | same rebuild, but recreates `.venv` from scratch |
+
+`make rebuild` is safe to re-run: it never deletes sources and never touches
+git. Log output lands in `reports/rebuild-*.log`, and every step prints an
+`[ok]`/`[missing]` line for each extension plus a final `REBUILD OK`.
+
 ---
 
 ## Why this exists

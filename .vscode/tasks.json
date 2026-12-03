@@ -94,6 +94,27 @@
       "detail": "Run the full pipeline and then serve the project"
     },
     {
+      "label": "MOON: Rebuild (code-oss)",
+      "type": "shell",
+      "command": "make rebuild",
+      "group": "build",
+      "detail": "Reproducible rebuild: venv -> deps -> editable install -> arrange -> compile -> package -> pytest -> live smoke -> code-oss extension check"
+    },
+    {
+      "label": "MOON: Rebuild and open in code-oss",
+      "type": "shell",
+      "command": "make rebuild-open",
+      "group": "none",
+      "detail": "Rebuild MOON-AI and open moon.code-workspace in the code-oss editor"
+    },
+    {
+      "label": "MOON: Check code-oss extensions",
+      "type": "shell",
+      "command": "make check-extensions",
+      "group": "none",
+      "detail": "Verify the code-oss extensions already installed are present"
+    },
+    {
       "label": "hermes: Run AI task",
       "type": "shell",
       "command": "cd \"${workspaceFolder}\" && hermes -q \"$0\"",

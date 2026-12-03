@@ -22,6 +22,7 @@
 - Added regression tests: 17 PASS for CYCLONE (was 15). README and checkpoint updated.
 
 ### Added
+- `moon agents status|list|gc`: read-only inspection of the agent factory store plus staging/approved/quarantine counts, and age-based archiving of old staging/quarantine agents (`--apply` required; archives to `<root>/.gc/<timestamp>/`)
 - 50+ specialist agents across 8 categories (cyber, research, coding, security, voice, admin, creative, monitor)
 - 120 tools across 3 tiers (core, professional, advanced)
 - Three-layer memory system (conversation, workspace SQLite, semantic TF-IDF)

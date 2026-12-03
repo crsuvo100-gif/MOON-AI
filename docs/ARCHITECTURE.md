@@ -30,7 +30,8 @@ MOON/
 ├── tests/                   # test suite and fixtures
 ├── docs/                    # architecture, config, install, and deployment notes
 ├── skills/                  # installed skill definitions and reusable automation
-├── data/                    # runtime data
+├── data/                    # runtime data (canonical SQLite: executions.db)
+├── backups/                 # timestamped SQLite backups + manifests (restore points only)
 ├── connections/             # connection metadata
 ├── capabilities/            # installed capability registry data
 ├── deploy/                  # service definitions and runtime deployment config
@@ -136,6 +137,22 @@ MOON uses Ollama as the primary local LLM provider:
 | Voice | `make voice` | Typed/talked input → female voice output |
 
 ---
+
+## Data, state, and backups
+
+- **Canonical execution log:** `data/executions.db` (`executions` table, 116 rows at last audit). This is the live database the running service writes to; treat it as the source of truth.
+- **Legacy snapshot:** `.ori/state.sqlite` (`ori_kv`, 0 rows). It is an old, gitignored snapshot, not live state. Do not point writes or migrations at it without confirming what still reads it.
+- **Restore points:** `backups/<UTC-timestamp>/` holds per-database copies plus `manifest.json` (SHA-256, size, integrity check, per-table row counts). `backups/` is gitignored: these are disposable restore points, not state.
+
+Commands (safe against a running server — they use the SQLite online-backup API and never write to a live DB):
+
+```bash
+make db-backup   # new timestamped backup + manifest
+make db-verify   # re-hash the newest backup
+make db-drill    # restore newest backup to a throwaway dir, verify integrity/rows, report
+```
+
+Run `make db-drill` after any schema change and before any migration.
 
 ## Deployment
 
