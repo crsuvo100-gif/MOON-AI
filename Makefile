@@ -28,11 +28,14 @@ RECOMMENDED_EXTENSIONS := ms-python.python ms-python.vscode-pylance \
 .PHONY: help run test build serve clean install install-optional verify live \
         bootstrap editor-tools install-ollama arrange compile tree \
         agents agent-build agent-edit agent-rum agent-run agent-verify \
-        editor-open verify-full pipeline release serve-web
+        editor-open verify-full pipeline release serve-web \
+        rebuild rebuild-open check-extensions
 
 help:
 	@echo "MOON-AI targets (original): run test build serve clean install install-optional verify live"
 	@echo "MOON-AI targets (added):    bootstrap editor-tools install-ollama arrange compile tree agents agent-build agent-edit agent-rum agent-run agent-verify verify-full pipeline release serve-web"
+	@echo "MOON-AI rebuild targets:    rebuild | rebuild-open | check-extensions"
+	@echo "Rebuild sequence: make rebuild   (venv -> deps -> editable install -> arrange -> compile -> package -> pytest -> live smoke -> code-oss extension check)"
 	@echo "Build sequence: make install -> make build -> make arrange -> make compile -> make verify -> make serve"
 	@echo "All agents, one by one: make agents     |   Everything: make release"
 
@@ -177,6 +180,21 @@ editor-open:
 	fi; \
 	$(CODE) "$(CURDIR)/moon.code-workspace" --no-sandbox --disable-gpu --enable-unsafe-swiftshader >/dev/null 2>&1 & \
 	echo "[editor] opened $(CURDIR)/moon.code-workspace in code editor"
+
+# --- rebuild (code-oss integration) ------------------------------------------
+# Full reproducible rebuild: venv -> core deps -> editable install -> arrange ->
+# compile -> package build -> pytest -> live smoke -> code-oss extension check.
+# Safe to re-run: never deletes sources and never touches git.
+rebuild:
+	bash scripts/rebuild.sh
+
+# Same rebuild, then open moon.code-workspace in code-oss.
+rebuild-open:
+	bash scripts/rebuild.sh --open
+
+# Verify the extensions already installed in code-oss are all present.
+check-extensions:
+	bash scripts/rebuild.sh --check-extensions
 
 # --- ordered end-to-end pipeline --------------------------------------------
 pipeline:

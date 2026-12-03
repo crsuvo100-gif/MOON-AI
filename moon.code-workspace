@@ -21,16 +21,20 @@
   },
   "extensions": {
     "recommendations": [
+      "automaitiq.hermes-agent",
       "formulahendry.acp-client",
-      "github.vscode-pull-request-github",
-      "rangav.vscode-thunder-client",
-      "eamodio.gitlens",
+      "omercnet.vscode-acp",
       "ms-python.python",
-      "ms-python.vscode-pylance",
+      "meta.pyrefly",
+      "ms-python.mypy-type-checker",
+      "ms-python.pylint",
       "ms-python.black-formatter",
       "ms-python.debugpy",
+      "ms-vscode.js-debug",
       "jagreehal.rundebug",
-      "omercnet.vscode-acp",
+      "eamodio.gitlens",
+      "github.vscode-pull-request-github",
+      "rangav.vscode-thunder-client",
       "qwenlm.qwen-code-vscode-ide-companion"
     ]
   }
