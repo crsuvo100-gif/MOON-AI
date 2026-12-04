@@ -24,10 +24,10 @@ python setup_wizard.py --yes               # create .env with defaults
 ## Running Tests
 
 ```bash
-# All tests
-make test
-# or:
+# Fast tier (unit + integration, the default)
 python -m pytest tests -q
+# Whole suite in one run (slow + e2e included)
+make test
 
 # Specific test file
 python -m pytest tests/test_imports.py -v
@@ -35,6 +35,33 @@ python -m pytest tests/test_imports.py -v
 # With coverage (if installed)
 python -m pytest tests --cov=app --cov-report=term-missing
 ```
+
+### Test Tiers
+
+Every collected test is tagged with one tier marker at collection time, so runs
+can be narrowed without moving files or stamping individual tests. The mapping
+lives in `tests/conftest.py` (`_E2E_FILES` / `_SLOW_FILES`) and was derived from
+a measured `--durations=12` profile, not from file names.
+
+| Tier | Marker | Contents |
+| --- | --- | --- |
+| default (fast) | `unit`, `integration` | pure logic plus real store/HTTP/process boundaries, no live model |
+| slow | `slow` | measured >5s: multi-agent isolation, DB doctor, global connector, computer-use, v1.3 extensions |
+| e2e | `e2e` | end-to-end flows, usually with a live model: acceptance flow, e2e verification, live LLM, self-evolution |
+
+```bash
+python -m pytest tests -q                  # fast tier: the default (unit + integration)
+python -m pytest tests -m slow -q          # slow tier only
+python -m pytest tests -m e2e -q           # e2e tier only
+python -m pytest tests -m "" -q            # every test in one run
+```
+
+The suite is **1065 collected / 1064 passed + 1 skipped**. Narrowing loses
+nothing: fast 963 passed (22s) + slow 78 passed (113s) + e2e 23 passed (56s) = the
+same 1064 tests, with the one remaining skip being the headless Textual UI test,
+which skips itself when `textual.testing` is not installed. CI runs the fast tier
+and then the slow/e2e tier, so nothing is skipped there. Live-model tests also
+auto-skip when Ollama is unreachable.
 
 ### Test Categories
 
@@ -45,9 +72,9 @@ python -m pytest tests --cov=app --cov-report=term-missing
 | `tests/agent/` | Agent planning, execution, memory, recovery |
 | `tests/runtime/` | Runtime subsystem tests |
 | `tests/security/` | Security boundary tests |
-| `tests/test_*.py` | Feature-specific tests |
+| `tests/test_*.py` | Feature-specific tests (each is tagged a tier — see Test Tiers) |
 
-Total: **130 tests**
+Collected total: **1065** (1064 passed, 1 skipped).
 
 ---
 

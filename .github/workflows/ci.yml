@@ -24,5 +24,7 @@ jobs:
         run: ruff check app scripts tests main.py cli.py moon_terminal.py moon/
       - name: Typecheck (mypy)
         run: mypy app
-      - name: Test
+      - name: Test fast tier (unit plus integration, the default)
         run: python -m pytest tests -q
+      - name: Test slow and e2e tiers (opt in via marker)
+        run: python -m pytest tests -q -m "slow or e2e"

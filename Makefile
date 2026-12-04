@@ -51,7 +51,7 @@ run:
 
 # --- test (original) ---------------------------------------------------------
 test:
-	$(PY) -m pytest tests -q
+	$(PY) -m pytest tests -q && $(PY) -m pytest tests -q -m "slow or e2e"
 
 # --- build (original) --------------------------------------------------------
 build:

@@ -24,7 +24,7 @@ Legend: **R** = required (blocks a trustworthy release) · **Rec** = recommended
 
 | ID | Item | Action |
 | --- | --- | --- |
-| RC-01 | Test tiering | Split `tests/` into unit/integration/e2e; make the default run fast, `-m e2e` opt-in |
+| RC-01 | Test tiering | **done** — markers applied at collection (`unit` / `integration` / `slow` / `e2e`, no files moved); default run is the fast tier, `-m slow` / `-m e2e` opt in, CI runs both |
 | RC-02 | Coverage gate | Add coverage on `app/` with a threshold only after a baseline run |
 | RC-03 | Lockfile | `requirements.lock` generated from the working venv (231 pins) — **done**; still needs the clean-venv install proof from R-03 |
 | RC-04 | Toolchain hygiene | One venv, one ruff version, clear caches; document it in `docs/DEVELOPMENT.md` |
@@ -50,7 +50,7 @@ auth default. Each of those is a one-way door and needs a separate yes.
 
 ## Next 90 minutes of work (if approved)
 
-1. R-03 clean-venv install + record result (read-only).
-2. R-07 memory isolation test.
-3. RC-01 test tiering split with the full suite still 1057 passed.
+1. R-03 clean-venv install + record result (read-only). **done** — 1065 collected, 0 failed, 0 errors, 2 skipped.
+2. R-07 memory isolation test. **done** — 3 new tests, full suite 1064 passed.
+3. RC-01 test tiering split with the full suite still green. **done** — 1064 passed + 1 skipped across the three tiers: fast 963/1 in 22.4s, slow 78/1 in 113s, e2e 23/1 in 56s. Union is exactly 1065, so nothing is lost by narrowing.
 4. R-02 backup/restore, starting from a copy of both SQLite files.

@@ -76,9 +76,16 @@ app = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m \"not slow and not e2e\""
 asyncio_mode = "auto"
 filterwarnings = ["ignore::DeprecationWarning"]
+markers = [
+    "unit: pure logic, no DB/HTTP/process/model",
+    "integration: real store/HTTP/process boundaries, no live model (default tier)",
+    "slow: measured >5s, opt in with -m slow",
+    "e2e: multi-component flow, often with a live model, opt in with -m e2e",
+    "live: test requires a live model backend (Ollama); auto-skipped when unreachable.",
+]
 
 [tool.ruff]
 line-length = 100

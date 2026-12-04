@@ -65,11 +65,71 @@ def pytest_configure(config):
             sys.path.append(_dir)
 
 
+# === Test tiering (RC-01) =====================================================
+# Every collected test is tagged with one tier marker at collection time, so the
+# suite can be narrowed without moving files or stamping 1000+ tests:
+#
+#   unit        pure logic -- no DB, HTTP, process or model
+#   integration real store/HTTP/process boundaries, no live model   <- default
+#   slow        measured >5s (see `--durations=12`); opt in with `-m slow`
+#   e2e         multi-component flow, often with a live model; opt in with `-m e2e`
+#
+# Default run is unit + integration. CI runs the fast tier and then the
+# slow/e2e tier, so nothing is silently skipped in CI. Tiers were derived from
+# the recorded `--durations=12` profile, not from guesswork: the >5s files and
+# the four end-to-end flows are listed explicitly below.
+
+_E2E_FILES = frozenset(
+    {
+        "tests/test_acceptance_flow.py",
+        "tests/test_e2e_verification.py",
+        "tests/test_live_llm_integration.py",
+        "tests/test_self_evolution.py",
+    }
+)
+
+_SLOW_FILES = frozenset(
+    {
+        "tests/test_computer_use.py",
+        "tests/test_doctor_databases.py",
+        "tests/test_global_connector.py",
+        "tests/test_per_agent_brains.py",
+        "tests/unit/test_v13_additive_extensions.py",
+    }
+)
+
+_TIER_MARKERS = frozenset({"unit", "integration", "slow", "e2e"})
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+def _tier_for(rel_path: str) -> str:
+    if rel_path in _E2E_FILES:
+        return "e2e"
+    if rel_path in _SLOW_FILES:
+        return "slow"
+    if rel_path.startswith("tests/unit/"):
+        return "unit"
+    return "integration"
+
+
+def _apply_tier_markers(items: list) -> None:
+    for item in items:
+        path = getattr(item, "path", None)
+        if path is None:
+            continue
+        rel = os.path.relpath(path, _REPO_ROOT).replace(os.sep, "/")
+        # A file-level marker (written by hand) always wins over the mapping.
+        if {m.name for m in item.iter_markers()} & _TIER_MARKERS:
+            continue
+        item.add_marker(getattr(pytest.mark, _tier_for(rel)))
+
+
 # Session-wide reachability (computed once).
 _OLLAMA_UP = _ollama_reachable()
 
 
 def pytest_collection_modifyitems(config, items):
+    _apply_tier_markers(items)
     if _OLLAMA_UP:
         return
     skip = pytest.mark.skip(
