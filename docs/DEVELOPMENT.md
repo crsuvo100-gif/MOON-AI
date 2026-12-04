@@ -196,6 +196,41 @@ include the regenerated file in the same commit.
 
 ---
 
+## Backups and Restore Drills
+
+Backup and restore are scripted so a restore is always a rehearsal, never an assumption.
+
+```bash
+# timestamped copy of every state database + manifest (hashes, row counts, schema version)
+python scripts/db_backup.py backup --out backups
+
+# rehearse the restore: copies each backup aside, restores into a scratch location,
+# compares integrity, row counts, table contents and schema version against the manifest,
+# and proves the live files were not touched
+python scripts/db_restore_drill.py --out backups --report reports/db_restore_drill.md
+```
+
+The drill exits non-zero if anything differs, so it is safe to run in CI or before a migration.
+
+### Schema version
+
+`data/executions.db` and `.ori/state.sqlite` carry a `schema_version` table recording the
+schema shape they were created with (currently `1`). Without it a restore cannot distinguish
+"same data, older schema" from "same data, new schema".
+
+```bash
+python scripts/db_version.py check                                  # read-only; exits 1 if unversioned
+python scripts/db_version.py stamp --db data/executions.db           # writes, explicit path only
+python scripts/db_version.py stamp --db data/executions.db --allow-live   # only after a backup
+```
+
+`stamp` refuses the two live state databases unless `--allow-live` is passed, so the live
+stores are never migrated by accident. Stamping or migrating a live store is a schema change:
+take a backup first, then re-run the drill before and after. Until the live stores are stamped,
+`check` reports `MISSING` by design.
+
+---
+
 ## Submitting Changes
 
 ```bash

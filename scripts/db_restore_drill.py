@@ -16,12 +16,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import shutil
 import sqlite3
 import sys
 import tempfile
 import time
 from pathlib import Path
+
+from db_version import read_schema_version
 
 LIVE = [Path(p) for p in ("data/executions.db", ".ori/state.sqlite")]
 
@@ -43,7 +44,12 @@ def fingerprint(path: Path) -> dict:
                 "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
             )
         }
-    return {"integrity_check": integrity, "tables": tables, "sha256": sha256(path)}
+    return {
+        "integrity_check": integrity,
+        "tables": tables,
+        "schema_version": read_schema_version(path),
+        "sha256": sha256(path),
+    }
 
 
 def restore_copy(src: Path, dst: Path) -> None:
@@ -98,6 +104,11 @@ def main() -> int:
                     problems.append(f"integrity_check={got['integrity_check']}")
                 if got["tables"] != db["tables"]:
                     problems.append(f"table mismatch {got['tables']} != {db['tables']}")
+                expected_version = db.get("schema_version")
+                if got.get("schema_version") != expected_version:
+                    problems.append(
+                        f"schema_version mismatch {got.get('schema_version')} != {expected_version}"
+                    )
                 ok = not problems
             except Exception as exc:  # noqa: BLE001
                 ok, got, problems = False, {}, [str(exc)]
@@ -111,6 +122,7 @@ def main() -> int:
                     "problems": problems,
                     "rows": sum(got.get("tables", {}).values()),
                     "tables": got.get("tables", {}),
+                    "schema_version": got.get("schema_version"),
                 }
             )
             print(f"{'PASS' if ok else 'FAIL'}  {db['path']} -> {src_name} ({sum(got.get('tables', {}).values())} rows)")
@@ -126,12 +138,13 @@ def main() -> int:
         f"- Databases: {len(rows)}",
         f"- Result: **{'PASS' if ok_all else 'FAIL'}**",
         "",
-        "| Source | Backup | Rows | Tables | Result |",
-        "| --- | --- | --- | --- | --- |",
+        "| Source | Backup | Rows | Tables | Schema | Result |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for r in rows:
         lines.append(
             f"| `{r['source']}` | `{r['backup']}` | {r['rows']} | `{r['tables']}` | "
+            f"{r['schema_version']} | "
             f"{'PASS' if r['ok'] else 'FAIL: ' + '; '.join(r['problems'])} |"
         )
     live_status = "yes" if untouched else "NO — external writer observed"

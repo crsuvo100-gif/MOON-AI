@@ -13,7 +13,7 @@ Legend: **R** = required (blocks a trustworthy release) · **Rec** = recommended
 | ID | Item | Action | Gate before doing |
 | --- | --- | --- | --- |
 | R-01 | Declare the canonical tree | Root is canonical; move/archive (never delete) `_MERGED_FROM_OUTER_MOON_AI/` and decide `build/`'s role in one sentence in `docs/ARCHITECTURE.md` | Human approval — it is destructive |
-| R-02 | SQLite versioning + backup/restore | Add a schema-version table, a backup command (timestamped copy + integrity check), and a restore note; apply to both `data/executions.db` and `.ori/state.sqlite` | Backups must be verified by a restore drill on a copy first |
+| R-02 | SQLite versioning + backup/restore | Add a schema-version table, a backup command (timestamped copy + integrity check), and a restore note; apply to both `data/executions.db` and `.ori/state.sqlite` | Backups must be verified by a restore drill on a copy first. **Tooling + drill done (verified on copies, negative case fails correctly); the version table itself is not yet written to either live store** — that is a live-data migration and needs a separate approval. |
 | R-03 | Clean-venv reproducibility | `pip install -r requirements.txt` in an empty venv, run the suite, record the diff vs the dev venv | None (read-only until a lockfile is added) |
 | R-04 | Secret/dependency hygiene | `gitleaks`-style scan of tracked files; `pip audit` against the pinned set; document that `.env` is untracked | Nothing — but no secret values are printed |
 | R-05 | Voice decision | Either add a real `voice` CLI subcommand or remove the implication from README/docs | Product decision: is voice in scope? |
@@ -53,4 +53,4 @@ auth default. Each of those is a one-way door and needs a separate yes.
 1. R-03 clean-venv install + record result (read-only). **done** — 1065 collected, 0 failed, 0 errors, 2 skipped.
 2. R-07 memory isolation test. **done** — 3 new tests, full suite 1064 passed.
 3. RC-01 test tiering split with the full suite still green. **done** — 1064 passed + 1 skipped across the three tiers: fast 963/1 in 22.4s, slow 78/1 in 113s, e2e 23/1 in 56s. Union is exactly 1065, so nothing is lost by narrowing.
-4. R-02 backup/restore, starting from a copy of both SQLite files.
+4. R-02 backup/restore, starting from a copy of both SQLite files. **in progress — tooling and drill done on copies** (schema version recorded in manifests and checked on restore; negative case fails correctly); applying the version table to the two live stores is a migration of live data and waits for a separate go-ahead.

@@ -19,11 +19,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import shutil
 import sqlite3
 import sys
 import time
 from pathlib import Path
+
+from db_version import read_schema_version
 
 DEFAULT_SOURCES = ["data/executions.db", ".ori/state.sqlite"]
 DEFAULT_OUT = "backups"
@@ -104,9 +105,14 @@ def cmd_backup(args: argparse.Namespace) -> int:
             continue
         info["source"] = str(src)
         info["backup_file"] = dst.name
+        info["schema_version"] = read_schema_version(src)
         manifest["databases"].append(info)
         flag = "OK" if info["integrity_check"] == "ok" else "CORRUPT"
-        print(f"{flag:8}  {src} -> {dst.name} ({info['size_bytes']} bytes, {sum(info['tables'].values())} rows)")
+        print(
+            f"{flag:8}  {src} -> {dst.name} "
+            f"({info['size_bytes']} bytes, {sum(info['tables'].values())} rows, "
+            f"schema v{info['schema_version'] if info['schema_version'] is not None else 'unknown'})"
+        )
 
     (target / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"\nmanifest: {target / 'manifest.json'}")
@@ -165,9 +171,9 @@ def main() -> int:
     b.add_argument("--source", action="append", default=None, help="explicit source (repeatable); overrides discovery")
     b.set_defaults(func=cmd_backup)
 
-    l = sub.add_parser("list")
-    l.add_argument("--out", default=DEFAULT_OUT)
-    l.set_defaults(func=cmd_list)
+    list_parser = sub.add_parser("list")
+    list_parser.add_argument("--out", default=DEFAULT_OUT)
+    list_parser.set_defaults(func=cmd_list)
 
     v = sub.add_parser("verify")
     v.add_argument("--out", default=DEFAULT_OUT)
