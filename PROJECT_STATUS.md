@@ -48,3 +48,15 @@ Command-execution surfaces are behind the same token gate.
 | D-06 | `doctor` creates missing runtime dirs; SQLite connections closed via finalizer. |
 
 See `TEST_REPORT.md` for exact commands and evidence.
+
+## Resume log (2026-12-04)
+
+P0 documentation gate completed and merged (see `FEATURE_INVENTORY.md`,
+`PROJECT_AUDIT.md`, commit `64b6dd6`). Then:
+
+| ID | Item | Result |
+| --- | --- | --- |
+| R-07 | Agent memory isolation | Done — new `tests/test_memory_isolation.py`, 3 tests: separate store backends never share rows (storage-layer check, not just the query filter), explicit store bypasses the default singleton, and one shared backend still isolates by agent in both directions. Full suite **1064 passed** (exit 0). |
+
+The date-stamped snapshot above remains accurate for HEAD `7e8a8f2`; this log is
+where later measurements are recorded rather than rewriting old numbers.
