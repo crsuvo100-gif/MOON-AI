@@ -19,15 +19,15 @@ def _ensure_paths():
         _td = os.path.dirname(os.path.dirname(_spec.origin))
         if _td not in sys.path:
             sys.path.insert(0, _td)
-    # Also add local venv site-packages
-    for _vn in (
-        os.path.join(os.path.dirname(os.path.dirname(__file__)), ".venv", "lib",
-                     f"python{sys.version_info.major}.{sys.version_info.minor}", "site-packages"),
-        os.path.join(os.path.dirname(os.path.dirname(__file__)), "terminal_moon", ".venv", "lib",
-                     f"python{sys.version_info.major}.{sys.version_info.minor}", "site-packages"),
-    ):
-        if _vn not in sys.path and os.path.isdir(_vn):
-            sys.path.insert(0, _vn)
+    # Add the running interpreter's site-packages. Never point at a checked-in
+    # .venv: an old non-editable install there (e.g. a stale plugins/loader.py)
+    # shadows the repo copy and makes results depend on which venv pytest runs
+    # under. The active env already provides its own deps.
+    import sysconfig
+
+    _site = sysconfig.get_paths()["purelib"]
+    if _site not in sys.path:
+        sys.path.insert(0, _site)
 
 
 def _module_names(pkg, prefix):
