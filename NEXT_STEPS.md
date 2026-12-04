@@ -1,0 +1,56 @@
+# NEXT_STEPS.md — the remaining wall, ranked
+
+Status at recording time: P0 documentation complete, P1 baseline re-run
+(1057 passed). Everything below is ordered by "must happen before you trust
+the system" → "should happen" → "nice to have". Nothing here is work already
+claimed as done unless the evidence column points at a file.
+
+Legend: **R** = required (blocks a trustworthy release) · **Rec** = recommended
+(quality/hygiene) · **Miss** = missing capability.
+
+## Required (R)
+
+| ID | Item | Action | Gate before doing |
+| --- | --- | --- | --- |
+| R-01 | Declare the canonical tree | Root is canonical; move/archive (never delete) `_MERGED_FROM_OUTER_MOON_AI/` and decide `build/`'s role in one sentence in `docs/ARCHITECTURE.md` | Human approval — it is destructive |
+| R-02 | SQLite versioning + backup/restore | Add a schema-version table, a backup command (timestamped copy + integrity check), and a restore note; apply to both `data/executions.db` and `.ori/state.sqlite` | Backups must be verified by a restore drill on a copy first |
+| R-03 | Clean-venv reproducibility | `pip install -r requirements.txt` in an empty venv, run the suite, record the diff vs the dev venv | None (read-only until a lockfile is added) |
+| R-04 | Secret/dependency hygiene | `gitleaks`-style scan of tracked files; `pip audit` against the pinned set; document that `.env` is untracked | Nothing — but no secret values are printed |
+| R-05 | Voice decision | Either add a real `voice` CLI subcommand or remove the implication from README/docs | Product decision: is voice in scope? |
+| R-06 | E2E for R-03/R-04 | One scripted flow: submit task → permission gate → result; one learning cycle with a recorded assertion | A deterministic test double for the model |
+| R-07 | Memory isolation test | Two agents, separate stores, prove no bleed | None |
+
+## Recommended (Rec)
+
+| ID | Item | Action |
+| --- | --- | --- |
+| RC-01 | Test tiering | Split `tests/` into unit/integration/e2e; make the default run fast, `-m e2e` opt-in |
+| RC-02 | Coverage gate | Add coverage on `app/` with a threshold only after a baseline run |
+| RC-03 | Lockfile | `requirements.lock` generated from the working venv (231 pins) — **done**; still needs the clean-venv install proof from R-03 |
+| RC-04 | Toolchain hygiene | One venv, one ruff version, clear caches; document it in `docs/DEVELOPMENT.md` |
+| RC-05 | Docs completeness | `docs/ARCHITECTURE.md`, `DEPLOY.md`, `SECURITY.md` exist; add a runbook for "API up but agents not" and for backup/restore |
+| RC-06 | Error-shape consistency | Confirm every `/api/*` failure returns the same JSON envelope; fix outliers |
+| RC-07 | Config validation | Fail fast on missing required env vars at startup, with a clear message (not a traceback in the middle of a request) |
+| RC-08 | Log redaction | Ensure tokens/keys never reach logs; add a test that canaries a token |
+
+## Missing (Miss) — not promised, so not broken
+
+| ID | Item | Why it matters | Cost |
+| --- | --- | --- | --- |
+| M-01 | Voice CLI | README-level expectation; currently no wired path | Small if scope is "status + say" |
+| M-02 | Metrics/health depth | `/api/health` exists; no dependency graph or SLO signal | Small |
+| M-03 | Structured logging | Ops triage | Medium |
+| M-04 | First-class release artifact | Clean wheel + SBOM | Medium |
+
+## Explicitly out of scope without new approval
+
+Deleting any duplicate, venv, cache, or DB; migrating either SQLite store;
+pushing to `origin`; changing the bind address from loopback; weakening the
+auth default. Each of those is a one-way door and needs a separate yes.
+
+## Next 90 minutes of work (if approved)
+
+1. R-03 clean-venv install + record result (read-only).
+2. R-07 memory isolation test.
+3. RC-01 test tiering split with the full suite still 1057 passed.
+4. R-02 backup/restore, starting from a copy of both SQLite files.

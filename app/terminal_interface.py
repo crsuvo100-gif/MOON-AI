@@ -143,21 +143,19 @@ def _resolve_terminal_token() -> str:
     ``MOON_TERMINAL_TOKEN`` is the canonical, documented name (.env.example).
     The older ``MOON-AI_TERMINAL_TOKEN`` and the raw pydantic field name are
     still accepted so existing deployments do not lose their auth gate.
-    Explicit environment variables take precedence over a blank .env value,
-    but a value loaded through Settings (including from .env) wins when set.
+    Explicit environment variables always win (12-factor); the value loaded
+    through Settings — including a developer ``.env`` file — is the fallback.
     """
-    values = []
+    for name in ("MOON_TERMINAL_TOKEN", "MOON-AI_TERMINAL_TOKEN", "TERMINAL_ACCESS_TOKEN"):
+        value = (os.environ.get(name) or "").strip()
+        if value:
+            return value
     try:
         from app.config.settings import get_settings
-        values.append(get_settings().terminal_access_token)
+        value = str(get_settings().terminal_access_token or "").strip()
     except Exception:  # noqa: BLE001 - auth must never prevent startup
-        pass
-    for name in ("MOON_TERMINAL_TOKEN", "MOON-AI_TERMINAL_TOKEN", "TERMINAL_ACCESS_TOKEN"):
-        values.append(os.environ.get(name, ""))
-    for value in values:
-        if value and str(value).strip():
-            return str(value).strip()
-    return ""
+        return ""
+    return value
 
 
 try:
