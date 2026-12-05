@@ -23,7 +23,7 @@ huggingface_hub>=0.22
 requests>=2.31
 beautifulsoup4>=4.12
 playwright>=1.43
-pillow>=10.3
+pillow>=12.3.0
 pytesseract>=0.3
 pypdf>=4.2
 
