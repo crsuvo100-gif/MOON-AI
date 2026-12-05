@@ -1,0 +1,17 @@
+# One query per line. '#' starts a comment.
+# Intended reaction / UI GIFs only — nothing here is auto-used.
+
+# generic reactions
+thumbs up
+clap
+ok hand
+this is fine
+mind blown
+# code / dev
+works on my machine
+rubber duck debugging
+merge conflict
+# approval / progress
+loading
+no chance
+yes

@@ -1,0 +1,65 @@
+{
+  "slug": "deepscan",
+  "name": "DeepScan",
+  "type": "OauthApplication",
+  "owner_login": "deepscan",
+  "categories": "Code quality;Code review",
+  "tagline": "Advanced static analysis for automatically finding runtime errors in JavaScript, TypeScript, React, and Vue code",
+  "installation_count": 3730,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/deepscan",
+  "docs_url": "https://deepscan.io/docs/",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<p>Tired of the troubles with JavaScript? DeepScan can help you.</p> <p>DeepScan is an advanced static analysis tool engineered to support JavaScript, TypeScript, React, and Vue.js.</p> <p>You can use DeepScan to find possible runtime errors and quality issues instead of coding conventions. Integrate with your GitHub repositories to get quality insight into your web project.</p>",
+  "sources": "recently-added",
+  "raw": {
+    "bgColor": "2148b1",
+    "businessId": "Business registration number: 120-87-15657",
+    "categories": [
+      {
+        "name": "Code quality",
+        "slug": "code-quality"
+      },
+      {
+        "name": "Code review",
+        "slug": "code-review"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://deepscan.io/docs/",
+    "euTrader": "Yes - Classifies as a trader in the European Union",
+    "extendedDescription": "<h4>Better Understand Your JavaScript</h4>\n<p>DeepScan supports data-flow analysis understanding the execution flow of your program. With lower false alarm rates, you can find possible runtime errors and code issues without running it.</p>\n<h4>Always Know The Quality Status of Your Team</h4>\n<p>Once you configure your team and GitHub repository, DeepScan continuously analyzes your projects as commits are pushed. You can always get to know an overall picture of your team's quality status.</p>\n<h4>Track Issues Over Time</h4>\n<p>Issues are automatically merged even if code changes, so you can track the code issues over time.</p>\n<h4>Maintain Your Grade</h4>\n<p>You can get a simple grade which indicates relative goodness of your project with open source projects.</p>",
+    "fullDescription": "<p>Tired of the troubles with JavaScript? DeepScan can help you.</p>\n<p>DeepScan is an advanced static analysis tool engineered to support JavaScript, TypeScript, React, and Vue.js.</p>\n<p>You can use DeepScan to find possible runtime errors and quality issues instead of coding conventions. Integrate with your GitHub repositories to get quality insight into your web project.</p>",
+    "id": 1466,
+    "installationCount": 3730,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "OauthApplication",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/1466?s=400&v=4",
+    "llmsInUse": null,
+    "name": "DeepScan",
+    "ownerImage": "https://avatars.githubusercontent.com/u/20652866?s=48&v=4",
+    "ownerLogin": "deepscan",
+    "ownerSafeProfileName": "DeepScan",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://deepscan.io/legal/privacy/",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": "private",
+    "repositoryUrl": null,
+    "shortDescription": "Advanced static analysis for automatically finding runtime errors in JavaScript, TypeScript, React, and Vue code",
+    "slug": "deepscan",
+    "statusUrl": "https://status.deepscan.io",
+    "supportEmail": null,
+    "supportUrl": "https://deepscan.io/contact/",
+    "thirdPartyServices": "PayPal, 2Checkout, Google Analytics, Sentry",
+    "tosUrl": "https://deepscan.io/legal/terms/",
+    "traderAddress": "123, Olympic-ro 35-gil, Songpa-gu, Seoul, Republic of Korea",
+    "transparencyDisclosure": "<h2>System and Operational Security</h2>\n<ul>\n<li>DeepScan systems are hosted in data centers managed by Amazon Web Services.</li>\n<li>DeepScan system accesses are logged and tracked for auditing purposes</li>\n<li>Firewall is used to help block unauthorized system accesses</li>\n</ul>\n<h2>Authentication and Data Transmission</h2>\n<ul>\n<li>All connections are encrypted over HTTPS and all data are always transmitted over SSL</li>\n<li>Passwords for external applications like GitHub are never stored</li>\n<li>Integrations with external apps are done via OAuth</li>\n</ul>\n<h2>User Source Code Handling</h2>\n<ul>\n<li>User source code is transmitted over HTTPS and never executed as DeepScan is a static analysis tool</li>\n<li>User source code is immediately and completely deleted after each analysis</li>\n<li>Analysis results stored in our database include minimal information about the source code:\n<ul>\n<li>Grade, current merged issues for the project, detected issues for each analysis, and issue statuses</li>\n<li>An issue mainly includes impact, message, location, and code fragment</li>\n</ul>\n</li>\n</ul>\n<h2>Personal Information</h2>\n<ul>\n<li>We collect minimal information including GitHub account and GitHub email address</li>\n<li>Personal information is collected through GitHub when you grant access to the DeepScan application</li>\n<li>Personal information is used only for:\n<ul>\n<li>Responding to your inquiries, providing services, or completing transactions you have requested</li>\n<li>Sending you information regarding the DeepScan service, changes to our policies, and/or other administrative tasks</li>\n</ul>\n</li>\n<li>Personal information is completely removed when you delete your DeepScan account</li>\n</ul>",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "deepscan.io"
+    ]
+  }
+}

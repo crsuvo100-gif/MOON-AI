@@ -1,0 +1,50 @@
+{
+  "pull-request-size": {
+    "repo": "noqcks/pull-request-size",
+    "status": "ok",
+    "commit": "c0c77afca50e7d5ba7d2787f3ca646b4d21f6cde",
+    "commit_short": "c0c77afca5",
+    "files": 74,
+    "size_mb": 2,
+    "license_files": [
+      "LICENSE"
+    ],
+    "cloned_seconds": 2.3
+  },
+  "ranger": {
+    "repo": "reporanger/ranger",
+    "status": "ok",
+    "commit": "3a8de41c03b2b0620b4ec4122e821a57993a3caa",
+    "commit_short": "3a8de41c03",
+    "files": 97,
+    "size_mb": 8,
+    "license_files": [
+      "LICENSE"
+    ],
+    "cloned_seconds": 2.7
+  },
+  "octobox": {
+    "repo": "octobox/octobox",
+    "status": "ok",
+    "commit": "404c31c89a77301efc1d3aa04ec44be7b94c55d7",
+    "commit_short": "404c31c89a",
+    "files": 2001,
+    "size_mb": 24,
+    "license_files": [
+      "LICENSE.txt"
+    ],
+    "cloned_seconds": 6.1
+  },
+  "launchdarkly-agent": {
+    "repo": "launchdarkly/launchdarkly-github-agent",
+    "status": "ok",
+    "commit": "6bee872217759348fa5da96484f86d0d0208486a",
+    "commit_short": "6bee872217",
+    "files": 89,
+    "size_mb": 2,
+    "license_files": [
+      "LICENSE.md"
+    ],
+    "cloned_seconds": 1.8
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "azure-boards",
+  "name": "Azure Boards",
+  "type": "Integration",
+  "owner_login": "microsoft",
+  "categories": "Project management",
+  "tagline": "Connects Azure Boards with GitHub to plan, track, and discuss work across your teams",
+  "installation_count": 140198,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/azure-boards",
+  "docs_url": "https://docs.microsoft.com/azure/devops/boards/index?view=azure-devops",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<h3>Plan, track, and discuss work across your teams</h3> <p><a href=\"https://azure.microsoft.com/services/devops/boards/?nav=min\">Azure Boards</a> offers Kanban boards, backlogs, and dashboards for flexible work tracking that is fully connected to the code and issues for all your projects – big and small.</p> <p><strong>A separate <a href=\"https://azure.microsoft.com/pricing/details/devops/azure-devops-services/\">Azure DevOps Services subscription</a> is required.</strong> We'll help you get started for free if you don't already have one.</p>",
+  "sources": "recently-added|recommended",
+  "raw": {
+    "bgColor": "ffffff",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Project management",
+        "slug": "project-management"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://docs.microsoft.com/azure/devops/boards/index?view=azure-devops",
+    "euTrader": null,
+    "extendedDescription": "<h3>🔗 Connected from idea to release</h3>\n<p>Track all your ideas at every development stage and keep your team aligned with all code changes and issues in GitHub, which can be linked directly to Azure Boards work items.</p>\n<h3>👓 Scales to visualize all your work</h3>\n<p>Make <em>all</em> your work visible and control work-in-progress using a pre-configured Kanban board, whether you're working within 1 repository, 100, or more.</p>\n<h3>👍 Scrum ready</h3>\n<p>Use built-in scrum boards and agile planning tools to help your teams run sprints, stand-ups, and estimation against capacity.</p>\n<h3>📊 Built for insights</h3>\n<p>Gain new insights into the health and status of your project with powerful analytics tools and dashboard widgets.</p>",
+    "fullDescription": "<h3>Plan, track, and discuss work across your teams</h3>\n<p><a href=\"https://azure.microsoft.com/services/devops/boards/?nav=min\">Azure Boards</a> offers Kanban boards, backlogs, and dashboards for flexible work tracking that is fully connected to the code and issues for all your projects – big and small.</p>\n<p><strong>A separate <a href=\"https://azure.microsoft.com/pricing/details/devops/azure-devops-services/\">Azure DevOps Services subscription</a> is required.</strong> We'll help you get started for free if you don't already have one.</p>",
+    "id": 4085,
+    "installationCount": 140198,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/4085?s=400&v=4",
+    "llmsInUse": null,
+    "name": "Azure Boards",
+    "ownerImage": "https://avatars.githubusercontent.com/u/6154722?s=48&v=4",
+    "ownerLogin": "microsoft",
+    "ownerSafeProfileName": "Microsoft",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://privacy.microsoft.com/privacystatement/",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": null,
+    "repositoryUrl": null,
+    "shortDescription": "Connects Azure Boards with GitHub to plan, track, and discuss work across your teams",
+    "slug": "azure-boards",
+    "statusUrl": "https://status.dev.azure.com",
+    "supportEmail": null,
+    "supportUrl": "https://azure.microsoft.com/support/devops/",
+    "thirdPartyServices": null,
+    "tosUrl": "https://azure.microsoft.com/support/legal/",
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "opensource.microsoft.com",
+      "microsoft.com"
+    ]
+  }
+}

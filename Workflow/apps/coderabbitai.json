@@ -1,0 +1,63 @@
+{
+  "slug": "coderabbitai",
+  "name": "CodeRabbit",
+  "type": "Integration",
+  "owner_login": "coderabbitai",
+  "categories": "AI Assisted;Code review",
+  "tagline": "Faster AI code reviews and agentic app security. Ship code 2x faster with half as many bugs",
+  "installation_count": 392601,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/coderabbitai",
+  "docs_url": "https://docs.coderabbit.ai/",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<h2>CodeRabbit: The Governance and Control Layer for Agentic Software Development</h2>",
+  "sources": "recommended",
+  "raw": {
+    "bgColor": "FFFFFF",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "AI Assisted",
+        "slug": "ai-assisted"
+      },
+      {
+        "name": "Code review",
+        "slug": "code-review"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://docs.coderabbit.ai/",
+    "euTrader": "No - Does not classify as a trader in the European Union",
+    "extendedDescription": "<p>Review, triage, explain, and secure your code at agentic speed.</p>\n<p>Agentic coding has made software creation abundant. The review and validation processes built for human-scale change cannot keep up with agent-scale velocity and output.</p>\n<p>CodeRabbit helps software development teams trust their agentic code through governance and control guardrails. Review, triage, explain, and secure your code changes so you can ship confidently while moving at agentic speed.</p>\n<p>When AI agents generate the majority of your code, developers need a new way to ensure it fits its purpose and their company’s standards. That’s what CodeRabbit does for you.</p>\n<h3>Key Features</h3>\n<ol>\n<li><strong>CodeRabbit Review</strong>: Challenges every change before merge, ensuring only the best code lands in your codebase.</li>\n<li><strong>CodeRabbit Triage</strong>: Ranks your PR queue by value, impact, and risk, so you spend your time on the right work and ship fast.</li>\n<li><strong>CodeRabbit Explain</strong>: Helps you understand every code change so you can accurately judge it before it ships.</li>\n<li><strong>CodeRabbit Secure</strong>: Deep scans your repository to monitor the impact of every commit and fix security vulnerabilities.</li>\n<li><strong>CodeRabbit Verify</strong>: Agentic app testing for QA teams. Verify your app functionality with auto-generated tests.</li>\n</ol>\n<h3>🚀 Get Started Free</h3>\n<p>Install the CodeRabbit app in your GitHub organization, select your repositories, and CodeRabbit will review your next pull request.</p>\n<p>Public repositories are free to use with CodeRabbit.</p>\n<h3>Data Privacy</h3>\n<p>LLM queries are ephemeral. Your data stays confidential and solely fine-tunes your reviews. You can opt out of data storage.<br>\nCheck our <a href=\"https://coderabbit.ai/privacy-policy\">Privacy Policy</a></p>\n<h3>🔗 Get connected</h3>\n<p>Connect with our Discord community <a href=\"http://discord.gg/coderabbit\">CodeRabbit</a> 💬👥</p>",
+    "fullDescription": "<h2>CodeRabbit: The Governance and Control Layer for Agentic Software Development</h2>",
+    "id": 15799,
+    "installationCount": 392601,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/15799?s=400&v=4",
+    "llmsInUse": null,
+    "name": "CodeRabbit",
+    "ownerImage": "https://avatars.githubusercontent.com/u/132028505?s=48&v=4",
+    "ownerLogin": "coderabbitai",
+    "ownerSafeProfileName": "CodeRabbit",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://coderabbit.ai/privacy-policy",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": "private",
+    "repositoryUrl": null,
+    "shortDescription": "Faster AI code reviews and agentic app security. Ship code 2x faster with half as many bugs",
+    "slug": "coderabbitai",
+    "statusUrl": "https://status.coderabbit.ai/",
+    "supportEmail": null,
+    "supportUrl": "https://coderabbit.ai/",
+    "thirdPartyServices": "Please refer the sub-processors here https://www.coderabbit.ai/dpa",
+    "tosUrl": "https://coderabbit.ai/terms-of-service",
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": []
+  }
+}

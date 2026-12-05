@@ -1,0 +1,65 @@
+{
+  "slug": "linear",
+  "name": "Linear",
+  "type": "Integration",
+  "owner_login": "linear",
+  "categories": "Project management;AI Assisted",
+  "tagline": "Automate your pull request and commit workflows and keep issues synced both ways",
+  "installation_count": 362892,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/linear",
+  "docs_url": "https://linear.app/docs",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<p>Linear's GitHub integration keeps your work in sync in both applications. It links issues to Pull Requests and commits so that issues update automatically from In Progress to Done as the PR moves from drafted to merged – there is no need to update the issue in Linear at all.</p>",
+  "sources": "recommended",
+  "raw": {
+    "bgColor": "0F1012",
+    "businessId": "Employer identification number: 30-1164251",
+    "categories": [
+      {
+        "name": "Project management",
+        "slug": "project-management"
+      },
+      {
+        "name": "AI Assisted",
+        "slug": "ai-assisted"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://linear.app/docs",
+    "euTrader": "Yes - Classifies as a trader in the European Union",
+    "extendedDescription": "<h2>Connect</h2>\n<p><a href=\"http://linear.app/settings/integrations/github\">Install the Linear integration</a> to automatically sync pull request status updates to Linear issues.</p>\n<h2>Overview</h2>\n<p>Linear's GitHub integration keeps your work in sync in both applications. It links issues to Pull Requests and commits so that issues update automatically from In Progress to Done as the PR moves from drafted to merged – there is no need to update the issue in Linear at all.</p>\n<p>Issues created on GitHub can be synced across to Linear automatically, and comments and other updates are reflected both ways. Move even faster by using a keyboard shortcut that creates the issue's git branch name, assigns the issue and moves the issue to In Progress in one step.</p>\n<h2>How it works</h2>\n<p>Configure the GitHub integration in a couple of minutes by authenticating and selecting which repos to connect to Linear. Once you do, anyone in the workspace can start linking PRs and commits.</p>\n<p>Link PRs and commits to issues in a few ways. Use the issue ID in the branch name or PR title before creating the PR. To link multiple PRs, or link issues after creating the PR, use magic words along with the issue ID in the PR description or commit message. This will create a link to the PR in the Linear issue and a linkback to Linear from the PR.</p>\n<p>Set workflow automations on a per team basis so that issues move through different issue statuses based on PR/commit status. Turn on a couple of account preferences settings to enable personal GitHub automations that auto-assign issues and move them to In Progress.</p>\n<p>Connect your chosen repos to sync newly created GitHub issues to your desired teams on Linear — useful for open source projects. Comments, status, assignee and other states are synced both ways between Linear and GitHub.</p>",
+    "fullDescription": "<p>Linear's GitHub integration keeps your work in sync in both applications. It links issues to Pull Requests and commits so that issues update automatically from In Progress to Done as the PR moves from drafted to merged – there is no need to update the issue in Linear at all.</p>",
+    "id": 25135,
+    "installationCount": 362892,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/25135?s=400&v=4",
+    "llmsInUse": null,
+    "name": "Linear",
+    "ownerImage": "https://avatars.githubusercontent.com/u/46686594?s=48&v=4",
+    "ownerLogin": "linear",
+    "ownerSafeProfileName": "Linear",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://linear.app/privacy",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": "private",
+    "repositoryUrl": null,
+    "shortDescription": "Automate your pull request and commit workflows and keep issues synced both ways",
+    "slug": "linear",
+    "statusUrl": "https://linearstatus.com",
+    "supportEmail": null,
+    "supportUrl": "https://linear.app/contact",
+    "thirdPartyServices": "See sub-processors list, https://linear.app/dpa.",
+    "tosUrl": "https://linear.app/terms",
+    "traderAddress": "2261 Market St #10632, San Francisco, CA 94114",
+    "transparencyDisclosure": "<p>Linear's security measures are summarized in our DPA, <a href=\"https://linear.app/dpa\" rel=\"nofollow\">https://linear.app/dpa</a>. Additional information is available via our Trust Center, <a href=\"https://trust.linear.app\" rel=\"nofollow\">https://trust.linear.app</a>.</p>",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "linear.app"
+    ]
+  }
+}
