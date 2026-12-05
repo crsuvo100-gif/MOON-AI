@@ -60,6 +60,26 @@ def ids_by_kind(records: list[dict]) -> dict[str, list[str]]:
     return out
 
 
+def compare_record_sets(
+    name: str, built_records: list[dict], committed_records: list[dict]
+) -> list[str]:
+    """Compare two catalogues of the same file, reporting set and content drift."""
+    problems: list[str] = []
+    if ids_by_kind(built_records) != ids_by_kind(committed_records):
+        problems.append(f"record set drift in {name}")
+    built_map = {str(record.get("id")): record for record in built_records}
+    committed_map = {str(record.get("id")): record for record in committed_records}
+    for record_id in sorted(committed_map):
+        if record_id not in built_map:
+            continue  # already reported as set drift
+        if json.dumps(built_map[record_id], sort_keys=True, default=str) != json.dumps(
+            committed_map[record_id], sort_keys=True, default=str
+        ):
+            problems.append(f"record content drift in {name}: {record_id}")
+            break
+    return problems
+
+
 def compare_built(built_dir: Path, built: dict, committed: dict) -> list[str]:
     problems: list[str] = []
     built_counts = built.get("counts", {})
@@ -78,16 +98,7 @@ def compare_built(built_dir: Path, built: dict, committed: dict) -> list[str]:
             continue
         built_records = load_json(built_dir / name).get("records", [])
         committed_records = load_json(file).get("records", [])
-        if ids_by_kind(built_records) != ids_by_kind(committed_records):
-            problems.append(f"record set drift in {name}")
-        built_map = {str(r.get("id")): r for r in built_records}
-        committed_map = {str(r.get("id")): r for r in committed_records}
-        for rid in sorted(committed_map):
-            if json.dumps(built_map[rid], sort_keys=True, default=str) != json.dumps(
-                committed_map[rid], sort_keys=True, default=str
-            ):
-                problems.append(f"record content drift in {name}: {rid}")
-                break
+        problems.extend(compare_record_sets(name, built_records, committed_records))
     return problems
 
 

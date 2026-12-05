@@ -102,6 +102,22 @@ If the workbook changed, the summary reports differences (`catalogue differs`
 or per-kind count changes) and exits `1`. Do not silence it with `--write`
 until you have reviewed what changed.
 
+### 3.1 Makefile wrapper (project virtualenv)
+
+The project has a dedicated `.venv` (`make bootstrap` / `make install`). Use it
+for catalogue work so the optional Textual UI test actually executes:
+
+```bash
+make catalogue       # workbook -> validate -> rebuild -> tests -> scope gate
+make catalogue-write # applies workbook edits, then re-run make catalogue
+```
+
+`make catalogue` is the same build as section 2 with `.venv/bin/python`; it
+exits `0` only when the regenerated catalogue matches the committed one and all
+gates pass. After `catalogue-write`, the build must still report `0` problems
+before you commit. The `catalogue` CI job runs this same command on every
+push and pull request.
+
 ---
 
 ## 4. Committing a regenerated catalogue

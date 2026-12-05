@@ -29,14 +29,17 @@ RECOMMENDED_EXTENSIONS := ms-python.python ms-python.vscode-pylance \
         bootstrap editor-tools install-ollama arrange compile tree \
         agents agent-build agent-edit agent-rum agent-run agent-verify \
         editor-open verify-full pipeline release serve-web \
-        rebuild rebuild-open check-extensions
+        rebuild rebuild-open check-extensions \
+        catalogue catalogue-write
 
 help:
 	@echo "MOON-AI targets (original): run test build serve clean install install-optional verify live"
 	@echo "MOON-AI targets (added):    bootstrap editor-tools install-ollama arrange compile tree agents agent-build agent-edit agent-rum agent-run agent-verify verify-full pipeline release serve-web"
 	@echo "MOON-AI rebuild targets:    rebuild | rebuild-open | check-extensions"
+	@echo "MOON-AI catalogue targets:  catalogue | catalogue-write"
 	@echo "Rebuild sequence: make rebuild   (venv -> deps -> editable install -> arrange -> compile -> package -> pytest -> live smoke -> code-oss extension check)"
 	@echo "Build sequence: make install -> make build -> make arrange -> make compile -> make verify -> make serve"
+	@echo "Catalogue sequence: make catalogue  (workbook -> validate -> rebuild -> tests -> scope gate)"
 	@echo "All agents, one by one: make agents     |   Everything: make release"
 
 # --- bootstrap --------------------------------------------------------------
@@ -207,6 +210,19 @@ db-verify:
 
 db-drill:
 	.venv/bin/python scripts/db_restore_drill.py
+
+CATALOGUE_WORKBOOK ?= ultimate_cybersecurity_asset_and_tool_master_registry.xlsx
+
+# --- workbook -> catalogue (reproducibility gate) ----------------------------
+# Regenerates the catalogues from the workbook, compares them to the committed
+# copies, runs the full test and scope gates. Fails on any drift.
+catalogue:
+	$(PY) tools/scripts/build.py --workbook $(CATALOGUE_WORKBOOK)
+
+# Applies workbook edits to the committed catalogues. Re-run `make catalogue`
+# afterwards; it must report 0 problems before committing.
+catalogue-write:
+	$(PY) tools/scripts/build.py --workbook $(CATALOGUE_WORKBOOK) --write
 
 # --- ordered end-to-end pipeline --------------------------------------------
 pipeline:
