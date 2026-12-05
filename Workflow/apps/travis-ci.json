@@ -1,0 +1,63 @@
+{
+  "slug": "travis-ci",
+  "name": "Travis CI",
+  "type": "Integration",
+  "owner_login": "travis-ci",
+  "categories": "Continuous integration;Mobile CI",
+  "tagline": "Test and deploy with confidence",
+  "installation_count": 387093,
+  "verified_owner": false,
+  "listing_url": "https://github.com/marketplace/travis-ci",
+  "docs_url": "http://docs.travis-ci.com/",
+  "pricing_url": "https://travis-ci.com/plans",
+  "repository_url": "",
+  "description": "<p>Travis CI enables your team to test and ship your apps with confidence. It’s built for everyone and for projects and teams of all sizes, supporting over 20 different languages out of the box, including Javascript and Node.js, Ruby, PHP, Python, Mac/iOS, as well as Docker, while giving you full control over the build environment to customize it to your own needs.</p> <p>Travis CI is trusted by hundreds of thousands of open source projects, teams, and developers.</p>",
+  "sources": "recommended",
+  "raw": {
+    "bgColor": "EFF9F9",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Continuous integration",
+        "slug": "continuous-integration"
+      },
+      {
+        "name": "Mobile CI",
+        "slug": "mobile-ci"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "http://docs.travis-ci.com/",
+    "euTrader": null,
+    "extendedDescription": "<h3>Works for all your projects</h3>\n<p>Whether it’s Node.js, Ruby, iOS, or Java, Travis CI supports all your projects and languages. No more “works on my machine” thanks to isolated and customizable build environments.</p>\n<h3>Supports your workflow</h3>\n<p>Your team uses GitHub Flow, feature branches or commits directly to master? Travis CI supports your way of shipping, integrating tightly with GitHub to give you the best possible shipping experience.</p>\n<h3>Live and breathe Continuous Delivery</h3>\n<p>Build Stages give you full control to structure your build for continuous delivery.</p>\n<h3>Test and deploy anywhere</h3>\n<p>Updating staging or production as soon as your tests pass has never been easier! Heroku, GitHub Releases, AWS CodeDeploy and more, are at your fingertips.</p>\n<h3>Scales with your team</h3>\n<p>Whether 10 or 1000 developers are using it, Travis CI scales with your team. Enabling a new project and team is as simple as flicking a switch.</p>",
+    "fullDescription": "<p>Travis CI enables your team to test and ship your apps with confidence. It’s built for everyone and for projects and teams of all sizes, supporting over 20 different languages out of the box, including Javascript and Node.js, Ruby, PHP, Python, Mac/iOS, as well as Docker, while giving you full control over the build environment to customize it to your own needs.</p>\n<p>Travis CI is trusted by hundreds of thousands of open source projects, teams, and developers.</p>",
+    "id": 4,
+    "installationCount": 387093,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": false,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/4?s=400&v=4",
+    "llmsInUse": null,
+    "name": "Travis CI",
+    "ownerImage": "https://avatars.githubusercontent.com/u/639823?s=48&v=4",
+    "ownerLogin": "travis-ci",
+    "ownerSafeProfileName": "Travis CI",
+    "ownerType": "Organization",
+    "pricingUrl": "https://travis-ci.com/plans",
+    "privacyPolicyUrl": "https://docs.travis-ci.com/legal/privacy-policy",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": null,
+    "repositoryUrl": null,
+    "shortDescription": "Test and deploy with confidence",
+    "slug": "travis-ci",
+    "statusUrl": "https://www.traviscistatus.com/",
+    "supportEmail": "support@travis-ci.com",
+    "supportUrl": null,
+    "thirdPartyServices": null,
+    "tosUrl": "https://docs.travis-ci.com/legal/terms-of-service/",
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": []
+  }
+}

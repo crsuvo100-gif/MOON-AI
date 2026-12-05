@@ -1,0 +1,65 @@
+{
+  "slug": "shopify-online-store",
+  "name": "Shopify",
+  "type": "Integration",
+  "owner_login": "Shopify",
+  "categories": "Deployment;Continuous integration",
+  "tagline": "Build themes and headless faster with Shopify for GitHub. Connect any repository, then push to deploy",
+  "installation_count": 232048,
+  "verified_owner": false,
+  "listing_url": "https://github.com/marketplace/shopify-online-store",
+  "docs_url": "https://shopify.dev/themes/tools/github",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<p>Build themes and headless storefronts faster with Shopify for GitHub. Connect any repository and push code to automatically deploy your changes.</p>",
+  "sources": "recommended",
+  "raw": {
+    "bgColor": "ffffff",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Deployment",
+        "slug": "deployment"
+      },
+      {
+        "name": "Continuous integration",
+        "slug": "continuous-integration"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://shopify.dev/themes/tools/github",
+    "euTrader": null,
+    "extendedDescription": "<p><strong>Push to deploy</strong><br>\nNo more zip files, no manual uploads. Connect your Shopify and GitHub accounts to continuously deploy theme changes with every push. Changes made in Shopify’s Online Store code editor are automatically committed back to your repo to keep it up to date.</p>\n<p><strong>Build how you want</strong><br>\nConnect multiple branches of a repository to build new features or campaigns for your themes in parallel, without affecting your live theme.</p>\n<p><strong>Headless storefronts with Hydrogen and Oxygen</strong><br>\nQuickly scaffold headless storefronts with Hydrogen, Shopify’s React-based framework for dynamic commerce. Then deploy automatically to Oxygen, Shopify’s global edge hosting layer, with preview deployments for every push.</p>",
+    "fullDescription": "<p>Build themes and headless storefronts faster with Shopify for GitHub. Connect any repository and push code to automatically deploy your changes.</p>",
+    "id": 10153,
+    "installationCount": 232048,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": false,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/10153?s=400&v=4",
+    "llmsInUse": null,
+    "name": "Shopify",
+    "ownerImage": "https://avatars.githubusercontent.com/u/8085?s=48&v=4",
+    "ownerLogin": "Shopify",
+    "ownerSafeProfileName": "Shopify",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://www.shopify.com/legal/privacy",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": null,
+    "repositoryUrl": null,
+    "shortDescription": "Build themes and headless faster with Shopify for GitHub. Connect any repository, then push to deploy",
+    "slug": "shopify-online-store",
+    "statusUrl": "https://www.shopifystatus.com/",
+    "supportEmail": null,
+    "supportUrl": "https://help.shopify.com/",
+    "thirdPartyServices": null,
+    "tosUrl": "https://www.shopify.com/legal/terms",
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "shopify.engineering"
+    ]
+  }
+}

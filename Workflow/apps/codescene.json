@@ -1,0 +1,65 @@
+{
+  "slug": "codescene",
+  "name": "CodeScene",
+  "type": "OauthApplication",
+  "owner_login": "codescene-saas",
+  "categories": "Code quality;Code review",
+  "tagline": "A software engineering intelligence tool tool to identify and prioritize technical debt and evaluate your efficiency",
+  "installation_count": 14688,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/codescene",
+  "docs_url": "https://codescene.io/docs/guides/index.html",
+  "pricing_url": "https://codescene.io/plans",
+  "repository_url": "",
+  "description": "<p>CodeScene is a leading software engineering intelligence company. <a href=\"https://codescene.com/pricing?category=payment-pricing\">Try for free or sign up</a>.</p> <p>The core use cases are to <strong>prioritize technical debt, detect delivery risks, and visualize organizational aspects</strong> of software development.</p> <p>CodeScene gives stakeholders -- developers and technical managers -- a new vision of their projects with specific and actionable information that enables organizations to increase their delivery efficiency.</p>",
+  "sources": "recently-added",
+  "raw": {
+    "bgColor": "FFFFFF",
+    "businessId": "VAT #: 559028-3270",
+    "categories": [
+      {
+        "name": "Code quality",
+        "slug": "code-quality"
+      },
+      {
+        "name": "Code review",
+        "slug": "code-review"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://codescene.io/docs/guides/index.html",
+    "euTrader": "Yes - Classifies as a trader in the European Union",
+    "extendedDescription": "<h3>Code health - Prioritize technical debt.</h3>\n<ul>\n<li>Prioritize with surgical precision. Replace gut feelings with data.</li>\n<li>Visualize code quality risks. Act now to maintain a high-quality, high-throughput environment.</li>\n<li>Stop accumulating technical debt. Automated, intelligent code reviews and quality gates support development teams continuously.</li>\n</ul>\n<h3>Knowledge distribution - Build for sharing.</h3>\n<ul>\n<li>Low code familiarity requires additional time for learning.</li>\n<li>Simulate off-boarding scenarios. Collective knowledge is lost when a contributor leaves.</li>\n<li>Use the knowledge distribution maps to guide new developers in unfamiliar territory</li>\n</ul>\n<h3>Delivery - Ship new features faster.</h3>\n<ul>\n<li>Improve delivery efficiency. Reduce lead times and unplanned work.</li>\n<li>Get development statistics per team. Perfect for retrospectives.</li>\n<li>Visualize the outcome. Delivery is your measurable win when improving Code Health, Knowledge, and Teams.</li>\n<li>Organize teams for a steady feature and value delivery.</li>\n</ul>\n<p><a href=\"https://codescene.com/\">https://codescene.com/</a></p>",
+    "fullDescription": "<p>CodeScene is a leading software engineering intelligence company. <a href=\"https://codescene.com/pricing?category=payment-pricing\">Try for free or sign up</a>.</p>\n<p>The core use cases are to <strong>prioritize technical debt, detect delivery risks, and visualize organizational aspects</strong> of software development.</p>\n<p>CodeScene gives stakeholders -- developers and technical managers -- a new vision of their projects with specific and actionable information that enables organizations to increase their delivery efficiency.</p>",
+    "id": 561,
+    "installationCount": 14688,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "OauthApplication",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/561?s=400&v=4",
+    "llmsInUse": null,
+    "name": "CodeScene",
+    "ownerImage": "https://avatars.githubusercontent.com/u/101319586?s=48&v=4",
+    "ownerLogin": "codescene-saas",
+    "ownerSafeProfileName": "CodeScene",
+    "ownerType": "Organization",
+    "pricingUrl": "https://codescene.io/plans",
+    "privacyPolicyUrl": "https://codescene.com/policies",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": "private",
+    "repositoryUrl": null,
+    "shortDescription": "A software engineering intelligence tool tool to identify and prioritize technical debt and evaluate your efficiency",
+    "slug": "codescene",
+    "statusUrl": null,
+    "supportEmail": null,
+    "supportUrl": "https://supporthub.codescene.com/",
+    "thirdPartyServices": "AWS, GitHub, Stripe, HubSpot, Amplitude, Userpilot, HotJar",
+    "tosUrl": "https://codescene.com/policies",
+    "traderAddress": "Hyllie Boulevard 34, SE-215 32 Malmö, Sweden",
+    "transparencyDisclosure": "<p>ISO 27001.<br>\nSee <a href=\"https://codescene.com/policies\" rel=\"nofollow\">https://codescene.com/policies</a> and <a href=\"https://codescene.com/resources/faqs#security-access\" rel=\"nofollow\">https://codescene.com/resources/faqs#security-access</a>.</p>",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "codescene.com"
+    ]
+  }
+}

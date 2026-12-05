@@ -1,0 +1,61 @@
+{
+  "slug": "jira-software-github",
+  "name": "Atlassian",
+  "type": "Integration",
+  "owner_login": "atlassian",
+  "categories": "Project management",
+  "tagline": "GitHub for Atlassian unifies data, automates workflows, and syncs development across GitHub, Jira, and your Atlassian apps",
+  "installation_count": 410192,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/jira-software-github",
+  "docs_url": "https://support.atlassian.com/jira-cloud-administration/docs/integrate-jira-software-with-github/",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<p>By connecting GitHub data to the Atlassian Teamwork Graph, developers reduce context switching and gain real-time context across tools. With powerful automation and the option to make development context searchable in Rovo, teams can reduce manual work and stay in the flow.</p>",
+  "sources": "recently-added|recommended",
+  "raw": {
+    "bgColor": "154894",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Project management",
+        "slug": "project-management"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://support.atlassian.com/jira-cloud-administration/docs/integrate-jira-software-with-github/",
+    "euTrader": null,
+    "extendedDescription": "<h2>Instant, AI-powered feedback on your pull requests</h2>\n<p>GitHub for Atlassian enables Rovo Dev code reviews, using AI to highlight quality, security, or performance issues in your pull requests—so human reviewers can focus on the bigger picture:</p>\n<ul>\n<li>Instantly review pull requests to speed up the review and catch problems.</li>\n<li>Receive and apply suggestions for improvements.</li>\n<li>Check code against acceptance criteria in linked Jira work items, and receive customized feedback based on your team’s coding standards (Rovo Dev Standard plan required).</li>\n</ul>\n<p><a href=\"https://www.atlassian.com/solutions/devops/ai-innovation\">Activate Rovo Dev</a> after installing the GitHub for Atlassian app.</p>\n<h3>Connect once, use everywhere</h3>\n<ul>\n<li>Connect GitHub to Atlassian for streamlined development. A unified connector integrates your GitHub activity with Atlassian Teamwork Graph, enabling data use across Atlassian apps.</li>\n<li>Connect with <a href=\"https://go.atlassian.com/tk2g3k\">GitHub Cloud</a>, <a href=\"https://go.atlassian.com/5i160y\">GitHub Enterprise Cloud</a>, <a href=\"https://go.atlassian.com/q9g6eg\">GitHub Enterprise Server</a>, or <a href=\"https://go.atlassian.com/88k3k0\">manually create a GitHub app</a>.</li>\n</ul>\n<h2>Trusted, real-time context across your SDLC</h2>\n<ul>\n<li>Use GitHub development and security data across Atlassian apps like Jira, Compass, and Rovo.</li>\n<li>Get complete SDLC visibility, with the right context at the right time.</li>\n</ul>\n<h3>Smarter automation, smoother flow</h3>\n<ul>\n<li>Accelerate team progress with <a href=\"https://go.atlassian.com/xqgie5\">Smart Commits</a> and Jira Automation.</li>\n<li>Create branches from Jira and boost collaboration with searchable development context.</li>\n</ul>\n<h3>Keep developers in the flow</h3>\n<ul>\n<li>Stay informed with real-time GitHub events syncing PRs, deployments, branches, builds, commits, and vulnerabilities to Jira.</li>\n<li>Reference Jira in GitHub issues and PRs.</li>\n<li>Reduce manual effort by making development context searchable with Rovo Search, Rovo Chat, and Rovo Agents.</li>\n</ul>",
+    "fullDescription": "<p>By connecting GitHub data to the Atlassian Teamwork Graph, developers reduce context switching and gain real-time context across tools. With powerful automation and the option to make development context searchable in Rovo, teams can reduce manual work and stay in the flow.</p>",
+    "id": 2248,
+    "installationCount": 410192,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/2248?s=400&v=4",
+    "llmsInUse": null,
+    "name": "Atlassian",
+    "ownerImage": "https://avatars.githubusercontent.com/u/168166?s=48&v=4",
+    "ownerLogin": "atlassian",
+    "ownerSafeProfileName": "Atlassian",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://www.atlassian.com/legal/privacy-policy",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": null,
+    "repositoryUrl": null,
+    "shortDescription": "GitHub for Atlassian unifies data, automates workflows, and syncs development across GitHub, Jira, and your Atlassian apps",
+    "slug": "jira-software-github",
+    "statusUrl": null,
+    "supportEmail": null,
+    "supportUrl": "https://support.atlassian.com/contact/#/?inquiry_category=technical_issues&is_cloud=true&product_key=third-party-product",
+    "thirdPartyServices": null,
+    "tosUrl": "https://www.atlassian.com/legal/cloud-terms-of-service",
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "atlassian.com"
+    ]
+  }
+}

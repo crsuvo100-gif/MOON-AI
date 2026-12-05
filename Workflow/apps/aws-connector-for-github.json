@@ -1,0 +1,65 @@
+{
+  "slug": "aws-connector-for-github",
+  "name": "AWS Connector for GitHub",
+  "type": "Integration",
+  "owner_login": "AWS-CodeConnections",
+  "categories": "Continuous integration;Deployment",
+  "tagline": "Enables AWS services to get notified on repository events, and download source code to build, test and deploy",
+  "installation_count": 297737,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/aws-connector-for-github",
+  "docs_url": "https://docs.aws.amazon.com/dtconsole/",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<p>AWS Connector for GitHub provides a seamless integration between AWS and GitHub, allowing you to build, test, and deploy your applications directly from your GitHub repositories. This connector enables you to leverage AWS CodeBuild, AWS CodePipeline and other AWS services for your continuous integration and continuous deployment (CI/CD) workflows.</p>",
+  "sources": "recommended",
+  "raw": {
+    "bgColor": "ffffff",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Continuous integration",
+        "slug": "continuous-integration"
+      },
+      {
+        "name": "Deployment",
+        "slug": "deployment"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://docs.aws.amazon.com/dtconsole/",
+    "euTrader": null,
+    "extendedDescription": "<h2>Seamless integration</h2>\n<p>Seamlessly connect your GitHub repositories with AWS services, enabling you to trigger pipelines based on push events, pull requests, or scheduled runs.</p>\n<h2>CodeBuild managed self-hosted runners</h2>\n<p>Leverage AWS CodeBuild's managed self-hosted runners to execute your builds on dedicated infrastructure, providing greater control over your CI/CD environment.</p>\n<h2>Scalability and reliability</h2>\n<p>Take advantage of AWS's scalable and reliable infrastructure, ensuring your CI/CD workflows are robust and highly available.</p>\n<h2>Getting started</h2>\n<ol>\n<li>Install AWS Connector for GitHub from GitHub Marketplace.</li>\n<li>Create a pipeline in AWS CodePipeline, specifying the source (your GitHub repository), build and test stages (using CodeBuild), and deployment stages (such as CodeDeploy).</li>\n<li>Commit your code changes to your GitHub repository. The app can automatically trigger the CI/CD pipeline, building, testing, and deploying your application.</li>\n</ol>",
+    "fullDescription": "<p>AWS Connector for GitHub provides a seamless integration between AWS and GitHub, allowing you to build, test, and deploy your applications directly from your GitHub repositories. This connector enables you to leverage AWS CodeBuild, AWS CodePipeline and other AWS services for your continuous integration and continuous deployment (CI/CD) workflows.</p>",
+    "id": 18984,
+    "installationCount": 297737,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/18984?s=400&v=4",
+    "llmsInUse": null,
+    "name": "AWS Connector for GitHub",
+    "ownerImage": "https://avatars.githubusercontent.com/u/281571407?s=48&v=4",
+    "ownerLogin": "AWS-CodeConnections",
+    "ownerSafeProfileName": "AWS CodeConnections",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://aws.amazon.com/security/ ",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": null,
+    "repositoryUrl": null,
+    "shortDescription": "Enables AWS services to get notified on repository events, and download source code to build, test and deploy",
+    "slug": "aws-connector-for-github",
+    "statusUrl": null,
+    "supportEmail": null,
+    "supportUrl": "https://aws.amazon.com/contact-us/ ",
+    "thirdPartyServices": null,
+    "tosUrl": null,
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "amazon.com"
+    ]
+  }
+}

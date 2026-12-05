@@ -1,0 +1,66 @@
+{
+  "slug": "azure-pipelines",
+  "name": "Azure Pipelines",
+  "type": "Integration",
+  "owner_login": "microsoft",
+  "categories": "Continuous integration;Deployment",
+  "tagline": "Continuously build, test, and deploy to any platform and cloud",
+  "installation_count": 388189,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/azure-pipelines",
+  "docs_url": "https://docs.microsoft.com/en-us/azure/devops/pipelines/?view=vsts",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<h3>Continuously build, test, and deploy to any platform and cloud</h3> <p><a href=\"https://go.microsoft.com/fwlink/?linkid=2021416\">Azure Pipelines</a> offers cloud-hosted pipelines for Linux, macOS, and Windows with 10 free parallel jobs and unlimited minutes for open source projects.</p>",
+  "sources": "recommended",
+  "raw": {
+    "bgColor": "ffffff",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Continuous integration",
+        "slug": "continuous-integration"
+      },
+      {
+        "name": "Deployment",
+        "slug": "deployment"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://docs.microsoft.com/en-us/azure/devops/pipelines/?view=vsts",
+    "euTrader": null,
+    "extendedDescription": "<p>✌️ <strong>Any language, platform, and cloud</strong><br>\nBuild, test, and deploy Node.js, Python,  Java, PHP, Ruby, Go, C/C++, C#, Android, and iOS apps. Run in parallel on Linux, macOS, and Windows. Deploy to cloud providers like Azure, AWS, and GCP. Distribute mobile apps through beta channels and app stores.</p>\n<p>🐋 <strong>Native container support</strong><br>\nCreate new containers with ease and push them to any registry. Deploy containers to independent hosts or Kubernetes.</p>\n<p>💪 <strong>Advanced workflows and features</strong><br>\nEasy build chaining and multi-phased builds. Support for YAML, test integration, release gates, reporting, and more.</p>\n<p>🔧 <strong>Extensible</strong><br>\nUse a range of build, test, and deployment tasks built by the community – hundreds of extensions from Slack to SonarCloud. You can even deploy from other CI systems, like Jenkins. Webhooks and REST APIs help you integrate.</p>\n<p>💙 <strong>Free, to you from Azure Pipelines</strong><br>\nFree cloud-hosted builds for public and private repositories.</p>",
+    "fullDescription": "<h3>Continuously build, test, and deploy to any platform and cloud</h3>\n<p><a href=\"https://go.microsoft.com/fwlink/?linkid=2021416\">Azure Pipelines</a> offers cloud-hosted pipelines for Linux, macOS, and Windows with 10 free parallel jobs and unlimited minutes for open source projects.</p>",
+    "id": 1303,
+    "installationCount": 388189,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/1303?s=400&v=4",
+    "llmsInUse": null,
+    "name": "Azure Pipelines",
+    "ownerImage": "https://avatars.githubusercontent.com/u/6154722?s=48&v=4",
+    "ownerLogin": "microsoft",
+    "ownerSafeProfileName": "Microsoft",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://privacy.microsoft.com/privacystatement/",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": null,
+    "repositoryUrl": null,
+    "shortDescription": "Continuously build, test, and deploy to any platform and cloud",
+    "slug": "azure-pipelines",
+    "statusUrl": "https://status.dev.azure.com/",
+    "supportEmail": null,
+    "supportUrl": "https://developercommunity.visualstudio.com/spaces/21/index.html",
+    "thirdPartyServices": null,
+    "tosUrl": null,
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "opensource.microsoft.com",
+      "microsoft.com"
+    ]
+  }
+}

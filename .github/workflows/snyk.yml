@@ -12,6 +12,10 @@ name: Snyk
 #   2. Install the Snyk GitHub App on MOON-AI if you want results posted to
 #      PRs as well as this check.
 #
+# Until the secret exists, push/PR/dispatch runs skip with a warning and a
+# job summary; the weekly schedule fails instead, so an unscanned main can't
+# read as healthy.
+#
 # Threshold is "high" on purpose. Blocking on medium would fire on
 # unmaintained transitive pins and train people to re-run past red; if the
 # noise drops after a few weeks, lower it.
@@ -52,8 +56,8 @@ jobs:
 
       # Fork PRs don't receive secrets, so there is nothing to scan with.
       # Skip instead of failing there: a red X on every outside contributor's
-      # PR would be noise, and the Snyk app still reports those. The exception
-      # is a push to main, where "not scanning" would otherwise be invisible.
+      # PR would be noise. The weekly schedule is the opposite case — it fails
+      # until the secret exists, so an unscanned main can't read as healthy.
       - name: Check for SNYK_TOKEN
         id: token
         env:
@@ -61,11 +65,35 @@ jobs:
         run: |
           if [ -n "${SNYK_TOKEN:-}" ]; then
             echo "has_token=true" >> "$GITHUB_OUTPUT"
-          elif [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/main" ]; then
-            echo "::error title=Snyk not configured::SNYK_TOKEN is missing, so main cannot be scanned. Add the secret or remove this workflow from main."
+          elif [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+            {
+              echo "### WARNING: Snyk scanning is NOT configured"
+              echo ""
+              echo "No \`SNYK_TOKEN\` secret, so no scan ran — not a clean bill of health."
+              echo ""
+              echo "Enable it with:"
+              echo '```bash'
+              echo "gh secret set SNYK_TOKEN"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=Snyk still not configured::SNYK_TOKEN is missing, so the weekly scan did not run. Add the secret to enable it."
+            echo "Snyk weekly scan did not run: no SNYK_TOKEN (red on purpose, summary above)."
             exit 1
           else
-            echo "::notice title=Snyk skipped::SNYK_TOKEN is not set (or this is a fork PR), so scanning was skipped."
+            {
+              echo "### WARNING: Snyk scanning is NOT configured"
+              echo ""
+              echo "No \`SNYK_TOKEN\` secret, so dependencies and the container image were **not** scanned."
+              echo ""
+              echo "This check is green because it was skipped, not because anything is clean."
+              echo ""
+              echo "Enable it with:"
+              echo '```bash'
+              echo "gh secret set SNYK_TOKEN"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=Snyk not configured::SNYK_TOKEN is missing, so scanning was skipped. Add the secret to enable it."
+            echo "Snyk skipped: no SNYK_TOKEN (warning + job summary written)."
             echo "has_token=false" >> "$GITHUB_OUTPUT"
           fi
 

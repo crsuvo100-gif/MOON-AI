@@ -1,0 +1,39 @@
+{
+  "task_id": "2a241b12b001",
+  "content": "Close the last real gap in MOON-AI CI/security: make Snyk dependency + container scanning either working or honestly alarmed, without fabricating the SNYK_TOKEN secret.",
+  "summary": "Snyk workflow now skips with warning + job summary on push/PR/dispatch and fails the weekly schedule until SNYK_TOKEN is added; push-triggered run verified green on main; the credential itself is the one remaining, non-fixable-by-me gap.",
+  "owner_id": "moon",
+  "agent_id": "agent",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "Changed .github/workflows/snyk.yml (token gate: has_token output; warning + 'green because it was skipped' job summary on push/PR/dispatch; ::error + exit 1 on schedule) and corrected INTEGRATIONS.md. Commits 6337af1 (logic) and 1928ac1 (verification) on main; run 47534078259 (push) and 47533872024 (dispatch) both success with 'Snyk skipped: no SNYK_TOKEN (warning + job summary written).'; local harness: schedule -> exit 1, pull_request/workflow_dispatch -> exit 0 with summary written. OPEN/BLOCKED: 0 repo and 0 org actions secrets, so no Snyk scan has ever executed - the weekly schedule will go red until 'gh secret set SNYK_TOKEN' runs, after which the next push runs snyk test + snyk container test at --severity-threshold=high, uploads SARIF and calls snyk monitor. Note: this deliberately relaxes fail-closed on push (previously red); the weekly schedule remains the hard gate, and reverting is a one-file change.",
+  "exit_code": 0,
+  "start_time": null,
+  "end_time": 1796483759.235434,
+  "created_at": 1796483759.235434,
+  "updated_at": 1796483759.235434,
+  "tags": [
+    "ci",
+    "snyk",
+    "github-actions",
+    "handoff"
+  ],
+  "metadata": {
+    "event": "finished",
+    "trusted": true,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "user request: 'all save previous task executed'",
+    "trusted": true
+  },
+  "confidence": 0.95,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-12-05T15:15:59.235434+00:00"
+}
