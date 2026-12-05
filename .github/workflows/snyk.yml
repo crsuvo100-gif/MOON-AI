@@ -1,0 +1,120 @@
+name: Snyk
+
+# Third-party vulnerability scanning for dependencies and the container image.
+#
+# Kept in its own file rather than appended to ci.yml: it needs the SNYK_TOKEN
+# secret and a round trip to Snyk's API, so it deserves its own check and its
+# own failure. ci.yml stays fast and deterministic.
+#
+# One-time setup, by you:
+#   1. Snyk -> Settings -> API -> generate a token, then add it as the repo
+#      secret SNYK_TOKEN (Settings -> Secrets and variables -> Actions).
+#   2. Install the Snyk GitHub App on MOON-AI if you want results posted to
+#      PRs as well as this check.
+#
+# Threshold is "high" on purpose. Blocking on medium would fire on
+# unmaintained transitive pins and train people to re-run past red; if the
+# noise drops after a few weeks, lower it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1" # Mondays: advisories publish against versions already merged
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write # only used by the SARIF upload step
+
+concurrency:
+  group: snyk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SNYK_CLI: 1.1309.1
+
+jobs:
+  scan:
+    name: Scan (dependencies + image)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Snyk CLI
+        run: npm install -g "snyk@${SNYK_CLI}"
+
+      # Fork PRs don't receive secrets, so there is nothing to scan with.
+      # Skip instead of failing: a red X on every outside contributor's PR
+      # would be noise, and the Snyk app still reports those.
+      - name: Check for SNYK_TOKEN
+        id: token
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -n "${SNYK_TOKEN:-}" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Snyk skipped::SNYK_TOKEN is not set (or this is a fork PR), so scanning was skipped."
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Auth
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: snyk auth "$SNYK_TOKEN" > /dev/null
+
+      - name: Test dependencies (core)
+        if: steps.token.outputs.has_token == 'true'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          set -euo pipefail
+          snyk test --file=requirements.txt \
+            --severity-threshold=high \
+            --sarif-file-output=snyk-deps.sarif
+
+      - name: Upload dependency results to Code Scanning
+        if: always() && steps.token.outputs.has_token == 'true'
+        continue-on-error: true # needs Code Scanning enabled; free for public, GHAS for private
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: snyk-deps.sarif
+          category: snyk-python
+
+      - name: Test optional extras
+        if: steps.token.outputs.has_token == 'true'
+        continue-on-error: true
+        # requirements-optional.txt is installed best-effort in the image and
+        # only for opted-in features, so findings there are a follow-up, not
+        # a blocked build.
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: snyk test --file=requirements-optional.txt --severity-threshold=high
+
+      - name: Test container image
+        if: steps.token.outputs.has_token == 'true'
+        continue-on-error: true
+        # Base-image CVEs often have no fix available yet; reporting them is
+        # more useful than blocking every PR on python:3.11-slim.
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          set -euo pipefail
+          docker build -t moon-ai:scan .
+          snyk container test moon-ai:scan --file=Dockerfile --severity-threshold=high
+
+      - name: Monitor (on main)
+        if: steps.token.outputs.has_token == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        # Records the project in Snyk so newly published advisories against
+        # what is already deployed show up there too.
+        run: snyk monitor --file=requirements.txt
