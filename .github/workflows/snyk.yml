@@ -88,7 +88,7 @@ jobs:
       - name: Upload dependency results to Code Scanning
         if: always() && steps.token.outputs.has_token == 'true'
         continue-on-error: true # needs Code Scanning enabled; free for public, GHAS for private
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: snyk-deps.sarif
           category: snyk-python
