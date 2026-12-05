@@ -228,8 +228,10 @@ python scripts/db_version.py stamp --db data/executions.db --allow-live   # only
 
 `stamp` refuses the two live state databases unless `--allow-live` is passed, so the live
 stores are never migrated by accident. Stamping or migrating a live store is a schema change:
-take a backup first, then re-run the drill before and after. Until the live stores are stamped,
-`check` reports `MISSING` by design.
+take a backup first, then re-run the drill before and after. The live stores were stamped on
+2026-12-05 after the pre-stamp backup `backups/20261205T192618Z`; `check` now reports
+`schema_version=1` and exits 0, and the post-stamp restore drill passed. Repeat the backup →
+stamp → drill sequence for any future migration.
 
 ---
 
