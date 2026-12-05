@@ -73,7 +73,7 @@ def test_plugin_loader_tolerates_missing_dirs() -> None:
 def test_plugin_loader_respects_tool_enabled_flag(monkeypatch, tmp_path) -> None:
     import plugins
 
-    from plugins.loader import _PLUGIN_DIRS, load_plugins
+    from plugins.loader import load_plugins
     from app.tools.registry import ToolRegistry
 
     enabled = tmp_path / "enabled.py"
