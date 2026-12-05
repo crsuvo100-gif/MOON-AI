@@ -51,8 +51,9 @@ jobs:
         run: npm install -g "snyk@${SNYK_CLI}"
 
       # Fork PRs don't receive secrets, so there is nothing to scan with.
-      # Skip instead of failing: a red X on every outside contributor's PR
-      # would be noise, and the Snyk app still reports those.
+      # Skip instead of failing there: a red X on every outside contributor's
+      # PR would be noise, and the Snyk app still reports those. The exception
+      # is a push to main, where "not scanning" would otherwise be invisible.
       - name: Check for SNYK_TOKEN
         id: token
         env:
@@ -60,6 +61,9 @@ jobs:
         run: |
           if [ -n "${SNYK_TOKEN:-}" ]; then
             echo "has_token=true" >> "$GITHUB_OUTPUT"
+          elif [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/main" ]; then
+            echo "::error title=Snyk not configured::SNYK_TOKEN is missing, so main cannot be scanned. Add the secret or remove this workflow from main."
+            exit 1
           else
             echo "::notice title=Snyk skipped::SNYK_TOKEN is not set (or this is a fork PR), so scanning was skipped."
             echo "has_token=false" >> "$GITHUB_OUTPUT"
