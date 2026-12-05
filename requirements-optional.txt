@@ -21,7 +21,7 @@ huggingface_hub>=0.22
 
 # Tooling integrations (all optional)
 requests>=2.31
-beautifulsoup4>=4.12
+beautifulsoup4>=4.15.0
 playwright>=1.43
 pillow>=10.3
 pytesseract>=0.3
