@@ -21,7 +21,7 @@ image scanning, which is why Snyk stays.
 
 | File | Why it's here |
 |---|---|
-| `.github/workflows/snyk.yml` | `snyk test` on `requirements.txt` + `requirements-optional.txt` and `snyk container test` against the Dockerfile, `--severity-threshold=high` gating the build; SARIF uploaded to Code Scanning; `snyk monitor` on `main`. PRs skip cleanly when the secret is absent (a red X on outside contributors' PRs is noise); a push to `main` instead **fails**, so an unscanned main can't read as healthy. Guard logic tested for both branches locally. **Lives only in open PR #6, not on `main` yet.** |
+| `.github/workflows/snyk.yml` | `snyk test` on `requirements.txt` + `requirements-optional.txt` and `snyk container test` against the Dockerfile, `--severity-threshold=high` gating the build; SARIF uploaded to Code Scanning; `snyk monitor` on `main`. With the secret absent, push/PR/dispatch runs **skip with a warning and a job summary** (a red X on outside contributors' PRs is noise); the **weekly schedule fails** instead, so an unscanned main can't read as healthy and the alarm isn't hidden by the skip. Live on `main`. |
 | `.github/dependabot.yml` | Already valid at the path Dependabot reads; no app needed to run. |
 
 `.snyk` is deliberately absent: there are no ignores/regards to justify one
@@ -30,8 +30,9 @@ yet. Add it when the first real "won't fix" appears.
 ## Needs your account — not done, and not claimed done
 
 1. **`SNYK_TOKEN` secret** (Settings → Secrets and variables → Actions, or
-   `gh secret set SNYK_TOKEN`). Without it the scan skips and the check shows
-   green — a missing config, not a clean bill of health.
+   `gh secret set SNYK_TOKEN`). Without it the scan skips with a warning and a
+   job summary on push/PR/dispatch, and the weekly run goes red — a missing
+   config, not a clean bill of health.
 2. **Snyk GitHub App** — optional. Adds PR comments and automatic fix PRs on top
    of the check the workflow already provides. Install: listing → Install →
    this repo. The install preview is the only place that shows the scopes the
@@ -40,10 +41,12 @@ yet. Add it when the first real "won't fix" appears.
 
 ## State, measured rather than assumed
 
-The only Snyk run so far (`47451814393`, PR #6, `pull_request`) **skipped**:
-its log shows `SNYK_TOKEN is not set` and no scan ever ran. That green check
-means "not configured", not "clean" — and the workflow is not on `main`, so
-nothing is scanning at all today.
+Runs so far: PR #6 (`47451814393`, `pull_request`) skipped with
+`SNYK_TOKEN is not set`, and the run on `main` (`47531978040`) failed with the
+same cause. Neither is a clean bill of health, and nothing was scanning at all.
+After the skip/redesign below, an unconfigured `main` push is green with a
+warning and a "scanning is NOT configured" job summary, and the weekly schedule
+goes red until the secret is added — visible without painting every push red.
 
 ## Blocked on a credential
 
