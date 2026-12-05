@@ -58,7 +58,7 @@ Acceptance bar: launch-ready system with `make test` / `make build` passing
 - [DONE] Deep audit of the entire MOON folder/project. Full findings in `docs/AUDIT_REPORT.md`.
 - [DONE] Fixed 9 latent `F821` undefined-name defects and a duplicate `verify` subparser in `moon/build.py`.
 - [DONE] Restored VS Code recommendations to 12; `scripts/live_smoke_pipeline.py` reports 21/21 PASS.
-- [DONE] `compileall` exit 0; full pytest suite exit 0 (1023 tests, 0 failures); rule tests 7/7.
+- [DONE] `compileall` exit 0; full pytest suite exit 0 (1023 tests at that time; latest full suite 1095 passed, 2 skipped); rule tests 7/7.
 - [DONE] Wheel built/installed: `moon_ai_agent-0.1.0-py3-none-any.whl`,
   sha256 `7ac1df21602479fa6f51fc080065b524bd5d400131fecdd0a032f45b44eea786`.
 - [DONE] `moon doctor`: WARN only (2 warnings, 0 failed), 41 agents, 40 tools, Ollama reachable.

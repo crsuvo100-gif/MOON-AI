@@ -56,12 +56,13 @@ python -m pytest tests -m e2e -q           # e2e tier only
 python -m pytest tests -m "" -q            # every test in one run
 ```
 
-The suite is **1065 collected / 1064 passed + 1 skipped**. Narrowing loses
-nothing: fast 963 passed (22s) + slow 78 passed (113s) + e2e 23 passed (56s) = the
-same 1064 tests, with the one remaining skip being the headless Textual UI test,
-which skips itself when `textual.testing` is not installed. CI runs the fast tier
-and then the slow/e2e tier, so nothing is skipped there. Live-model tests also
-auto-skip when Ollama is unreachable.
+The full suite is **1095 collected / 1093 passed + 2 skipped** in the dev venv
+(1065 collected / 1063 passed + 2 skipped from a clean venv; the difference is
+environment-dependent collection of optional engine tests). Narrowing loses
+nothing: CI runs the fast tier, then `-m "slow or e2e"`. The default tier's skip
+is the headless Textual UI test; the clean-venv run also skips
+`tests/test_computer_use.py` when the Playwright driver is unreachable. Live-model
+tests also auto-skip when Ollama is unreachable.
 
 ### Test Categories
 
@@ -74,7 +75,8 @@ auto-skip when Ollama is unreachable.
 | `tests/security/` | Security boundary tests |
 | `tests/test_*.py` | Feature-specific tests (each is tagged a tier — see Test Tiers) |
 
-Collected total: **1065** (1064 passed, 1 skipped).
+Collected total: **1095** in the dev venv (1093 passed, 2 skipped);
+**1065** from a clean venv (1063 passed, 2 skipped).
 
 ---
 
