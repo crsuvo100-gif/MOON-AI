@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "start_here",
+  "count": 13,
+  "records": [
+    {
+      "id": "topic-01",
+      "kind": "start_here",
+      "topic": "Purpose",
+      "detail": "Advanced, safety-governed catalogue for authorized cybersecurity, defensive operations, digital forensics, research and lab training."
+    },
+    {
+      "id": "topic-02",
+      "kind": "start_here",
+      "topic": "Workbook contents",
+      "detail": "Master registry; RAT & spyware security; device coverage; workflows; governance; glossary."
+    },
+    {
+      "id": "topic-03",
+      "kind": "start_here",
+      "topic": "Scope note",
+      "detail": "No catalogue can contain every tool worldwide. Projects change, disappear, become unmaintained or change licensing."
+    },
+    {
+      "id": "topic-04",
+      "kind": "start_here",
+      "topic": "RAT/spyware boundary",
+      "detail": "Includes legitimate remote administration and defensive detection/forensics plus threat-family awareness. Excludes covert spyware deployment, credential theft payloads, stealth/persistence instructions and unauthorized access guidance."
+    },
+    {
+      "id": "topic-05",
+      "kind": "start_here",
+      "topic": "How to use",
+      "detail": "Filter by domain, asset, capability or platform. Open official sources and verify current release, license, checksums/signatures and dependencies."
+    },
+    {
+      "id": "topic-06",
+      "kind": "start_here",
+      "topic": "Kali note",
+      "detail": "Do not install every tool at once. Prefer isolated VMs/containers, snapshots and a staged install plan."
+    },
+    {
+      "id": "topic-07",
+      "kind": "start_here",
+      "topic": "Legal note",
+      "detail": "Only assess systems you own or have explicit written authorization to test. Follow applicable law and provider terms."
+    },
+    {
+      "id": "topic-08",
+      "kind": "start_here",
+      "topic": "MOON AI integration",
+      "detail": "Use a tool registry with schemas, per-tool permissions, allowlisted targets, timeouts, approval gates, immutable logs and human review."
+    },
+    {
+      "id": "topic-09",
+      "kind": "start_here",
+      "topic": "Completeness note",
+      "detail": "This is a broad operational reference, not a guarantee that every product, vendor, exploit, malware family, or device model is listed."
+    },
+    {
+      "id": "topic-10",
+      "kind": "start_here",
+      "topic": "Expanded coverage audit",
+      "detail": "Expanded from 20 to 45+ asset families, including facilities, medical devices, POS/payment, drones, maritime, Web3, wearables, browser extensions, removable media, firmware/boot chain, virtualization, edge/CDN, serverless, SaaS, PKI/secrets, data platforms, HPC, supply chain, non-human identities, AI models/agents, satellite/GNSS, legacy systems, information assets and people/privileged roles."
+    },
+    {
+      "id": "topic-11",
+      "kind": "start_here",
+      "topic": "New worksheets",
+      "detail": "Asset Inventory Fields provides a reusable minimum inventory schema; Research References links authoritative frameworks and guidance."
+    },
+    {
+      "id": "topic-12",
+      "kind": "start_here",
+      "topic": "RAT / spyware boundary",
+      "detail": "Includes legitimate, consent-based RMM; defensive detection and forensic references; and malware family names for awareness only. No covert deployment, stealth, persistence, credential theft or spyware installation instructions are included."
+    },
+    {
+      "id": "topic-13",
+      "kind": "start_here",
+      "topic": "How to use",
+      "detail": "Filter the Master Tool Registry by domain, asset type or capability. Start with inventory and passive visibility, then select controls and tools that match the environment and written authorization."
+    }
+  ]
+}

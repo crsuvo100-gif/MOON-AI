@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "governance_control",
+  "title": "Safety Governance",
+  "count": 12,
+  "records": [
+    {
+      "id": "gov-01",
+      "kind": "governance_control",
+      "control": "Written authorization",
+      "requirement": "Named asset owner, signed scope, allowed methods, time window, emergency stop contact"
+    },
+    {
+      "id": "gov-02",
+      "kind": "governance_control",
+      "control": "Least privilege",
+      "requirement": "Separate read-only discovery, assessment and remediation roles; no blanket root/admin agent"
+    },
+    {
+      "id": "gov-03",
+      "kind": "governance_control",
+      "control": "Visible remote access",
+      "requirement": "Use documented remote support agents, user consent where appropriate, MFA and session logs"
+    },
+    {
+      "id": "gov-04",
+      "kind": "governance_control",
+      "control": "No covert surveillance",
+      "requirement": "Do not deploy hidden monitoring, keylogging, camera/microphone capture or spyware against people"
+    },
+    {
+      "id": "gov-05",
+      "kind": "governance_control",
+      "control": "Credential protection",
+      "requirement": "Never store passwords in sheets or scripts; use a secrets manager and rotate exposed keys"
+    },
+    {
+      "id": "gov-06",
+      "kind": "governance_control",
+      "control": "Isolation",
+      "requirement": "Run malware analysis and adversary emulation in disposable VMs/containers with snapshots and restricted networking"
+    },
+    {
+      "id": "gov-07",
+      "kind": "governance_control",
+      "control": "Data minimization",
+      "requirement": "Collect only necessary telemetry; restrict access, encrypt and define retention/deletion"
+    },
+    {
+      "id": "gov-08",
+      "kind": "governance_control",
+      "control": "Change control",
+      "requirement": "Approval and rollback plan for firewall, endpoint, identity or production changes"
+    },
+    {
+      "id": "gov-09",
+      "kind": "governance_control",
+      "control": "Evidence handling",
+      "requirement": "Hash forensic images, record acquisition details, preserve originals and maintain chain of custody"
+    },
+    {
+      "id": "gov-10",
+      "kind": "governance_control",
+      "control": "Supply-chain checks",
+      "requirement": "Verify official source, release, signature/checksum, license, maintainers and dependencies"
+    },
+    {
+      "id": "gov-11",
+      "kind": "governance_control",
+      "control": "Rate limits & safety",
+      "requirement": "Use conservative scan rates and safe checks; avoid denial-of-service and destructive testing"
+    },
+    {
+      "id": "gov-12",
+      "kind": "governance_control",
+      "control": "Reporting",
+      "requirement": "Document scope, methods, limitations, findings, severity, evidence and remediation"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "workbook_sha256": "681539a53a7294e514e5f5ded70e6637d69a0178b1b4b4c292ae0b7b67bc533e",
+  "generated_at_utc": "2026-12-05T16:51:10+00:00",
+  "sheets": {
+    "Master Tool Registry": {
+      "kind": "master_tool",
+      "count": 142,
+      "errors": [],
+      "warnings": []
+    },
+    "RAT & Spyware Security": {
+      "kind": "rat_reference",
+      "count": 37,
+      "errors": [],
+      "warnings": []
+    },
+    "Device Coverage": {
+      "kind": "device_family",
+      "count": 46,
+      "errors": [],
+      "warnings": []
+    },
+    "Security Workflow": {
+      "kind": "workflow_phase",
+      "count": 10,
+      "errors": [],
+      "warnings": []
+    },
+    "Safety Governance": {
+      "kind": "governance_control",
+      "count": 12,
+      "errors": [],
+      "warnings": []
+    },
+    "Glossary": {
+      "kind": "glossary_term",
+      "count": 14,
+      "errors": [],
+      "warnings": []
+    },
+    "Asset Inventory Fields": {
+      "kind": "inventory_field",
+      "count": 22,
+      "errors": [],
+      "warnings": []
+    },
+    "Research References": {
+      "kind": "research_reference",
+      "count": 11,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "schema_validation": {
+    "enabled": true,
+    "errors": []
+  },
+  "summary": {
+    "records_total": 307,
+    "errors": 0,
+    "warnings": 0
+  },
+  "errors": [],
+  "warnings": []
+}

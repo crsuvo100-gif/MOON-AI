@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "glossary_term",
+  "title": "Glossary",
+  "count": 14,
+  "records": [
+    {
+      "id": "term-01",
+      "kind": "glossary_term",
+      "term": "RAT",
+      "meaning": "Remote Access Trojan / Remote Administration Tool",
+      "practical_note": "A term used for both legitimate remote-control software and malicious remote-access malware; context matters."
+    },
+    {
+      "id": "term-02",
+      "kind": "glossary_term",
+      "term": "Spyware",
+      "meaning": "Software that secretly collects user/device information",
+      "practical_note": "Malicious spyware violates privacy; defensive work focuses on prevention, detection and evidence."
+    },
+    {
+      "id": "term-03",
+      "kind": "glossary_term",
+      "term": "Stalkerware",
+      "meaning": "Abusive monitoring software used to track/control a person",
+      "practical_note": "If suspected, consider personal safety first; use a trusted device to seek help and preserve evidence."
+    },
+    {
+      "id": "term-04",
+      "kind": "glossary_term",
+      "term": "RMM",
+      "meaning": "Remote Monitoring and Management",
+      "practical_note": "Legitimate IT administration platform for enrolled, managed endpoints."
+    },
+    {
+      "id": "term-05",
+      "kind": "glossary_term",
+      "term": "EDR",
+      "meaning": "Endpoint Detection and Response",
+      "practical_note": "Monitors endpoint activity and supports investigation and containment."
+    },
+    {
+      "id": "term-06",
+      "kind": "glossary_term",
+      "term": "XDR",
+      "meaning": "Extended Detection and Response",
+      "practical_note": "Correlates security telemetry across endpoint, network, identity and cloud."
+    },
+    {
+      "id": "term-07",
+      "kind": "glossary_term",
+      "term": "SIEM",
+      "meaning": "Security Information and Event Management",
+      "practical_note": "Centralizes logs, correlation and security alerts."
+    },
+    {
+      "id": "term-08",
+      "kind": "glossary_term",
+      "term": "DFIR",
+      "meaning": "Digital Forensics and Incident Response",
+      "practical_note": "Evidence acquisition, investigation, containment, recovery and reporting."
+    },
+    {
+      "id": "term-09",
+      "kind": "glossary_term",
+      "term": "C2",
+      "meaning": "Command and Control",
+      "practical_note": "Communication channel used by malware or authorized test frameworks; monitor unexpected outbound patterns."
+    },
+    {
+      "id": "term-10",
+      "kind": "glossary_term",
+      "term": "Persistence",
+      "meaning": "Mechanisms that make software run again after reboot/login",
+      "practical_note": "Defenders audit startup entries, services, tasks, launch agents and other autostart locations."
+    },
+    {
+      "id": "term-11",
+      "kind": "glossary_term",
+      "term": "Keylogger",
+      "meaning": "Software/hardware that records keystrokes",
+      "practical_note": "Treat unexpected keylogging as a serious privacy/security incident; do not deploy against others."
+    },
+    {
+      "id": "term-12",
+      "kind": "glossary_term",
+      "term": "ATT&CK",
+      "meaning": "MITRE Adversarial Tactics, Techniques & Common Knowledge",
+      "practical_note": "Knowledge base used to classify adversary behavior and map defensive coverage."
+    },
+    {
+      "id": "term-13",
+      "kind": "glossary_term",
+      "term": "Purple Team",
+      "meaning": "Collaboration between offensive testers and defenders",
+      "practical_note": "Uses controlled tests to improve detection and response."
+    },
+    {
+      "id": "term-14",
+      "kind": "glossary_term",
+      "term": "Rules of Engagement",
+      "meaning": "Written limits and conditions for a security test",
+      "practical_note": "Defines scope, allowed actions, timing, safety limits and escalation contacts."
+    }
+  ]
+}

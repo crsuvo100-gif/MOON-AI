@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "kind": "device_family",
+  "title": "Device Coverage",
+  "count": 46,
+  "records": [
+    {
+      "id": "device-001",
+      "kind": "device_family",
+      "family": "Desktop / laptop",
+      "examples": "Windows, Linux, macOS",
+      "coverage": "EDR, host firewall, patching, disk encryption, endpoint inventory, forensic readiness",
+      "example_tools": "Wazuh, osquery, Sysmon, Velociraptor, Lynis, AIDE"
+    },
+    {
+      "id": "device-002",
+      "kind": "device_family",
+      "family": "Servers / virtual machines",
+      "examples": "Linux, Windows Server, hypervisors",
+      "coverage": "Hardening, identity controls, service inventory, vulnerability scanning, log monitoring",
+      "example_tools": "Lynis, Nmap, Greenbone, Wazuh, OpenSCAP, Velociraptor"
+    },
+    {
+      "id": "device-003",
+      "kind": "device_family",
+      "family": "Network infrastructure",
+      "examples": "Routers, switches, firewalls, VPN gateways",
+      "coverage": "Configuration backup, firmware updates, ACL review, network telemetry, exposure checks",
+      "example_tools": "Nmap, Wireshark, Zeek, Suricata, Oxidized"
+    },
+    {
+      "id": "device-004",
+      "kind": "device_family",
+      "family": "Wi-Fi devices",
+      "examples": "Access points, controllers, clients",
+      "coverage": "Encryption configuration, rogue AP monitoring, segmentation, firmware review",
+      "example_tools": "Kismet, Wireshark, Aircrack-ng (authorized audits)"
+    },
+    {
+      "id": "device-005",
+      "kind": "device_family",
+      "family": "Mobile devices",
+      "examples": "Android phones/tablets, iPhone/iPad",
+      "coverage": "App review, OS updates, permission audits, MDM, mobile forensics",
+      "example_tools": "MVT, MobSF, JADX, ADB, Play Protect, Apple Safety Check"
+    },
+    {
+      "id": "device-006",
+      "kind": "device_family",
+      "family": "IoT / smart home",
+      "examples": "Cameras, smart TVs, speakers, sensors, hubs",
+      "coverage": "Default credential removal, network isolation, firmware provenance, outbound traffic review",
+      "example_tools": "Nmap, Wireshark, Zeek, Binwalk, FirmAE"
+    },
+    {
+      "id": "device-007",
+      "kind": "device_family",
+      "family": "Printers / scanners",
+      "examples": "Network printers, MFPs",
+      "coverage": "Firmware updates, admin password changes, disable unused protocols, secure print",
+      "example_tools": "Nmap, vendor security tools, network monitoring"
+    },
+    {
+      "id": "device-008",
+      "kind": "device_family",
+      "family": "Storage systems",
+      "examples": "NAS, SAN, backup appliances",
+      "coverage": "Access control, immutable/offline backups, encryption, audit logs, recovery tests",
+      "example_tools": "Wazuh, Lynis, Trivy (where applicable), backup vendor tools"
+    },
+    {
+      "id": "device-009",
+      "kind": "device_family",
+      "family": "Cloud infrastructure",
+      "examples": "AWS, Azure, GCP, SaaS tenants",
+      "coverage": "IAM review, public exposure checks, logging, key rotation, posture management",
+      "example_tools": "Prowler, ScoutSuite, Steampipe, Cloud Custodian"
+    },
+    {
+      "id": "device-010",
+      "kind": "device_family",
+      "family": "Containers / Kubernetes",
+      "examples": "Docker, containerd, Kubernetes",
+      "coverage": "Image scanning, admission policy, runtime monitoring, secrets management",
+      "example_tools": "Trivy, Syft, Grype, kube-bench, Kubescape, Falco"
+    },
+    {
+      "id": "device-011",
+      "kind": "device_family",
+      "family": "Websites / APIs",
+      "examples": "Web apps, REST/GraphQL APIs, identity endpoints",
+      "coverage": "SAST, DAST, API schema tests, WAF review, auth/session testing",
+      "example_tools": "ZAP, Burp Suite, Semgrep, Schemathesis, Nuclei"
+    },
+    {
+      "id": "device-012",
+      "kind": "device_family",
+      "family": "Databases",
+      "examples": "PostgreSQL, MySQL, MSSQL, MongoDB, Redis",
+      "coverage": "Least privilege, encryption, audit logging, patching, exposure review",
+      "example_tools": "Lynis, Trivy, native audit tools, Wazuh"
+    },
+    {
+      "id": "device-013",
+      "kind": "device_family",
+      "family": "Email / collaboration",
+      "examples": "Mail servers, M365, Google Workspace",
+      "coverage": "MFA, anti-phishing, OAuth app review, mail authentication, audit trails",
+      "example_tools": "GoPhish (awareness only), Wazuh integrations, provider security tools"
+    },
+    {
+      "id": "device-014",
+      "kind": "device_family",
+      "family": "Identity systems",
+      "examples": "Active Directory, LDAP, SSO, IAM",
+      "coverage": "MFA, privileged access, stale account review, identity path analysis",
+      "example_tools": "BloodHound CE, PingCastle, Purple Knight, OpenSCAP"
+    },
+    {
+      "id": "device-015",
+      "kind": "device_family",
+      "family": "Bluetooth / NFC / RFID",
+      "examples": "Headsets, wearables, tags, readers",
+      "coverage": "Pairing policy, firmware review, access control, radio compliance",
+      "example_tools": "BlueZ, Wireshark, GNU Radio (lawful research)"
+    },
+    {
+      "id": "device-016",
+      "kind": "device_family",
+      "family": "Automotive / vehicle systems",
+      "examples": "ECUs, infotainment, telematics, OBD-II",
+      "coverage": "Authorized lab testing, secure update review, bus monitoring, responsible disclosure",
+      "example_tools": "SavvyCAN (https://github.com/collin80/SavvyCAN), Wireshark"
+    },
+    {
+      "id": "device-017",
+      "kind": "device_family",
+      "family": "Industrial / OT",
+      "examples": "PLC, HMI, SCADA, ICS networks",
+      "coverage": "Passive asset inventory, segmentation, change control, vendor-approved testing",
+      "example_tools": "Zeek, Wireshark, Security Onion, CISA guidance"
+    },
+    {
+      "id": "device-018",
+      "kind": "device_family",
+      "family": "Radio / SDR / satellite links",
+      "examples": "SDR receivers, RF equipment, telemetry links",
+      "coverage": "Spectrum awareness, protocol research, interference monitoring under local law",
+      "example_tools": "GNU Radio, GQRX (https://github.com/gqrx-sdr/gqrx), inspectrum"
+    },
+    {
+      "id": "device-019",
+      "kind": "device_family",
+      "family": "Developer / CI-CD",
+      "examples": "Git repos, runners, registries, build pipelines",
+      "coverage": "Secret scanning, dependency checks, signing, SBOM, pipeline permissions",
+      "example_tools": "Gitleaks, Semgrep, OSV-Scanner, Syft, Grype, Checkov"
+    },
+    {
+      "id": "device-020",
+      "kind": "device_family",
+      "family": "AI systems / agents",
+      "examples": "LLM apps, MCP servers, plugins, vector stores, agent tools",
+      "coverage": "Prompt-injection testing, data boundary checks, tool permission review, audit logs",
+      "example_tools": "OWASP Top 10 for LLM Apps, Garak (https://github.com/NVIDIA/garak), PyRIT (https://github.com/Azure/PyRIT)"
+    },
+    {
+      "id": "device-021",
+      "kind": "device_family",
+      "family": "Physical facilities / building systems",
+      "examples": "Building management systems (BMS), HVAC, elevators, badge readers, CCTV, alarms",
+      "coverage": "Separate life-safety networks; vendor access review; firmware and account inventory; event logging; segmentation",
+      "example_tools": "CISA infrastructure-device guidance; vendor security advisories; passive network monitoring"
+    },
+    {
+      "id": "device-022",
+      "kind": "device_family",
+      "family": "Medical / healthcare devices",
+      "examples": "Patient monitors, imaging systems, infusion pumps, lab analyzers, clinical workstations",
+      "coverage": "Clinical safety approval; asset ownership; patch windows; network segmentation; vendor support paths; compensating controls",
+      "example_tools": "FDA cybersecurity guidance; CISA advisories; passive inventory"
+    },
+    {
+      "id": "device-023",
+      "kind": "device_family",
+      "family": "Point-of-sale / payment systems",
+      "examples": "POS terminals, payment gateways, kiosks, card readers, ATM networks",
+      "coverage": "PCI scope; tamper controls; segmentation; encryption; remote vendor access; log retention",
+      "example_tools": "PCI DSS resources; Wazuh; native payment-provider controls"
+    },
+    {
+      "id": "device-024",
+      "kind": "device_family",
+      "family": "Drones / unmanned systems",
+      "examples": "UAS, flight controllers, ground stations, payload sensors, fleet-management apps",
+      "coverage": "Firmware provenance; command-link protection; account security; geofencing and safety; authorized lab testing",
+      "example_tools": "OWASP Drone Security Top 10; MAVLink documentation; Wireshark in lab"
+    },
+    {
+      "id": "device-025",
+      "kind": "device_family",
+      "family": "Maritime / vessel systems",
+      "examples": "Bridge systems, AIS, ECDIS, GNSS, engine controls, satellite terminals",
+      "coverage": "Network separation; vendor access; GNSS resilience; patch and backup planning; safety coordination",
+      "example_tools": "CISA maritime guidance; NIST OT guidance; passive monitoring"
+    },
+    {
+      "id": "device-026",
+      "kind": "device_family",
+      "family": "Blockchain / Web3",
+      "examples": "Smart contracts, wallets, validators, bridges, nodes, RPC endpoints",
+      "coverage": "Key custody; multisig; contract audits; dependency review; chain monitoring; incident playbooks",
+      "example_tools": "Slither; Mythril; Echidna; OpenZeppelin tooling"
+    },
+    {
+      "id": "device-027",
+      "kind": "device_family",
+      "family": "Gaming / entertainment devices",
+      "examples": "Consoles, VR headsets, game servers, streaming devices",
+      "coverage": "Account/MFA controls; parental/privacy settings; firmware updates; network segmentation; purchase controls",
+      "example_tools": "Vendor security settings; router telemetry; OWASP guidance where applicable"
+    },
+    {
+      "id": "device-028",
+      "kind": "device_family",
+      "family": "Wearables / personal devices",
+      "examples": "Smartwatches, fitness bands, health trackers, hearing aids",
+      "coverage": "Bluetooth pairing review; mobile app permissions; update lifecycle; data minimization; account security",
+      "example_tools": "Android/iOS privacy controls; BlueZ; MVT where applicable"
+    },
+    {
+      "id": "device-029",
+      "kind": "device_family",
+      "family": "Browser / extensions",
+      "examples": "Chrome, Firefox, Edge profiles; extensions; password managers",
+      "coverage": "Extension inventory; permission review; update/publisher checks; browser policy; credential isolation",
+      "example_tools": "CRXcavator; enterprise browser policies; endpoint telemetry"
+    },
+    {
+      "id": "device-030",
+      "kind": "device_family",
+      "family": "Removable media / peripherals",
+      "examples": "USB drives, external disks, docks, webcams, keyboards, HID devices",
+      "coverage": "Device control; malware scanning; encryption; autorun restrictions; provenance and logging",
+      "example_tools": "Microsoft Defender; ClamAV; endpoint device-control policies"
+    },
+    {
+      "id": "device-031",
+      "kind": "device_family",
+      "family": "Firmware / boot chain",
+      "examples": "BIOS/UEFI, BMC/IPMI, TPM, secure boot, device firmware",
+      "coverage": "Firmware provenance; signed updates; secure boot; BMC isolation; recovery and rollback plans",
+      "example_tools": "CHIPSEC; fwupd; vendor advisories; NIST platform firmware guidance"
+    },
+    {
+      "id": "device-032",
+      "kind": "device_family",
+      "family": "Virtualization / hypervisors",
+      "examples": "VMware, Hyper-V, KVM, Proxmox, ESXi, virtual switches",
+      "coverage": "Management-plane isolation; patching; admin MFA; VM inventory; snapshot/backup controls",
+      "example_tools": "CIS benchmarks; OpenSCAP; Lynis; vendor hardening guides"
+    },
+    {
+      "id": "device-033",
+      "kind": "device_family",
+      "family": "Edge / CDN / DNS services",
+      "examples": "CDN, reverse proxies, WAF, DNS providers, load balancers, edge functions",
+      "coverage": "Account security; origin protection; DNSSEC; TLS; access logs; configuration drift",
+      "example_tools": "DNSViz; OWASP CRS; provider security centers"
+    },
+    {
+      "id": "device-034",
+      "kind": "device_family",
+      "family": "Serverless / event-driven",
+      "examples": "Functions, queues, event buses, managed schedulers, API gateways",
+      "coverage": "IAM least privilege; secrets; dependency scanning; event validation; logging; resource limits",
+      "example_tools": "Prowler; Checkov; native cloud security tools"
+    },
+    {
+      "id": "device-035",
+      "kind": "device_family",
+      "family": "SaaS / business applications",
+      "examples": "CRM, HR, finance, ticketing, file sharing, e-signature, project management",
+      "coverage": "SSO/MFA; OAuth consent review; audit exports; sharing controls; data retention; vendor assurance",
+      "example_tools": "Native SaaS security centers; CASB/SSE where available"
+    },
+    {
+      "id": "device-036",
+      "kind": "device_family",
+      "family": "PKI / secrets / key management",
+      "examples": "Certificate authorities, HSMs, KMS, vaults, API keys, signing keys",
+      "coverage": "Key inventory; rotation; access separation; HSM controls; certificate expiry; audit logs",
+      "example_tools": "OpenBao; HashiCorp Vault; Certbot; cloud KMS audit tools"
+    },
+    {
+      "id": "device-037",
+      "kind": "device_family",
+      "family": "Data platforms / analytics",
+      "examples": "Data lakes, warehouses, ETL, notebooks, BI tools, message brokers",
+      "coverage": "Data classification; lineage; access review; encryption; secrets; retention; exfiltration monitoring",
+      "example_tools": "OpenMetadata; Presidio; native data-platform audit logs"
+    },
+    {
+      "id": "device-038",
+      "kind": "device_family",
+      "family": "High-performance computing / research",
+      "examples": "HPC clusters, GPU farms, schedulers, research workstations",
+      "coverage": "Shared-account controls; workload isolation; scheduler permissions; data access; firmware and supply-chain review",
+      "example_tools": "OpenSCAP; osquery; Wazuh; vendor cluster security guidance"
+    },
+    {
+      "id": "device-039",
+      "kind": "device_family",
+      "family": "Third-party / supply chain",
+      "examples": "Vendors, MSPs, contractors, software suppliers, external integrations",
+      "coverage": "Dependency and vendor inventory; scoped access; contract controls; SBOM; attestations; offboarding",
+      "example_tools": "OpenSSF Scorecard; Syft; Grype; Sigstore Cosign"
+    },
+    {
+      "id": "device-040",
+      "kind": "device_family",
+      "family": "Non-human identities / automation",
+      "examples": "Service accounts, bots, CI tokens, API identities, agent identities",
+      "coverage": "Owner and purpose inventory; short-lived credentials; scope minimization; rotation; anomaly monitoring",
+      "example_tools": "Cloud IAM tools; OpenBao/Vault; GitHub secret scanning"
+    },
+    {
+      "id": "device-041",
+      "kind": "device_family",
+      "family": "AI model / inference infrastructure",
+      "examples": "Model weights, inference endpoints, GPU nodes, vector databases, RAG stores",
+      "coverage": "Model provenance; data access boundaries; prompt injection tests; model/API auth; logging; abuse monitoring",
+      "example_tools": "Garak; PyRIT; promptfoo; OWASP LLM/Agentic guidance"
+    },
+    {
+      "id": "device-042",
+      "kind": "device_family",
+      "family": "AI agent / MCP ecosystem",
+      "examples": "Agents, MCP servers, plugins, tool connectors, workflow runners",
+      "coverage": "Tool allowlists; per-tool permissions; human approval; sandboxing; secret isolation; audit trails",
+      "example_tools": "OWASP Agentic AI guidance; policy-as-code; isolated test harnesses"
+    },
+    {
+      "id": "device-043",
+      "kind": "device_family",
+      "family": "Satellite / GNSS / positioning",
+      "examples": "Satellite terminals, GNSS receivers, timing sources, telemetry gateways",
+      "coverage": "Physical access; firmware; RF interference awareness; spoofing/jamming resilience; vendor support",
+      "example_tools": "Receive-only SDR analysis; CISA/NIST guidance; vendor controls"
+    },
+    {
+      "id": "device-044",
+      "kind": "device_family",
+      "family": "Legacy / unsupported systems",
+      "examples": "End-of-life OS, embedded controllers, obsolete appliances",
+      "coverage": "Isolation; compensating controls; strict allowlists; replacement plan; monitored vendor access",
+      "example_tools": "Passive monitoring; virtual patching; asset inventory; change control"
+    },
+    {
+      "id": "device-045",
+      "kind": "device_family",
+      "family": "Information / data assets",
+      "examples": "Customer records, credentials, logs, backups, source code, research data, configs",
+      "coverage": "Classification; access governance; encryption; retention; backup; integrity; privacy and breach response",
+      "example_tools": "Presidio; DLP; SIEM; database-native audit tools"
+    },
+    {
+      "id": "device-046",
+      "kind": "device_family",
+      "family": "People / identities / privileged roles",
+      "examples": "Employees, admins, contractors, service owners, emergency accounts",
+      "coverage": "Joiner-mover-leaver; MFA; least privilege; access recertification; phishing resilience; emergency access",
+      "example_tools": "Entra ID / Google Workspace controls; BloodHound CE for authorized AD analysis"
+    }
+  ]
+}

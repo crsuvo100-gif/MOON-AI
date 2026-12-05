@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-05T16:51:10+00:00",
+  "generated_by": "tools/scripts/ingest_registry.py",
+  "workbook": {
+    "path": "/home/meow/Downloads/Telegram Desktop/ultimate_cybersecurity_asset_and_tool_master_registry.xlsx",
+    "sha256": "681539a53a7294e514e5f5ded70e6637d69a0178b1b4b4c292ae0b7b67bc533e",
+    "sheets": [
+      "START HERE",
+      "Master Tool Registry",
+      "RAT & Spyware Security",
+      "Device Coverage",
+      "Security Workflow",
+      "Safety Governance",
+      "Glossary",
+      "Asset Inventory Fields",
+      "Research References"
+    ]
+  },
+  "policy": {
+    "statement": "This catalogue is an inventory and reference. It is not a deployment instruction set. No tool may be deployed on a system without the owner's written authorization for that specific asset, method, and time window.",
+    "prohibited": [
+      "covert or hidden deployment",
+      "stealth or persistence mechanisms",
+      "credential theft or brute-force credential capture",
+      "unauthorized access, scanning, or assessment",
+      "evasion of detection or logging"
+    ],
+    "deployable_master_records": false,
+    "rat_records": "awareness_or_defensive only; never executable deployment guidance"
+  },
+  "counts": {
+    "master_tool": 142,
+    "rat_reference": 37,
+    "device_family": 46,
+    "workflow_phase": 10,
+    "governance_control": 12,
+    "glossary_term": 14,
+    "inventory_field": 22,
+    "research_reference": 11,
+    "start_here": 13
+  },
+  "files": {
+    "master_tool_registry.json": {
+      "kind": "master_tool",
+      "count": 142
+    },
+    "rat_spyware_security.json": {
+      "kind": "rat_reference",
+      "count": 37
+    },
+    "device_coverage.json": {
+      "kind": "device_family",
+      "count": 46
+    },
+    "security_workflow.json": {
+      "kind": "workflow_phase",
+      "count": 10
+    },
+    "safety_governance.json": {
+      "kind": "governance_control",
+      "count": 12
+    },
+    "glossary.json": {
+      "kind": "glossary_term",
+      "count": 14
+    },
+    "asset_inventory_fields.json": {
+      "kind": "inventory_field",
+      "count": 22
+    },
+    "research_references.json": {
+      "kind": "research_reference",
+      "count": 11
+    },
+    "start_here.json": {
+      "kind": "start_here",
+      "count": 13
+    }
+  }
+}

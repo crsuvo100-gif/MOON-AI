@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "kind": "inventory_field",
+  "title": "Asset Inventory Fields",
+  "count": 22,
+  "records": [
+    {
+      "id": "field-01",
+      "kind": "inventory_field",
+      "field": "Asset ID",
+      "why_it_matters": "Stable unique identifier for lifecycle tracking",
+      "example": "AST-000123",
+      "required": true,
+      "handling_note": "Do not use a mutable hostname as the only identifier."
+    },
+    {
+      "id": "field-02",
+      "kind": "inventory_field",
+      "field": "Asset class / family",
+      "why_it_matters": "Groups assets for ownership and control mapping",
+      "example": "Endpoint, SaaS, OT, data, identity, AI agent",
+      "required": true,
+      "handling_note": "Include information assets and services, not only physical devices."
+    },
+    {
+      "id": "field-03",
+      "kind": "inventory_field",
+      "field": "Asset name / hostname",
+      "why_it_matters": "Human-readable identity",
+      "example": "FIN-LAPTOP-014",
+      "required": true,
+      "handling_note": "Avoid exposing sensitive naming conventions in public exports."
+    },
+    {
+      "id": "field-04",
+      "kind": "inventory_field",
+      "field": "Owner / business owner",
+      "why_it_matters": "Establishes accountability",
+      "example": "Finance IT / Service owner",
+      "required": true,
+      "handling_note": "Use role/team where possible; avoid unnecessary personal data."
+    },
+    {
+      "id": "field-05",
+      "kind": "inventory_field",
+      "field": "Technical custodian",
+      "why_it_matters": "Identifies operational support",
+      "example": "Endpoint team / Cloud platform team",
+      "required": false,
+      "handling_note": "Keep contact data access-controlled."
+    },
+    {
+      "id": "field-06",
+      "kind": "inventory_field",
+      "field": "Environment",
+      "why_it_matters": "Separates production, staging, lab and personal devices",
+      "example": "Production / Lab / Development",
+      "required": true,
+      "handling_note": "Never run active tests against production without written approval."
+    },
+    {
+      "id": "field-07",
+      "kind": "inventory_field",
+      "field": "Location / region",
+      "why_it_matters": "Supports jurisdiction, response and physical risk",
+      "example": "Data center / cloud region / office",
+      "required": false,
+      "handling_note": "Limit precise location access."
+    },
+    {
+      "id": "field-08",
+      "kind": "inventory_field",
+      "field": "Platform / OS / firmware",
+      "why_it_matters": "Supports patching and compatibility",
+      "example": "Windows 11 / Ubuntu / firmware version",
+      "required": true,
+      "handling_note": "Track end-of-support status."
+    },
+    {
+      "id": "field-09",
+      "kind": "inventory_field",
+      "field": "Model / vendor / version",
+      "why_it_matters": "Supports advisories and supply-chain review",
+      "example": "Vendor, model, version, serial if needed",
+      "required": false,
+      "handling_note": "Protect serial numbers and hardware identifiers."
+    },
+    {
+      "id": "field-10",
+      "kind": "inventory_field",
+      "field": "Network identity",
+      "why_it_matters": "Enables network mapping and monitoring",
+      "example": "IP, MAC, VLAN, DNS name",
+      "required": false,
+      "handling_note": "Treat IP/MAC data as sensitive; avoid broad publication."
+    },
+    {
+      "id": "field-11",
+      "kind": "inventory_field",
+      "field": "Internet exposure",
+      "why_it_matters": "Prioritizes external attack surface",
+      "example": "Public / private / behind gateway",
+      "required": true,
+      "handling_note": "Verify with approved passive or scoped methods."
+    },
+    {
+      "id": "field-12",
+      "kind": "inventory_field",
+      "field": "Criticality / business impact",
+      "why_it_matters": "Sets remediation priority",
+      "example": "Critical / High / Medium / Low",
+      "required": true,
+      "handling_note": "Use business impact, safety and recovery needs."
+    },
+    {
+      "id": "field-13",
+      "kind": "inventory_field",
+      "field": "Data classification",
+      "why_it_matters": "Identifies privacy and confidentiality needs",
+      "example": "Public / Internal / Confidential / Restricted",
+      "required": true,
+      "handling_note": "Map to organizational policy and law."
+    },
+    {
+      "id": "field-14",
+      "kind": "inventory_field",
+      "field": "Identity / access model",
+      "why_it_matters": "Maps human and non-human access",
+      "example": "SSO, local admin, service principal, agent identity",
+      "required": true,
+      "handling_note": "Never store passwords, tokens or private keys in this workbook."
+    },
+    {
+      "id": "field-15",
+      "kind": "inventory_field",
+      "field": "Security controls",
+      "why_it_matters": "Records protections currently enabled",
+      "example": "EDR, MFA, encryption, logging, backup",
+      "required": false,
+      "handling_note": "Record status and evidence date."
+    },
+    {
+      "id": "field-16",
+      "kind": "inventory_field",
+      "field": "Dependencies / integrations",
+      "why_it_matters": "Maps blast radius and attack paths",
+      "example": "API, vendor, database, message queue",
+      "required": false,
+      "handling_note": "Include third-party and cloud dependencies."
+    },
+    {
+      "id": "field-17",
+      "kind": "inventory_field",
+      "field": "Patch / support status",
+      "why_it_matters": "Highlights unsupported or vulnerable components",
+      "example": "Supported / EOL / patch pending",
+      "required": true,
+      "handling_note": "Track last verified date and exception owner."
+    },
+    {
+      "id": "field-18",
+      "kind": "inventory_field",
+      "field": "Backup / recovery",
+      "why_it_matters": "Determines recoverability",
+      "example": "Backup policy, immutable copy, RTO/RPO",
+      "required": false,
+      "handling_note": "Do not put backup secrets or recovery keys here."
+    },
+    {
+      "id": "field-19",
+      "kind": "inventory_field",
+      "field": "Monitoring / log source",
+      "why_it_matters": "Ensures detection visibility",
+      "example": "EDR, SIEM, cloud audit, OT passive sensor",
+      "required": false,
+      "handling_note": "Record retention and access controls."
+    },
+    {
+      "id": "field-20",
+      "kind": "inventory_field",
+      "field": "Authorization / scope",
+      "why_it_matters": "Prevents unauthorized testing",
+      "example": "Owner approval, scope ID, expiry",
+      "required": false,
+      "handling_note": "No active scan, exploit validation or red-team activity without authorization."
+    },
+    {
+      "id": "field-21",
+      "kind": "inventory_field",
+      "field": "Evidence / reference",
+      "why_it_matters": "Links findings to evidence",
+      "example": "Ticket ID, change ID, evidence hash",
+      "required": false,
+      "handling_note": "Use access-controlled evidence repositories."
+    },
+    {
+      "id": "field-22",
+      "kind": "inventory_field",
+      "field": "Last verified / next review",
+      "why_it_matters": "Prevents stale inventory",
+      "example": "YYYY-MM-DD / quarterly",
+      "required": true,
+      "handling_note": "Automate review reminders where feasible."
+    }
+  ]
+}

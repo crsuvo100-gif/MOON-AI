@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "research_reference",
+  "title": "Research References",
+  "count": 11,
+  "records": [
+    {
+      "id": "ref-01",
+      "kind": "research_reference",
+      "source": "NIST Cybersecurity Framework 2.0",
+      "validates": "Asset management covers data, hardware, software, systems, facilities, services and people.",
+      "coverage_relevance": "All asset families; inventory completeness",
+      "url": "https://www.nist.gov/cyberframework",
+      "notes": "Use as a governance framework, not as a product/tool list."
+    },
+    {
+      "id": "ref-02",
+      "kind": "research_reference",
+      "source": "NIST SP 800-82 Rev. 3",
+      "validates": "OT security and asset management guidance for ICS, SCADA, PLC and related environments.",
+      "coverage_relevance": "Industrial / OT, facilities, critical infrastructure",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "notes": "Safety and availability constraints make passive-first assessment important."
+    },
+    {
+      "id": "ref-03",
+      "kind": "research_reference",
+      "source": "MITRE ATT&CK",
+      "validates": "Technology domains include Enterprise, Mobile and ICS; Enterprise includes cloud technologies.",
+      "coverage_relevance": "Endpoint, cloud, mobile, ICS and detection engineering",
+      "url": "https://attack.mitre.org/",
+      "notes": "Use techniques to map defensive coverage; ATT&CK is not a checklist of all assets."
+    },
+    {
+      "id": "ref-04",
+      "kind": "research_reference",
+      "source": "OWASP Projects",
+      "validates": "Application security projects and guidance for web, API, mobile, IoT, OT, AI, supply chain and other domains.",
+      "coverage_relevance": "Applications, APIs, mobile, IoT, OT, AI, software supply chain",
+      "url": "https://owasp.org/projects/",
+      "notes": "Project maturity varies; distinguish standards/guidance from tools."
+    },
+    {
+      "id": "ref-05",
+      "kind": "research_reference",
+      "source": "OWASP Web Security Testing Guide",
+      "validates": "Testing methodology for web applications and services, including cloud-native services and identity/session controls.",
+      "coverage_relevance": "Websites, APIs, identity, cloud-native apps",
+      "url": "https://wstg.owasp.org/latest/02-Introduction/",
+      "notes": "Use only within approved scope."
+    },
+    {
+      "id": "ref-06",
+      "kind": "research_reference",
+      "source": "OWASP API Security",
+      "validates": "API discovery, posture management, runtime security and testing categories.",
+      "coverage_relevance": "REST, GraphQL, gRPC and shadow APIs",
+      "url": "https://owasp.org/www-project-api-security/",
+      "notes": "Include APIs as first-class assets, not just web applications."
+    },
+    {
+      "id": "ref-07",
+      "kind": "research_reference",
+      "source": "CISA Industrial Control Systems",
+      "validates": "Advisories and guidance for ICS security and operational resilience.",
+      "coverage_relevance": "OT, SCADA, PLC, industrial networks",
+      "url": "https://www.cisa.gov/topics/industrial-control-systems",
+      "notes": "Coordinate all testing with asset owners and safety teams."
+    },
+    {
+      "id": "ref-08",
+      "kind": "research_reference",
+      "source": "OpenSSF Scorecard",
+      "validates": "Automated checks for open-source project security practices.",
+      "coverage_relevance": "Software supply chain and dependencies",
+      "url": "https://scorecard.dev/",
+      "notes": "Signals support review; they do not certify a project as secure."
+    },
+    {
+      "id": "ref-09",
+      "kind": "research_reference",
+      "source": "OWASP LLM / Agentic AI resources",
+      "validates": "Risks for LLM applications and agentic workflows, including tool use and untrusted input.",
+      "coverage_relevance": "AI systems, RAG, agents, MCP and plugins",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "notes": "Review latest project guidance as it evolves."
+    },
+    {
+      "id": "ref-10",
+      "kind": "research_reference",
+      "source": "FDA medical device cybersecurity",
+      "validates": "Lifecycle cybersecurity expectations for medical devices.",
+      "coverage_relevance": "Healthcare and connected medical devices",
+      "url": "https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity",
+      "notes": "Clinical safety and manufacturer instructions take priority."
+    },
+    {
+      "id": "ref-11",
+      "kind": "research_reference",
+      "source": "Coalition Against Stalkerware",
+      "validates": "Safety-oriented resources about stalkerware and support.",
+      "coverage_relevance": "Personal devices, spyware/stalkerware response",
+      "url": "https://stopstalkerware.org/",
+      "notes": "Do not assume immediate removal is safe for every victim."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "workflow_phase",
+  "title": "Security Workflow",
+  "count": 10,
+  "records": [
+    {
+      "id": "phase-01",
+      "kind": "workflow_phase",
+      "phase": "1. Scope & authorization",
+      "activities": "Record owner, written permission, assets, dates, allowed tests, exclusions and emergency contact",
+      "deliverable": "Signed scope / rules of engagement",
+      "guardrail": "Do not scan or access out-of-scope assets"
+    },
+    {
+      "id": "phase-02",
+      "kind": "workflow_phase",
+      "phase": "2. Asset inventory",
+      "activities": "Identify devices, owners, OS/firmware, network zones, criticality and exposed services",
+      "deliverable": "Approved asset inventory",
+      "guardrail": "Prefer passive discovery; rate-limit active discovery"
+    },
+    {
+      "id": "phase-03",
+      "kind": "workflow_phase",
+      "phase": "3. Baseline & hardening",
+      "activities": "Patch, MFA, remove unused services, secure configs, backups and endpoint protection",
+      "deliverable": "Baseline report and remediation list",
+      "guardrail": "Back up configurations before changes"
+    },
+    {
+      "id": "phase-04",
+      "kind": "workflow_phase",
+      "phase": "4. Safe assessment",
+      "activities": "Run scoped discovery, vulnerability checks, code and configuration scans",
+      "deliverable": "Findings with evidence and severity",
+      "guardrail": "Avoid destructive checks; use staging where possible"
+    },
+    {
+      "id": "phase-05",
+      "kind": "workflow_phase",
+      "phase": "5. Controlled adversary emulation",
+      "activities": "Use ATT&CK-mapped simulations and benign test cases to validate detections",
+      "deliverable": "Test log, expected telemetry, detection result",
+      "guardrail": "Isolated lab or explicit written authorization; no stealth payloads"
+    },
+    {
+      "id": "phase-06",
+      "kind": "workflow_phase",
+      "phase": "6. Detection engineering",
+      "activities": "Deploy Sysmon/endpoint logs, Sigma/YARA rules, IDS and alert routing",
+      "deliverable": "Detection coverage map",
+      "guardrail": "Test false positives and log retention"
+    },
+    {
+      "id": "phase-07",
+      "kind": "workflow_phase",
+      "phase": "7. Incident response",
+      "activities": "Triage, preserve evidence, contain with approval, eradicate and recover",
+      "deliverable": "Incident timeline and chain of custody",
+      "guardrail": "Avoid wiping/reimaging before evidence preservation unless safety requires"
+    },
+    {
+      "id": "phase-08",
+      "kind": "workflow_phase",
+      "phase": "8. Verification",
+      "activities": "Retest fixes, verify backups, validate access controls and monitoring",
+      "deliverable": "Retest evidence and closure record",
+      "guardrail": "Do not claim remediation without retest"
+    },
+    {
+      "id": "phase-09",
+      "kind": "workflow_phase",
+      "phase": "9. Reporting",
+      "activities": "Summarize risk, business impact, evidence, reproduction at safe level and fixes",
+      "deliverable": "Executive summary + technical report",
+      "guardrail": "Protect sensitive findings and credentials"
+    },
+    {
+      "id": "phase-10",
+      "kind": "workflow_phase",
+      "phase": "10. Continuous improvement",
+      "activities": "Track patch SLAs, coverage, exceptions, training and recurring tests",
+      "deliverable": "Risk register and improvement backlog",
+      "guardrail": "Review authorization and access periodically"
+    }
+  ]
+}
