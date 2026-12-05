@@ -56,7 +56,7 @@ python -m pytest tests -m e2e -q           # e2e tier only
 python -m pytest tests -m "" -q            # every test in one run
 ```
 
-The full suite is **1095 collected / 1093 passed + 2 skipped** in the dev venv
+The full suite is **1097 collected / 1095 passed + 2 skipped** in the dev venv
 (1065 collected / 1063 passed + 2 skipped from a clean venv; the difference is
 environment-dependent collection of optional engine tests). Narrowing loses
 nothing: CI runs the fast tier, then `-m "slow or e2e"`. The default tier's skip
@@ -75,7 +75,7 @@ tests also auto-skip when Ollama is unreachable.
 | `tests/security/` | Security boundary tests |
 | `tests/test_*.py` | Feature-specific tests (each is tagged a tier — see Test Tiers) |
 
-Collected total: **1095** in the dev venv (1093 passed, 2 skipped);
+Collected total: **1097** in the dev venv (1095 passed, 2 skipped);
 **1065** from a clean venv (1063 passed, 2 skipped).
 
 ---
