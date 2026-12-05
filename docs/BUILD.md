@@ -208,6 +208,10 @@ python3 tools/audit.py verify audit/audit.log.jsonl
 `valid: True` and exit `0`. If it fails, the log was edited, truncated, or
 tampered with — treat that as a security event and stop.
 
+Runtime logs are gitignored (`audit/*.jsonl`); the build's smoke checks write
+to a temporary log and remove it. Keep any production log at
+`audit/audit.log.jsonl` or another path and verify it after each run.
+
 ---
 
 ## 7. Updating the workbook
