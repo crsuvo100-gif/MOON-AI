@@ -89,8 +89,21 @@ def compare_built(built_dir: Path, built: dict, committed: dict) -> list[str]:
             problems.append(
                 f"count drift {kind}: built={built_counts.get(kind)} committed={committed_counts.get(kind)}"
             )
-    for name, meta in committed.get("files", {}).items():
+    built_files = built.get("files", {})
+    committed_files = committed.get("files", {})
+    if built.get("schema_version") != committed.get("schema_version"):
+        problems.append("schema version drift: built=%r committed=%r" % (
+            built.get("schema_version"), committed.get("schema_version")
+        ))
+    if (built.get("workbook") or {}).get("sha256") != (committed.get("workbook") or {}).get("sha256"):
+        problems.append("workbook hash drift between build and committed catalogue")
+    if built.get("policy") != committed.get("policy"):
+        problems.append("policy drift between build and committed catalogue")
+    for name, meta in sorted(committed_files.items()):
         if meta.get("kind") not in KINDS:
+            continue
+        if name not in built_files:
+            problems.append(f"missing built file {name}")
             continue
         file = CATALOG / name
         if not file.exists():
@@ -98,8 +111,50 @@ def compare_built(built_dir: Path, built: dict, committed: dict) -> list[str]:
             continue
         built_records = load_json(built_dir / name).get("records", [])
         committed_records = load_json(file).get("records", [])
+        if meta.get("count") is not None and meta.get("count") != len(committed_records):
+            problems.append(f"count drift {name}: meta={meta.get('count')} records={len(committed_records)}")
         problems.extend(compare_record_sets(name, built_records, committed_records))
+    for name in sorted(built_files):
+        if name not in committed_files:
+            problems.append(f"extra built file {name}")
     return problems
+
+
+def schema_validation_problems(report: dict, workbook_sha256: str) -> list[str]:
+    """Fail closed when schema validation is unavailable or reported errors."""
+    validation = report.get("schema_validation") or {}
+    problems: list[str] = []
+    if validation.get("enabled") is not True:
+        detail = validation.get("errors") or ["schema validation was skipped"]
+        if isinstance(detail, (list, tuple)):
+            detail = "; ".join(str(item) for item in detail)
+        problems.append(f"schema validation not enabled: {detail}")
+    else:
+        errors = list(validation.get("errors") or [])
+        if not errors and (report.get("summary") or {}).get("errors"):
+            errors = [f"{report['summary']['errors']} record(s) failed validation"]
+        if errors:
+            problems.append("schema validation errors: " + "; ".join(str(item) for item in errors[:10]))
+    if report.get("workbook_sha256") != workbook_sha256:
+        problems.append("validation report workbook hash mismatch")
+    return problems
+
+
+def write_catalogue(built_dir: Path, built_index: dict) -> list[str]:
+    """Copy generated files into the catalogue, removing stale record files."""
+    committed_index = load_json(INDEX) if INDEX.exists() else {}
+    stale = sorted(set(committed_index.get("files", {})) - set(built_index.get("files", {})))
+    for name in stale:
+        target = CATALOG / name
+        if target.exists():
+            target.unlink()
+    for name, source in sorted(built_index.get("files", {}).items()):
+        if (built_dir / name).exists():
+            shutil.copyfile(built_dir / name, CATALOG / name)
+    for name in ("_schema.json", "_validation_report.json", "index.json"):
+        if (built_dir / name).exists():
+            shutil.copyfile(built_dir / name, CATALOG / name)
+    return stale
 
 
 def scope_smoke(audit_path: Path) -> list[str]:
@@ -129,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workbook", required=True, help="path to the source .xlsx registry")
     parser.add_argument("--write", action="store_true", help="replace the committed catalogue with the build")
     parser.add_argument("--json", action="store_true", help="emit a JSON summary")
-    parser.add_argument("--skip-tests", action="store_true", help="skip the unittest suite")
+    parser.add_argument("--skip-tests", action="store_true", help="skip the pytest suite")
     parser.add_argument("--skip-scope", action="store_true", help="skip the scope-gate smoke checks")
     args = parser.parse_args(argv)
 
@@ -158,13 +213,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: workbook hash mismatch: expected {built_index['workbook']['sha256']} got {built_hash}", file=sys.stderr)
             return 1
 
+        report_path = built_dir / "_validation_report.json"
+        if not report_path.exists():
+            print("ERROR: ingest did not produce _validation_report.json", file=sys.stderr)
+            return 1
+        validation_problems = schema_validation_problems(load_json(report_path), built_hash)
+        if validation_problems:
+            print("ERROR: schema validation gate failed", file=sys.stderr)
+            for problem in validation_problems:
+                print(f"  - {problem}", file=sys.stderr)
+            return 1
+
         if args.write:
-            for name in built_index.get("files", {}):
-                if (built_dir / name).exists():
-                    shutil.copyfile(built_dir / name, CATALOG / name)
-            shutil.copyfile(built_dir / "_schema.json", CATALOG / "_schema.json")
-            shutil.copyfile(built_dir / "_validation_report.json", CATALOG / "_validation_report.json")
-            shutil.copyfile(built_dir / "index.json", INDEX)
+            stale = write_catalogue(built_dir, built_index)
+            if stale:
+                print(f"Removed {len(stale)} stale catalogue file(s): {', '.join(stale)}", file=sys.stderr)
             print(f"Wrote catalogue to {CATALOG} from {workbook.name}")
             return 0
 
@@ -174,8 +237,6 @@ def main(argv: list[str] | None = None) -> int:
 
         committed_index = load_json(INDEX)
         problems = compare_built(built_dir, built_index, committed_index)
-        if not workbook_ok:
-            problems.append("workbook hash mismatch")
         if problems:
             print("BUILD FAILED: catalogue drift", file=sys.stderr)
             for problem in problems:
@@ -187,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
             "workbook_sha256": built_hash,
             "counts": built_index["counts"],
             "catalogue_committed": True,
+            "schema_validation": "enabled",
             "drift": [],
         }
         if not args.json:
@@ -201,13 +263,13 @@ def main(argv: list[str] | None = None) -> int:
         runtime_problems = []
         if not args.skip_tests:
             tests = subprocess.run(
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-q"],
+                [sys.executable, "-m", "pytest", "tests"],
                 capture_output=True,
                 text=True,
                 cwd=REPO,
             )
             if tests.returncode != 0:
-                runtime_problems.append("unittest suite failed")
+                runtime_problems.append("pytest suite failed")
                 print(tests.stdout[-2000:], file=sys.stderr)
                 print(tests.stderr[-2000:], file=sys.stderr)
         if not args.skip_scope:

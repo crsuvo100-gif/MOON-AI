@@ -18,18 +18,20 @@ Policy: `tools/governance/POLICY.md`
 
 - Python 3.10+ (3.11/3.12 tested in this workspace).
 - `openpyxl` for reading the workbook.
-- `pytest` is **not** required by the build (the UI test skips if Textual's
-  harness is absent).
+- `pytest` for the build's runtime test gate (it is a project dependency).
+
+The build runs the default tier (`-m "not slow and not e2e"`); opt into the
+slow/e2e tiers with CI's separate commands, not the build.
 
 ```bash
 cd ~/Projects/MOON-AI
-python3 -c "import openpyxl, sys; print(sys.version.split()[0], openpyxl.__version__)"
+python3 -c "import openpyxl, pytest, sys; print(sys.version.split()[0], openpyxl.__version__, pytest.__version__)"
 ```
 
-If `openpyxl` is missing:
+If either is missing:
 
 ```bash
-python3 -m pip install --user openpyxl
+python3 -m pip install --user openpyxl pytest
 ```
 
 ---
@@ -49,7 +51,8 @@ What it does:
    and cross-sheet references.
 3. Compares the result with the committed catalogue: record count per kind,
    every record id, and every committed record's normalized content hash.
-4. Runs the unit test suite (`unittest discover`).
+4. Runs the default pytest tier (`pytest tests`; the project config adds `-q` and
+   deselects opt-in `slow`/`e2e`); those tiers run separately in CI.
 5. Runs scope-gate smoke checks (allow, needs-approval, deny-by-unknown-tool).
 6. Prints a summary and exits `0` only if the catalogue is valid, reproducible,
    and the runtime checks pass.
@@ -154,11 +157,14 @@ catalog: rebuild from workbook sha256 681539a5
 ## 5. Tests
 
 ```bash
-python3 -m unittest discover -s tests -p "test_*.py" -v
+python3 -m pytest tests
 ```
 
-Expected: `OK (skipped=1)` — the skipped test is the optional headless Textual
-UI launch, which is skipped when `textual.testing` is unavailable.
+Expected on the default tier in this workspace: `995 passed, 1 skipped,
+101 deselected` (the 101 are the opt-in `slow`/`e2e` tests). The full suite,
+including opt-in tiers, is `1095 passed, 2 skipped`. The default tier's skip
+is the optional headless Textual UI launch, skipped when
+`textual.testing` is unavailable.
 
 Coverage includes: schema/id/link checks, cross-sheet references, build
 reproducibility against the committed catalogue, gate allow/deny cases
@@ -271,8 +277,10 @@ catalogue to make the check pass.
 Install it (see §1). The build does not vendor a parser.
 
 **`ModuleNotFoundError` for `app.terminal.ui`**
-Only affects the optional UI test; it is skipped. If you want it to run, install
-the project's optional dependencies and Textual, then rerun the test directly.
+The optional UI test skips only when `textual.testing` is missing. When the
+harness is present, an app import failure fails the test, so a broken app
+import is not hidden. Install the optional UI dependencies (including
+Textual's test harness) and rerun the test directly.
 
 **Gate returns `2` for a tool you expected to allow**
 The entry has `require_approval: true`, or the session is missing/expired.

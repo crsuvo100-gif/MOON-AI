@@ -506,7 +506,7 @@ def ingest(workbook: Path, out_dir: Path) -> int:
 
     (out_dir / "_schema.json").write_text(json.dumps(_schema(), indent=2) + "\n", encoding="utf-8")
 
-    # Schema-validate every emitted record (requires jsonschema; skipped if absent).
+    # Schema-validate every emitted record (requires jsonschema; fail closed if absent).
     schema_validation: dict[str, Any] = {"enabled": False, "errors": []}
     try:
         import jsonschema  # noqa: F401
@@ -526,7 +526,9 @@ def ingest(workbook: Path, out_dir: Path) -> int:
         schema_validation = {"enabled": True, "errors": problems}
         total_errors.extend(problems)
     except ImportError:
-        schema_validation = {"enabled": False, "errors": ["jsonschema not installed; skipped"]}
+        reason = "jsonschema is required for schema validation; install with: pip install jsonschema"
+        schema_validation = {"enabled": False, "errors": [reason]}
+        total_errors.append(reason)
 
     report = {
         "schema_version": SCHEMA_VERSION,

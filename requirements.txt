@@ -24,6 +24,7 @@ openai>=2.53
 
 # Numerics / utilities
 numpy>=1.26
+openpyxl>=3.1
 python-dotenv>=1.0
 rich>=13.7
 tenacity>=8.2
@@ -33,6 +34,7 @@ tomli>=2; python_version < "3.11"
 # Testing / quality
 pytest>=8.0
 pytest-asyncio>=0.23
+jsonschema>=4.23
 
 # Optional runtime extras (voice cloning, cloud store, embeddings) are listed
 # in requirements-optional.txt and installed best-effort by install.sh.
