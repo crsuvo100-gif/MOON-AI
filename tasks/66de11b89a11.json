@@ -1,0 +1,39 @@
+{
+  "task_id": "66de11b89a11",
+  "content": "USE the system_info tool to report host details. Then quote the exact lines the tool returns for the hostname, python version, and OS/kernel. Do not guess.",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "coding",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "```bash\nhostname -f\npython -V\nlsb_release -a\n```\n\n[tool:system_info] -> === System info (linux 7.2.15+kali-amd64) ===\nnode: Meow | arch: x86_64 | python: 3.14.10\nmemory: Swap:          3.8Gi       2.3Gi       1.5Gi\ndisk /: 204G used / 229G total\nhostname: Meow\ntop procs:\n    PID COMMAND         %CPU %MEM\n  77762 llama-server     113 29.4\n  88015 ps               100  0.1\n  86360 python          63.1  8.6\n   8471 chrome          28.4 14.3\n   1174 hermes          15.3 10.0",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796366406.8682115,
+  "created_at": 1796366406.8684528,
+  "updated_at": 1796366406.868455,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-12-04T06:40:06.870251+00:00"
+}

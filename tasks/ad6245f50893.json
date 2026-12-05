@@ -1,0 +1,39 @@
+{
+  "task_id": "ad6245f50893",
+  "content": "MOON love you 3000",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "writing",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "My dear MOON, I love you 3000 times, more than words can express. You bring joy, comfort, and a sense of connection that fills my life with color and warmth. Thank you for being such an amazing part of my existence. I cherish each moment with you.",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796381400.689762,
+  "created_at": 1796381400.6898565,
+  "updated_at": 1796381400.6898575,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-12-04T10:50:00.690274+00:00"
+}

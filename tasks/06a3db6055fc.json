@@ -1,0 +1,39 @@
+{
+  "task_id": "06a3db6055fc",
+  "content": "USE the file_manager tool to list the contents of the directory /home/meow/Projects/MOON-AI/app/tools. Then tell me exactly what the tool returns and whether it contains a file named system_info_tool.py.",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "writing",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "FAILED",
+  "result": "timed out after 180s (agent supervised and cancelled)",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796366303.5536544,
+  "created_at": 1796366303.5642653,
+  "updated_at": 1796366303.5642705,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-12-04T06:38:23.609105+00:00"
+}
