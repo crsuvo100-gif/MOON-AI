@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-05T00:00:00Z",
+  "policy_ref": "POLICY.md",
+  "description": "Default-deny action allowlist. Only listed tool/action/target combinations may proceed; everything else is denied. Replace the example session owner and purpose before relying on this file.",
+  "defaults": {
+    "require_approval": true,
+    "rate_limit_per_minute": 10,
+    "max_targets_per_action": 1,
+    "max_runtime_seconds": 60,
+    "offline_catalog": true
+  },
+  "sessions": [
+    {
+      "id": "S-DEMO-001",
+      "owner": "REPLACE_WITH_YOUR_NAME",
+      "purpose": "lab and demo only",
+      "valid_from_utc": "2020-01-01T00:00:00Z",
+      "valid_until_utc": "2035-12-31T23:59:59Z",
+      "notes": "Example session. The owner field is a placeholder: replace it with the real owner and confirm the purpose before use."
+    }
+  ],
+  "actions": [
+    {
+      "tool_id": "1",
+      "action": "query",
+      "targets": [
+        "127.0.0.1"
+      ],
+      "rate_limit_per_minute": 6,
+      "max_rps": 1,
+      "require_approval": false,
+      "notes": "Local read-only query on an owned lab host. No remote scanning, no writes, no credential access."
+    },
+    {
+      "tool_id": "2",
+      "action": "query",
+      "targets": [
+        "127.0.0.1"
+      ],
+      "rate_limit_per_minute": 3,
+      "max_rps": 1,
+      "require_approval": true,
+      "notes": "Read-only Wazuh query on an owned lab host. Requires a matching approval record; no remote queries or writes."
+    }
+  ],
+  "denied_actions": [
+    "deploy",
+    "persist",
+    "evade",
+    "credential_theft",
+    "unauthorized_access"
+  ],
+  "denied_tools": []
+}

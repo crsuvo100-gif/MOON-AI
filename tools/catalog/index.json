@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-05T16:51:10+00:00",
+  "generated_at_utc": "2026-12-05T17:02:29+00:00",
   "generated_by": "tools/scripts/ingest_registry.py",
   "workbook": {
-    "path": "/home/meow/Downloads/Telegram Desktop/ultimate_cybersecurity_asset_and_tool_master_registry.xlsx",
+    "path": "ultimate_cybersecurity_asset_and_tool_master_registry.xlsx",
     "sha256": "681539a53a7294e514e5f5ded70e6637d69a0178b1b4b4c292ae0b7b67bc533e",
     "sheets": [
       "START HERE",

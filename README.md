@@ -121,6 +121,24 @@ See `docs/INSTALLATION.md` and `docs/OFFLINE_MODE.md` for the full runbook.
 | `MONITORING.md` | Metrics + dashboards |
 | `TROUBLESHOOTING.md` | Diagnosis runbook |
 | `FINAL_VERIFICATION_REPORT.md` | Full acceptance report (20 items) |
+| `docs/BUILD.md` | Reproducible workbook → catalogue build, validation, gate smoke tests |
+| `tools/governance/POLICY.md` | Catalogue scope: reference-only use and authorization rules |
+
+### Offline reference catalogue
+
+The repository includes an offline inventory generated from the source workbook
+(307 records across the workbook's sheets, 0 validation errors). It is reference material,
+not a deployment instruction set: every master-tool record is non-deployable
+and RAT records are awareness/defensive only.
+
+```bash
+python3 tools/scripts/build.py \
+  --workbook ultimate_cybersecurity_asset_and_tool_master_registry.xlsx
+```
+
+A passing build verifies the committed catalogue against the workbook, runs the
+test suite, and smoke-tests the scope gate. See `docs/BUILD.md` for the full
+procedure and expected output.
 
 ---
 

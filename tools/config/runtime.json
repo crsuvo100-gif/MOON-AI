@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-05T00:00:00Z",
+  "offline": true,
+  "catalog_root": "tools/catalog",
+  "allowlist": "tools/config/allowlist.json",
+  "approvals": "tools/config/approvals.json",
+  "audit_log": "audit/audit.log.jsonl",
+  "execution": {
+    "enabled": false,
+    "requires_human_approval": true,
+    "max_runtime_seconds": 60,
+    "max_targets_per_action": 1,
+    "note": "The catalogue is reference data. No module in this repository executes a remote action; scope_check records a decision and stops."
+  },
+  "rate_limit_per_minute": 10
+}

@@ -39,6 +39,15 @@ except ImportError:  # pragma: no cover
 
 SCHEMA_VERSION = 1
 MAX_TEXT = 2000
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _workbook_ref(workbook: Path) -> str:
+    """Prefer a repo-relative path so index.json is portable across machines."""
+    try:
+        return str(workbook.resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return str(workbook)
 
 POLICY = {
     "statement": (
@@ -437,7 +446,7 @@ def ingest(workbook: Path, out_dir: Path) -> int:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "generated_by": "tools/scripts/ingest_registry.py",
         "workbook": {
-            "path": str(workbook),
+            "path": _workbook_ref(workbook),
             "sha256": _sha256(workbook),
             "sheets": wb.sheetnames,
         },

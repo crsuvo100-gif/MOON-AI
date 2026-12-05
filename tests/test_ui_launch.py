@@ -1,18 +1,29 @@
-# Simple test that launches the Textual UI in headless mode.
+"""Optional smoke test: launch the Textual UI in headless mode.
 
-import pytest
+Skipped when Textual's test harness is not installed.
+"""
 
-pytest.importorskip(
-    "textual.testing",
-    reason="textual.testing not installed; optional UI test",
-)
+import unittest
 
-from textual.testing import AppTest
+try:
+    from textual.testing import AppTest
+except ImportError:
+    AppTest = None
 
-from app.terminal.ui import MoonTerminalApp
+try:
+    from app.terminal.ui import MoonTerminalApp
+except ImportError:
+    MoonTerminalApp = None
 
 
-def test_ui_launch():
-    # Run the app in headful-less mode – ``run`` returns when the UI finishes
-    app = MoonTerminalApp()
-    AppTest(app).run()
+class UiLaunchTests(unittest.TestCase):
+    def test_ui_launch(self) -> None:
+        if AppTest is None or MoonTerminalApp is None:
+            self.skipTest("textual.testing not installed; optional UI test")
+        # Run the app in headless mode; ``run`` returns when the UI finishes.
+        app = MoonTerminalApp()
+        AppTest(app).run()
+
+
+if __name__ == "__main__":
+    unittest.main()

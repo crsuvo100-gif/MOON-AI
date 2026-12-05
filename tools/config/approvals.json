@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-05T00:00:00Z",
+  "note": "Approved requests only. scope_check accepts an approval only when status is 'approved', the tool/action/target match, the record has a non-empty approved_by, and expires_utc is still in the future. Remove or expire records after the engagement.",
+  "approvals": []
+}
