@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "the-pr-agent",
+  "name": "The PR Agent",
+  "listable_type": "repository_action",
+  "owner": "The-PR-Agent",
+  "description": "Summarize, review and suggest improvements for pull requests",
+  "categories": [
+    "Code review",
+    "Code quality"
+  ],
+  "stars": 16888,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/The-PR-Agent/pr-agent",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 662766482,
+  "repository_name": "pr-agent",
+  "repository_owner": "The-PR-Agent",
+  "contributors_count": 491,
+  "open_issues_count": 25,
+  "open_pull_requests_count": 68,
+  "latest_release": "v0.51.0",
+  "latest_release_name": "v0.51.0",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/the-pr-agent",
+  "fetched_at": "2026-12-05T19:50:45+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

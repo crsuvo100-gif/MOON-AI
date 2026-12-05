@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "ssh-remote-commands",
+  "name": "SSH Remote Commands",
+  "listable_type": "repository_action",
+  "owner": "appleboy",
+  "description": "Executing remote ssh commands",
+  "categories": [
+    "Continuous integration",
+    "Deployment"
+  ],
+  "stars": 6251,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/appleboy/ssh-action",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 186202082,
+  "repository_name": "ssh-action",
+  "repository_owner": "appleboy",
+  "contributors_count": 24,
+  "open_issues_count": 27,
+  "open_pull_requests_count": 5,
+  "latest_release": "v1.2.5",
+  "latest_release_name": "v1.2.5",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/ssh-remote-commands",
+  "fetched_at": "2026-12-05T19:51:02+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

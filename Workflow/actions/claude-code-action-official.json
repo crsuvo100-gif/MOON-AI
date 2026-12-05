@@ -1,0 +1,28 @@
+{
+  "list": "recently-added",
+  "slug": "claude-code-action-official",
+  "name": "Claude Code Action Official",
+  "listable_type": "repository_action",
+  "owner": "anthropics",
+  "description": "General-purpose Claude agent for GitHub PRs and issues. Can answer questions and implement code changes",
+  "categories": [
+    "AI Assisted"
+  ],
+  "stars": 10209,
+  "is_verified_owner": true,
+  "repository_url": "https://github.com/anthropics/claude-code-action",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 986421638,
+  "repository_name": "claude-code-action",
+  "repository_owner": "anthropics",
+  "contributors_count": 144,
+  "open_issues_count": 496,
+  "open_pull_requests_count": 471,
+  "latest_release": "v1",
+  "latest_release_name": "Claude Code GitHub Action v1.0",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/claude-code-action-official",
+  "fetched_at": "2026-12-05T19:50:53+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

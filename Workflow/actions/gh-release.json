@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "gh-release",
+  "name": "GH Release",
+  "listable_type": "repository_action",
+  "owner": "softprops",
+  "description": "Github Action for creating Github Releases",
+  "categories": [
+    "Continuous integration",
+    "Publishing"
+  ],
+  "stars": 5803,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/softprops/action-gh-release",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 204253808,
+  "repository_name": "action-gh-release",
+  "repository_owner": "softprops",
+  "contributors_count": 83,
+  "open_issues_count": 114,
+  "open_pull_requests_count": 0,
+  "latest_release": "v3.0.5",
+  "latest_release_name": "v3.0.5",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/gh-release",
+  "fetched_at": "2026-12-05T19:51:05+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

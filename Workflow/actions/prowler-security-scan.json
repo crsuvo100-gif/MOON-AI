@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "prowler-security-scan",
+  "name": "Prowler Security Scan",
+  "listable_type": "repository_action",
+  "owner": "prowler-cloud",
+  "description": "Run Prowler cloud security scanner using the official Docker image",
+  "categories": [
+    "Continuous integration",
+    "Security"
+  ],
+  "stars": 15393,
+  "is_verified_owner": true,
+  "repository_url": "https://github.com/prowler-cloud/prowler",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 66474729,
+  "repository_name": "prowler",
+  "repository_owner": "prowler-cloud",
+  "contributors_count": 469,
+  "open_issues_count": 239,
+  "open_pull_requests_count": 288,
+  "latest_release": "5.54.0",
+  "latest_release_name": "Prowler 5.54.0",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/prowler-security-scan",
+  "fetched_at": "2026-12-05T19:50:48+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

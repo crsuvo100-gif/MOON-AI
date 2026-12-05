@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "opencommit-improve-commits-with-ai",
+  "name": "OpenCommit — improve commits with AI 🧙",
+  "listable_type": "repository_action",
+  "owner": "di-sukharev",
+  "description": "Replaces lame commit messages with meaningful AI-generated messages when you push to remote",
+  "categories": [
+    "Continuous integration",
+    "AI Assisted"
+  ],
+  "stars": 7553,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/di-sukharev/opencommit",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 610217037,
+  "repository_name": "opencommit",
+  "repository_owner": "di-sukharev",
+  "contributors_count": 128,
+  "open_issues_count": 127,
+  "open_pull_requests_count": 1,
+  "latest_release": "v4.0.0",
+  "latest_release_name": "v4.0.0",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/opencommit-improve-commits-with-ai",
+  "fetched_at": "2026-12-05T19:50:57+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

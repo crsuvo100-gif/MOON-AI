@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "github-readme-streak-stats-action",
+  "name": "GitHub Readme Streak Stats Action",
+  "listable_type": "repository_action",
+  "owner": "DenverCoder1",
+  "description": "Generate a GitHub Readme Streak Stats SVG in GitHub Actions",
+  "categories": [
+    "Utilities",
+    "Community"
+  ],
+  "stars": 7217,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/DenverCoder1/github-readme-streak-stats",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 307018731,
+  "repository_name": "github-readme-streak-stats",
+  "repository_owner": "DenverCoder1",
+  "contributors_count": 172,
+  "open_issues_count": 65,
+  "open_pull_requests_count": 13,
+  "latest_release": "v1.8.2",
+  "latest_release_name": "v1.8.2",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/github-readme-streak-stats-action",
+  "fetched_at": "2026-12-05T19:50:58+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

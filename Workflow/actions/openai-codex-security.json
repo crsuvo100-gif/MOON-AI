@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "openai-codex-security",
+  "name": "OpenAI Codex Security",
+  "listable_type": "repository_action",
+  "owner": "openai",
+  "description": "Scan code with Codex Security, enforce findings policy, and produce JSON and SARIF reports",
+  "categories": [
+    "Security",
+    "Code review"
+  ],
+  "stars": 14583,
+  "is_verified_owner": true,
+  "repository_url": "https://github.com/openai/codex-security",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 1299769220,
+  "repository_name": "codex-security",
+  "repository_owner": "openai",
+  "contributors_count": 112,
+  "open_issues_count": 52,
+  "open_pull_requests_count": 266,
+  "latest_release": "npm-v0.12.1",
+  "latest_release_name": "Codex Security 0.12.1",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/openai-codex-security",
+  "fetched_at": "2026-12-05T19:50:49+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

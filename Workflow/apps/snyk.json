@@ -1,65 +1,23 @@
 {
+  "list": "recommended",
   "slug": "snyk",
   "name": "Snyk",
-  "type": "OauthApplication",
-  "owner_login": "snyk",
-  "categories": "Security;Dependency management",
-  "tagline": "Find, fix (and prevent!) known vulnerabilities in your code",
-  "installation_count": 252327,
-  "verified_owner": false,
-  "listing_url": "https://github.com/marketplace/snyk",
-  "docs_url": "https://snyk.io/docs",
-  "pricing_url": "https://snyk.io/plans",
-  "repository_url": "",
-  "description": "<p>Snyk helps you develop fast while staying secure by finding and automatically fixing security issues in your code, open source dependencies, containers, and infrastructure as code - all powered by Snyk’s security intelligence.</p>",
-  "sources": "recommended",
-  "raw": {
-    "bgColor": "222048",
-    "businessId": null,
-    "categories": [
-      {
-        "name": "Security",
-        "slug": "security"
-      },
-      {
-        "name": "Dependency management",
-        "slug": "dependency-management"
-      }
-    ],
-    "copilotApp": false,
-    "documentationUrl": "https://snyk.io/docs",
-    "euTrader": null,
-    "extendedDescription": "<h2>Security for your entire application</h2>\n<p>Snyk provides security coverage for all the different components in your application - your custom code, open source dependencies, containers, and infrastructure as code (IaC) configurations - all in one unified platform.</p>\n<h2>Fast, free and accurate results</h2>\n<p>Analyze your code, dependencies, containers, and configurations free of charge and in seconds. Analysis is powered by Snyk’s industry-leading vulnerability database - the Snyk Intel Vulnerability Database and Snyk Code’s revolutionary scanning engine.</p>\n<h2>Automated fixes within GitHub</h2>\n<p>Snyk makes fixing easy with 1-click fix pull requests and automatically opens pull requests for new vulnerabilities and outdated dependencies. Pull requests are populated with rich context to help you prioritize fixes efficiently and can be configured to best suit your needs. Snyk scans any new pull request for issues to keep insecure code out of your repositories.</p>",
-    "fullDescription": "<p>Snyk helps you develop fast while staying secure by finding and automatically fixing security issues in your code, open source dependencies, containers, and infrastructure as code - all powered by Snyk’s security intelligence.</p>",
-    "id": 251,
-    "installationCount": 252327,
-    "isAiHighRisk": null,
-    "isVerifiedOwner": false,
-    "listableType": "OauthApplication",
-    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/251?s=400&v=4",
-    "llmsInUse": null,
-    "name": "Snyk",
-    "ownerImage": "https://avatars.githubusercontent.com/u/12959162?s=48&v=4",
-    "ownerLogin": "snyk",
-    "ownerSafeProfileName": "Snyk",
-    "ownerType": "Organization",
-    "pricingUrl": "https://snyk.io/plans",
-    "privacyPolicyUrl": "https://snyk.io/policies#privacy",
-    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
-    "repositoryVisibility": null,
-    "repositoryUrl": null,
-    "shortDescription": "Find, fix (and prevent!) known vulnerabilities in your code",
-    "slug": "snyk",
-    "statusUrl": "https://snyk.statuspage.io",
-    "supportEmail": "support@snyk.io",
-    "supportUrl": null,
-    "thirdPartyServices": null,
-    "tosUrl": "https://snyk.io/policies#terms-of-services",
-    "traderAddress": null,
-    "transparencyDisclosure": "",
-    "type": "marketplace_listing",
-    "verifiedProfileDomains": [
-      "snyk.io"
-    ]
-  }
+  "listable_type": "OauthApplication",
+  "owner": "snyk",
+  "description": "",
+  "categories": [
+    "Security",
+    "Dependency management"
+  ],
+  "installation_count": 252396,
+  "is_verified_owner": false,
+  "repository_url": null,
+  "repository_visibility": null,
+  "repository_is_third_party": null,
+  "repository_id": null,
+  "repository_name": null,
+  "repository_owner": null,
+  "page_url": "https://github.com/marketplace/snyk",
+  "fetched_at": "2026-12-05T19:50:37+00:00",
+  "source": "https://github.com/marketplace?type=apps&tab=recommended"
 }

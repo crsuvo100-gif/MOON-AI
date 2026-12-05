@@ -1,0 +1,28 @@
+{
+  "list": "recently-added",
+  "slug": "checkout",
+  "name": "Checkout",
+  "listable_type": "repository_action",
+  "owner": "actions",
+  "description": "Checkout a Git repository at a particular version",
+  "categories": [
+    "Utilities"
+  ],
+  "stars": 9061,
+  "is_verified_owner": true,
+  "repository_url": "https://github.com/actions/checkout",
+  "repository_visibility": null,
+  "repository_is_third_party": false,
+  "repository_id": 197814629,
+  "repository_name": "checkout",
+  "repository_owner": "actions",
+  "contributors_count": 65,
+  "open_issues_count": 556,
+  "open_pull_requests_count": 153,
+  "latest_release": "v7.0.1",
+  "latest_release_name": "v7.0.1",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/checkout",
+  "fetched_at": "2026-12-05T19:50:54+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

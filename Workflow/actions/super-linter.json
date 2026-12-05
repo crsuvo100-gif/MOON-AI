@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "super-linter",
+  "name": "Super-Linter",
+  "listable_type": "repository_action",
+  "owner": "super-linter",
+  "description": "Super-linter is a ready-to-run collection of linters and code analyzers, to help validate your source code",
+  "categories": [
+    "Code review",
+    "Code quality"
+  ],
+  "stars": 10690,
+  "is_verified_owner": true,
+  "repository_url": "https://github.com/super-linter/super-linter",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 216581567,
+  "repository_name": "super-linter",
+  "repository_owner": "super-linter",
+  "contributors_count": 273,
+  "open_issues_count": 33,
+  "open_pull_requests_count": 27,
+  "latest_release": "v9.0.0",
+  "latest_release_name": "v9.0.0",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/super-linter",
+  "fetched_at": "2026-12-05T19:50:50+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}
