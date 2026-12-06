@@ -14,15 +14,15 @@ import os
 import socket
 from datetime import datetime as dt
 import time as _time_mod
+import hashlib
+import yaml
 import urllib.request
 import urllib.parse
 import urllib.error
-import ssl
-from pathlib import Path
-from typing import Any, Callable, Awaitable
+from typing import Callable, Awaitable
 from dataclasses import dataclass, field
 
-from agent.llm import OllamaClient, create_client, tool_def
+from agent.llm import OllamaClient, create_client
 
 # ---------------------------------------------------------------------------
 # Agent persona definitions
@@ -318,7 +318,6 @@ class AgentEngine:
 
     def _build_tool_defs(self, tool_names: list[str]) -> list[dict]:
         """Build OpenAI-style tool definitions for the given tool names."""
-        defs = []
         # Known tool parameter schemas
         schemas = {
             "system_info": {
@@ -608,61 +607,9 @@ class AgentEngine:
                 "type": "object",
                 "properties": {
                     "db_path": {"type": "string", "description": "Path to SQLite database file."},
-                    "table": {"type": "string", "description": "Table to search (default: memory_entries)."},
-                    "columns": {"type": "array", "items": {"type": "string"}, "description": "Columns to search (default: content)."},
-                    "query": {"type": "string", "description": "Full-text search query (fts5 syntax)."},
-                    "limit": {"type": "integer", "description": "Max results (default 20)."},
-                    "order_by": {"type": "string", "description": "Column to order by (default: rank)."},
-                },
-                "required": ["db_path", "query"],
-            },
-            "build_mind_map": {
-                "type": "object",
-                "properties": {
-                    "topic": {"type": "string", "description": "Topic or title for the mind map."},
-                    "nodes": {"type": "array", "items": {"type": "object"}, "description": "List of node dicts with text, children, color, shape, url keys."},
-                    "output_format": {"type": "string", "description": "Output format: dot (graphviz), json (structured), markdown (text tree), ascii."},
-                    "layout": {"type": "string", "description": "Graph layout: dot, radial, hierarchical, force (default dot)."},
-                },
-                "required": ["topic"],
-            },
-            "local_llm_query": {
-                "type": "object",
-                "properties": {
-                    "prompt": {"type": "string", "description": "Prompt to send to the local LLM."},
-                    "base_url": {"type": "string", "description": "Ollama API base URL (default http://127.0.0.1:11434)."},
-                    "model": {"type": "string", "description": "Model name (default: llama3.2)."},
-                    "system": {"type": "string", "description": "System prompt / persona override."},
-                    "stream": {"type": "integer", "description": "If 1, returns streamed chunks; if 0, returns full response."},
-                },
-                "required": ["prompt"],
-            },
-            "spawn_swarm": {
-                "type": "object",
-                "properties": {
-                    "tasks": {"type": "array", "items": {"type": "object"}, "description": "List of task dicts, each with id, prompt, max_retries, timeout_secs keys."},
-                    "max_workers": {"type": "integer", "description": "Max parallel workers (default: CPU count)."},
-                    "aggregate": {"type": "integer", "description": "If 1, returns combined results dict; if 0, returns per-task results."},
-                },
-                "required": ["tasks"],
-            },
-            "evidence_hub": {
-                "type": "object",
-                "properties": {
-                    "query": {"type": "string", "description": "Research query / topic."},
-                    "sources": {"type": "array", "items": {"type": "string"}, "description": "Source types: web_search, web_extract, memory_read, system_info, git_ops."},
-                    "depth": {"type": "integer", "description": "Recursion depth for follow-up searches (1-5, default 2)."},
-                    "max_sources": {"type": "integer", "description": "Max distinct sources to collect (default 10)."},
-                },
-                "required": ["query"],
-            },
-            "sqlite_fts_search": {
-                "type": "object",
-                "properties": {
-                    "db_path": {"type": "string", "description": "Path to SQLite database file."},
                     "table": {"type": "string", "description": "FTS5 table name (auto-detected if omitted)."},
                     "query": {"type": "string", "description": "Full-text search query (FTS5 MATCH syntax)."},
-                    "limit": {"type": "integer", "description": "Max results to return (default 20)."},
+                    "limit": {"type": "integer", "description": "Max results (default 20)."},
                     "order_by": {"type": "string", "description": "Sort order: rank, rowid, or column name."},
                 },
                 "required": ["query"],
@@ -707,605 +654,40 @@ class AgentEngine:
                 },
                 "required": ["query"],
             },
+            "hash_ops": {
+                "type": "object",
+                "properties": {
+                    "file_path": {"type": "string", "description": "Path to a file to hash; read in 1 MiB chunks."},
+                    "data": {"type": "string", "description": "Inline text to hash instead of a file (UTF-8 encoded)."},
+                    "algorithms": {"type": "array", "items": {"type": "string"}, "description": "Algorithms to compute (md5/sha1/sha224/sha256/sha384/sha512/blake2b/blake2s/sha3_*). Defaults to [md5, sha1, sha256]."},
+                },
+                "required": [],
+            },
         }
-        return list(schemas.values())
+        # Wrap each parameter schema as a real function-calling definition.
+        # The model client (agent/llm.py) sends ``tools`` straight to the
+        # provider, which requires {"type": "function", "function": {...}};
+        # bare parameter objects would make every tool call invalid.
+        return [
+            {
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "description": schema.get("description", ""),
+                    "parameters": {
+                        "type": "object",
+                        "properties": schema.get("properties", {}),
+                        **({"required": schema["required"]} if schema.get("required") else {}),
+                    },
+                },
+            }
+            for name, schema in schemas.items()
+        ]
 
     # -------------------------------------------------------------------
     # ADVANCED OPERATIONAL TOOL FUNCTIONS
     # ---------------------------------------------------------------------------
 
-    async def _tool_log_reader(args: dict) -> dict:
-        """Read log files: tail, search by regex, get linewidth."""
-        import re
-        action = args.get("action", "tail")
-        path = args.get("path", "")
-        pattern = args.get("pattern", "")
-        lines = args.get("lines", 50)
-        max_text = args.get("max_text", 8192)
-        if not path:
-            return {"error": "path is required"}
-        try:
-            with open(path, errors="replace") as f:
-                all_lines = f.readlines()
-        except Exception as e:
-            return {"error": str(e), "path": path}
-        if action == "search":
-            if not pattern:
-                return {"error": "pattern required for search action"}
-            try:
-                rx = re.compile(pattern)
-                matches = [l.rstrip("\n") for l in all_lines if rx.search(l)]
-                return {"action": "search", "path": path, "pattern": pattern,
-                        "matches": matches[:500], "count": len(matches)}
-            except re.error as e:
-                return {"error": f"invalid regex: {e}"}
-        elif action == "linewidth":
-            return {"action": "linewidth", "path": path,
-                    "max_width": max((len(l.rstrip()) for l in all_lines), default=0)}
-        else:
-            tail = all_lines[-lines:] if lines > 0 else all_lines
-            text = "".join(tail)
-            return {"action": "tail", "path": path, "lines": len(tail),
-                    "content": text[:max_text]}
-
-    async def _tool_http_request(args: dict) -> dict:
-        """Make HTTP requests: GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS."""
-        import urllib.request
-        import urllib.parse
-        import json as _json
-        url = args.get("url", "")
-        method = (args.get("method") or "GET").upper()
-        headers = args.get("headers") or {}
-        params = args.get("params") or {}
-        data = args.get("data") or None
-        raw = args.get("raw", 0)
-        if not url:
-            return {"error": "url is required"}
-        try:
-            if params:
-                url = url + "?" + urllib.parse.urlencode(params)
-            body_bytes = None
-            if data is not None:
-                if isinstance(data, dict):
-                    body_bytes = _json.dumps(data).encode()
-                    headers.setdefault("Content-Type", "application/json")
-                else:
-                    body_bytes = str(data).encode()
-            req = urllib.request.Request(url, data=body_bytes, headers=headers, method=method)
-            if method == "HEAD":
-                req.get_method = lambda: "HEAD"
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                status = resp.status
-                body = resp.read().decode(errors="replace")
-                content_type = resp.headers.get("Content-Type", "")
-                if raw:
-                    return {"status": status, "url": url, "raw": body[:10000],
-                            "content_type": content_type}
-                try:
-                    parsed = _json.loads(body)
-                    return {"status": status, "url": url, "json": parsed,
-                            "content_type": content_type}
-                except (_json.JSONDecodeError, ValueError):
-                    return {"status": status, "url": url, "text": body[:10000],
-                            "content_type": content_type}
-        except urllib.error.HTTPError as e:
-            return {"error": f"HTTP {e.code}: {e.reason}", "url": url,
-                    "status": e.code, "body": e.read().decode(errors="replace")[:2000]}
-        except Exception as e:
-            return {"error": str(e), "url": url}
-
-    async def _tool_git_ops(args: dict) -> dict:
-        """Git operations: status, log, clone, commit, push, pull, branch, diff, stash."""
-        import subprocess
-        import shutil
-        subcommand = args.get("subcommand", "")
-        directory = args.get("directory") or "/tmp/moon_git_ops"
-        url = args.get("url", "")
-        message = args.get("message", "")
-        remote = args.get("remote", "origin")
-        branch = args.get("branch", "")
-        workdir = shutil.which("git") and directory
-        if not subcommand:
-            return {"error": "subcommand required (status, log, clone, commit, push, pull, branch, diff, stash)"}
-        try:
-            ctx = subprocess.run(["git", "config", "--global", "user.email"],
-                                 capture_output=True, text=True)
-            subprocess.run(["git", "config", "--global", "user.email",
-                            "moon@local"], capture_output=True)
-            subprocess.run(["git", "config", "--global", "user.name", "MOON"],
-                            capture_output=True)
-            if subcommand == "clone":
-                if not url:
-                    return {"error": "url required for clone"}
-                import os
-                os.makedirs(directory, exist_ok=True)
-                r = subprocess.run(["git", "clone", url, directory],
-                                   capture_output=True, text=True, timeout=60)
-                return {"subcommand": "clone", "url": url, "directory": directory,
-                        "stdout": r.stdout[:2000], "stderr": r.stderr[:500],
-                        "returncode": r.returncode}
-            if subcommand == "init":
-                import os
-                os.makedirs(directory, exist_ok=True)
-                r = subprocess.run(["git", "init"], cwd=directory,
-                                   capture_output=True, text=True, timeout=30)
-                return {"subcommand": "init", "directory": directory,
-                        "stdout": r.stdout[:2000], "returncode": r.returncode}
-            if subcommand == "branch":
-                r = subprocess.run(["git", "branch"] + ([branch] if branch else []),
-                                   cwd=directory, capture_output=True, text=True, timeout=30)
-                return {"subcommand": "branch", "branch": branch,
-                        "stdout": r.stdout[:2000], "returncode": r.returncode}
-            if subcommand == "diff":
-                r = subprocess.run(["git", "diff"], cwd=directory,
-                                   capture_output=True, text=True, timeout=30)
-                return {"subcommand": "diff", "stdout": r.stdout[:5000],
-                        "returncode": r.returncode}
-            if subcommand == "stash":
-                r = subprocess.run(["git", "stash"], cwd=directory,
-                                   capture_output=True, text=True, timeout=30)
-                return {"subcommand": "stash", "stdout": r.stdout[:2000],
-                        "returncode": r.returncode}
-            r = subprocess.run(["git", subcommand] +
-                               ([url] if subcommand in ("clone",) else
-                                [remote] if subcommand in ("push", "pull") else
-                                [branch] if subcommand == "branch" else
-                                []),
-                               cwd=directory if subcommand != "clone" else None,
-                               capture_output=True, text=True, timeout=60)
-            if subcommand == "commit" and message:
-                r = subprocess.run(["git", "commit", "-m", message],
-                                   cwd=directory, capture_output=True, text=True, timeout=30)
-            return {"subcommand": subcommand, "stdout": r.stdout[:2000],
-                    "stderr": r.stderr[:500], "returncode": r.returncode}
-        except Exception as e:
-            return {"error": str(e), "subcommand": subcommand}
-
-    async def _tool_email_sender(args: dict) -> dict:
-        """Send email via SMTP (TLS/SSL supported)."""
-        import smtplib
-        from email.mime.text import MIMEText
-        from email.mime.multipart import MIMEMultipart
-        action = args.get("action", "send")
-        to = args.get("to", "")
-        from_addr = args.get("from_addr", "")
-        subject = args.get("subject", "")
-        body = args.get("body", "")
-        smtp_host = args.get("smtp_host", "")
-        smtp_port = args.get("smtp_port", 587)
-        smtp_user = args.get("smtp_user", "")
-        smtp_pass = args.get("smtp_pass", "")
-        use_tls = args.get("use_tls", None)
-        if action == "test":
-            return {"status": "configured",
-                    "smtp_host": smtp_host, "smtp_port": smtp_port,
-                    "from_addr": from_addr, "to": to,
-                    "note": "use action='send' to actually send"}
-        if not all([to, from_addr, subject, body, smtp_host]):
-            return {"error": "to, from_addr, subject, body, smtp_host required for send",
-                    "configured": bool(smtp_host)}
-        try:
-            msg = MIMEMultipart()
-            msg["From"] = from_addr
-            msg["To"] = to
-            msg["Subject"] = subject
-            msg.attach(MIMEText(body, "plain"))
-            if use_tls is None:
-                use_tls = smtp_port == 587
-            if smtp_port == 465:
-                server = smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=15)
-            else:
-                server = smtplib.SMTP(smtp_host, smtp_port, timeout=15)
-                if use_tls:
-                    server.starttls()
-            if smtp_user and smtp_pass:
-                server.login(smtp_user, smtp_pass)
-            server.send_message(msg)
-            server.quit()
-            return {"status": "sent", "to": to, "subject": subject,
-                    "smtp_host": smtp_host, "smtp_port": smtp_port}
-        except Exception as e:
-            return {"error": f"send failed: {e}", "smtp_host": smtp_host,
-                    "smtp_port": smtp_port}
-
-    async def _tool_archive(args: dict) -> dict:
-        """Create, extract, and list archive files (zip, tar.gz, tar)."""
-        import os
-        import zipfile
-        import tarfile
-        import shutil
-        action = args.get("action", "list")
-        source = args.get("source", "")
-        destination = args.get("destination", "")
-        fmt = args.get("format", "zip")
-        file_list = args.get("file_list") or None
-        if action == "create":
-            if not source:
-                return {"error": "source required for create"}
-            dest = destination or f"/tmp/moon_archive_{os.path.basename(str(source))}.{fmt}"
-            try:
-                if fmt == "zip":
-                    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zf:
-                        if file_list:
-                            for f in file_list:
-                                if os.path.exists(f):
-                                    zf.write(f, os.path.basename(f))
-                        elif os.path.isfile(source):
-                            zf.write(source, os.path.basename(source))
-                        elif os.path.isdir(source):
-                            for root, _, files in os.walk(source):
-                                for f in files:
-                                    full = os.path.join(root, f)
-                                    zf.write(full, os.path.relpath(full, source))
-                    size = os.path.getsize(dest)
-                    return {"action": "create", "archive": dest, "format": "zip",
-                            "source": source, "size_bytes": size}
-                else:
-                    mode = "w:gz" if fmt == "tar.gz" else "w"
-                    with tarfile.open(dest, mode) as tf:
-                        if file_list:
-                            for f in file_list:
-                                if os.path.exists(f):
-                                    tf.add(f, os.path.basename(f))
-                        elif os.path.isfile(source):
-                            tf.add(source, os.path.basename(source))
-                        elif os.path.isdir(source):
-                            tf.add(source, os.path.basename(source))
-                    size = os.path.getsize(dest)
-                    return {"action": "create", "archive": dest, "format": fmt,
-                            "source": source, "size_bytes": size}
-            except Exception as e:
-                return {"error": str(e), "action": "create"}
-        elif action == "extract":
-            if not source:
-                return {"error": "source archive path required for extract"}
-            dest = destination or "."
-            try:
-                if source.endswith(".zip"):
-                    with zipfile.ZipFile(source) as zf:
-                        zf.extractall(dest)
-                        names = zf.namelist()
-                else:
-                    with tarfile.open(source) as tf:
-                        tf.extractall(dest)
-                        names = tf.getnames()
-                return {"action": "extract", "archive": source, "destination": dest,
-                        "files_extracted": len(names), "files": names[:100]}
-            except Exception as e:
-                return {"error": str(e), "action": "extract"}
-        else:
-            if not source:
-                return {"error": "source archive path required for list"}
-            try:
-                if source.endswith(".zip"):
-                    with zipfile.ZipFile(source) as zf:
-                        names = zf.namelist()
-                        size = sum(zf.getinfo(n).file_size for n in names)
-                else:
-                    with tarfile.open(source) as tf:
-                        names = tf.getnames()
-                        size = sum(m.size for m in tf.getmembers())
-                return {"action": "list", "archive": source, "format": fmt or "auto",
-                        "file_count": len(names), "total_size": size,
-                        "files": names[:100]}
-            except Exception as e:
-                return {"error": str(e), "action": "list"}
-
-    async def _tool_dns_lookup(args: dict) -> dict:
-        """DNS lookups: A, AAAA, MX, TXT, NS, CNAME, SOA, PTR, reverse, all."""
-        import socket
-        action = args.get("action", "lookup")
-        hostname = args.get("hostname", "")
-        ip = args.get("ip", "")
-        record_type = (args.get("record_type") or "A").upper()
-        if action == "reverse":
-            if not ip:
-                return {"error": "ip required for reverse lookup"}
-            try:
-                hosts = socket.gethostbyaddr(ip)
-                return {"action": "reverse", "ip": ip, "hostname": hosts[0],
-                        "aliases": hosts[1], "addresses": hosts[2]}
-            except socket.herror as e:
-                return {"error": str(e), "action": "reverse", "ip": ip}
-        if not hostname:
-            return {"error": "hostname required for lookup"}
-        results = {}
-        types_to_try = {
-            "all": ["A", "AAAA", "MX", "TXT", "NS", "CNAME", "SOA"],
-            "A": ["A"], "AAAA": ["AAAA"], "MX": ["MX"],
-            "TXT": ["TXT"], "NS": ["NS"], "CNAME": ["CNAME"], "SOA": ["SOA"],
-        }
-        to_query = types_to_try.get(action, [record_type])
-        for rt in to_query:
-            try:
-                import dns.resolver as _dr
-                answers = _dr.resolve(hostname, rt)
-                results[rt] = [str(a) for a in answers]
-            except Exception:
-                try:
-                    if rt == "A":
-                        addr = socket.gethostbyname(hostname)
-                        results["A"] = [addr]
-                    elif rt == "AAAA":
-                        addrs = socket.getaddrinfo(hostname, None, socket.AF_INET6)
-                        results["AAAA"] = [a[4][0] for a in addrs]
-                    else:
-                        results[rt] = []
-                except Exception:
-                    results[rt] = []
-        return {"action": action, "hostname": hostname, "results": results}
-
-    async def _tool_template_render(args: dict) -> dict:
-        """Render a Jinja2 template string with provided variables."""
-        from jinja2 import Environment, BaseLoader, TemplateError
-        template_str = args.get("template", "")
-        variables = args.get("variables") or {}
-        if not template_str:
-            return {"error": "template required"}
-        try:
-            env = Environment(loader=BaseLoader())
-            tmpl = env.from_string(template_str)
-            rendered = tmpl.render(**variables)
-            return {"template": template_str[:200], "rendered": rendered,
-                    "variables": list(variables.keys())}
-        except TemplateError as e:
-            return {"error": f"template error: {e}", "template": template_str[:200]}
-        except Exception as e:
-            return {"error": str(e)}
-
-    async def _tool_data_viz(args: dict) -> dict:
-        """Generate charts: bar, line, pie, scatter, histogram (PNG output)."""
-        import io
-        import base64
-        action = args.get("action", "bar")
-        title = args.get("title", "")
-        output = args.get("output", "/tmp/moon_chart.png")
-        x = args.get("x") or []
-        y = args.get("y") or []
-        series = args.get("series") or {}
-        width = args.get("width", 800)
-        height = args.get("height", 600)
-        try:
-            import matplotlib
-            matplotlib.use("Agg")
-            import matplotlib.pyplot as plt
-            fig, ax = plt.subplots(figsize=(width / 100, height / 100))
-            fig.suptitle(title or f"{action.title()} Chart")
-            if action == "bar":
-                if y and not isinstance(y[0], (list, tuple)):
-                    ax.bar(range(len(y)), y, tick_label=x or [str(i) for i in range(len(y))])
-                else:
-                    for name, vals in (series or {}).items():
-                        ax.bar(range(len(vals)), vals, label=name)
-                    ax.legend()
-            elif action == "line":
-                if series:
-                    for name, vals in series.items():
-                        ax.plot(vals, label=name)
-                    ax.legend()
-                elif y:
-                    ax.plot(y, marker="o")
-            elif action == "pie":
-                ax.pie(y, labels=x, autopct="%1.1f%%")
-            elif action == "scatter":
-                ax.scatter(x or list(range(len(y))), y)
-            elif action == "histogram":
-                ax.hist(y, bins=args.get("bins", 10))
-            ax.set_xlabel(args.get("xlabel", ""))
-            ax.set_ylabel(args.get("ylabel", ""))
-            plt.tight_layout()
-            buf = io.BytesIO()
-            plt.savefig(buf, format="png", dpi=100)
-            plt.close()
-            buf.seek(0)
-            b64 = base64.b64encode(buf.read()).decode()
-            import os as _os
-            with open(output, "wb") as f:
-                f.write(buf.read())
-            return {"action": action, "output": output,
-                    "size_bytes": _os.path.getsize(output),
-                    "base64_preview": b64[:500]}
-        except ImportError:
-            return {"error": "matplotlib not installed. Use tool_acquire ('chart') to install."}
-        except Exception as e:
-            return {"error": str(e)}
-
-    async def _tool_encryption(args: dict) -> dict:
-        """Encrypt/decrypt text and files using Fernet symmetric encryption."""
-        from cryptography.fernet import Fernet
-        import base64
-        import os
-        action = args.get("action", "generate_key")
-        data = args.get("data", "")
-        file_path = args.get("file_path", "")
-        output_path = args.get("output_path", "")
-        key = args.get("key", "")
-        if action == "generate_key":
-            k = Fernet.generate_key().decode()
-            return {"key": k, "note": "store this key securely — required for decryption"}
-        if not key:
-            return {"error": "key required for encrypt/decrypt operations (use generate_key first)"}
-        try:
-            f = Fernet(key.encode() if isinstance(key, str) else key)
-        except Exception as e:
-            return {"error": f"invalid key: {e}"}
-        if action in ("encrypt_text", "decrypt_text"):
-            payload = data
-            if action == "encrypt_text":
-                result = f.encrypt(payload.encode()).decode()
-            else:
-                result = f.decrypt(payload.encode()).decode()
-            return {"action": action, "input": payload[:100], "output": result[:200]}
-        if action in ("encrypt_file", "decrypt_file"):
-            if not file_path:
-                return {"error": "file_path required"}
-            out = output_path or file_path + (".enc" if action == "encrypt_file" else "")
-            try:
-                with open(file_path, "rb") as fh:
-                    raw = fh.read()
-                if action == "encrypt_file":
-                    out_data = f.encrypt(raw)
-                else:
-                    out_data = f.decrypt(raw)
-                with open(out, "wb") as fh:
-                    fh.write(out_data)
-                return {"action": action, "input_file": file_path,
-                        "output_file": out, "size_bytes": os.path.getsize(out)}
-            except Exception as e:
-                return {"error": f"file operation failed: {e}"}
-        return {"error": f"unknown action: {action}. Use: generate_key, encrypt_text, decrypt_text, encrypt_file, decrypt_file"}
-
-    async def _tool_data_export(args: dict) -> dict:
-        """Export data to CSV, JSON, or Excel formats."""
-        import os
-        import json as _json
-        import csv
-        action = args.get("action", "csv")
-        data = args.get("data") or []
-        output = args.get("output", "")
-        sheet_name = args.get("sheet_name", "Sheet1")
-        if isinstance(data, dict):
-            data = [data]
-        if not isinstance(data, list):
-            return {"error": "data must be a list of dicts or a single dict"}
-        ext = (output or f"/tmp/moon_export.{action}").rsplit(".", 1)[-1]
-        default_out = {
-            "csv": "/tmp/moon_export.csv",
-            "json": "/tmp/moon_export.json",
-            "excel": "/tmp/moon_export.xlsx",
-        }.get(action, f"/tmp/moon_export.{action}")
-        out = output or default_out
-        try:
-            if action == "json":
-                with open(out, "w") as f:
-                    _json.dump(data, f, indent=2, default=str)
-                return {"action": "json", "output": out,
-                        "records": len(data), "size_bytes": os.path.getsize(out)}
-            if action == "csv":
-                if not data:
-                    return {"error": "no data to export"}
-                keys = set().union(*(d.keys() for d in data if isinstance(d, dict)))
-                with open(out, "w", newline="") as f:
-                    w = csv.DictWriter(f, fieldnames=sorted(keys), extrasaction="ignore")
-                    w.writeheader()
-                    for row in data:
-                        if isinstance(row, dict):
-                            w.writerow(row)
-                        else:
-                            w.writerow({"value": row})
-                return {"action": "csv", "output": out,
-                        "records": len(data), "fields": sorted(keys),
-                        "size_bytes": os.path.getsize(out)}
-            if action == "excel":
-                try:
-                    from openpyxl import Workbook
-                    from openpyxl.utils import get_column_letter
-                except ImportError:
-                    return {"error": "openpyxl not installed. tool_acquire('excel') to install."}
-                wb = Workbook()
-                ws = wb.active
-                ws.title = sheet_name
-                if data:
-                    keys = set().union(*(d.keys() for d in data if isinstance(d, dict)))
-                    fields = sorted(keys)
-                    ws.append(fields)
-                    for row in data:
-                        ws.append([row.get(k, "") if isinstance(row, dict) else row for k in fields])
-                wb.save(out)
-                return {"action": "excel", "output": out, "sheet": sheet_name,
-                        "records": len(data), "size_bytes": os.path.getsize(out)}
-            return {"error": f"unknown action: {action}. Use: csv, json, excel"}
-        except Exception as e:
-            return {"error": str(e), "action": action}
-
-    async def _tool_yaml_ops(args: dict) -> dict:
-        """YAML operations: dump (serialize), load (deserialize), parse (file)."""
-        import yaml as _yaml
-        action = args.get("action", "")
-        data = args.get("data")
-        yaml_str = args.get("yaml_str", "")
-        file_path = args.get("file_path", "")
-        if action == "dump":
-            try:
-                result = _yaml.dump(data, default_flow_style=False, sort_keys=False)
-                return {"action": "dump", "yaml": result, "keys": len(data) if isinstance(data, dict) else "N/A"}
-            except Exception as e:
-                return {"error": f"dump failed: {e}"}
-        if action == "load":
-            if not yaml_str:
-                return {"error": "yaml_str required for load"}
-            try:
-                result = _yaml.safe_load(yaml_str)
-                return {"action": "load", "python_object": result,
-                        "type": type(result).__name__}
-            except Exception as e:
-                return {"error": f"load failed: {e}"}
-        if action == "parse":
-            if not file_path:
-                return {"error": "file_path required for parse"}
-            try:
-                with open(file_path) as f:
-                    result = _yaml.safe_load(f)
-                return {"action": "parse", "file": file_path,
-                        "python_object": result, "type": type(result).__name__}
-            except Exception as e:
-                return {"error": f"parse failed: {e}"}
-        return {"error": f"unknown action: {action}. Use: dump, load, parse"}
-
-    async def _tool_qr_generator(args: dict) -> dict:
-        """Generate QR code images (PNG)."""
-        import os
-        data = args.get("data", "")
-        output = args.get("output", "/tmp/moon_qr.png")
-        size = args.get("size", 300)
-        border = args.get("border", 4)
-        ec = args.get("error_correction", "L")
-        ec_map = {"L": "L", "M": "M", "Q": "Q", "H": "H"}
-        if not data:
-            return {"error": "data required"}
-        try:
-            import qrcode
-            from qrcode.constants import ERROR_CORRECT_L, ERROR_CORRECT_M, ERROR_CORRECT_Q, ERROR_CORRECT_H
-            ec_const = {
-                "L": ERROR_CORRECT_L, "M": ERROR_CORRECT_M,
-                "Q": ERROR_CORRECT_Q, "H": ERROR_CORRECT_H,
-            }.get(ec.upper(), ERROR_CORRECT_L)
-            qr = qrcode.QRCode(error_correction=ec_const, box_size=size // 30 or 10,
-                                border=border)
-            qr.add_data(data)
-            qr.make(fit=True)
-            img = qr.make_image(fill_color="black", back_color="white")
-            img.save(output)
-            return {"action": "generate", "data": data[:100], "output": output,
-                    "size_bytes": os.path.getsize(output),
-                    "error_correction": ec, "border": border}
-        except ImportError:
-            return {"error": "qrcode not installed. tool_acquire('qr') to install."}
-        except Exception as e:
-            return {"error": str(e)}
-
-    async def _tool_rest_api_framework(args: dict) -> dict:
-        """Info about the ai_rest_api handler and its MCP server capabilities."""
-        return {
-            "name": "ai_rest_api",
-            "description": "FastAPI-based REST API server for MOON agent with MCP-compatible tool endpoints.",
-            "endpoints": {
-                "/api/health": "GET - Health check",
-                "/api/moon-agent": "POST - Process message via MOON agent",
-                "/api/tools": "GET - List available tools",
-                "/api/tools/<name>": "POST - Execute a specific tool",
-            },
-            "capabilities": [
-                "REST API server on configurable port",
-                "MCP-compatible tool protocol",
-                "Real Ollama LLM backend",
-                "Multi-agent routing (code, security, research, system, support, creative, terminal)",
-                "13+ registered tools with parameter schemas",
-                "Conversation memory per session",
-                "Tool-calling loop with LLM",
-            ],
-            "note": "Run via: python -m agent.engine --port 8778 or via systemd moon.service",
-        }
 
     async def generate_response(
         self,
@@ -1513,7 +895,7 @@ async def _tool_memory_write(args: dict) -> dict:
 
 async def _tool_network_scan(args: dict) -> dict:
     """Scan network hosts and ports (simplified)."""
-    import socket, subprocess
+    import socket
     targets = args.get("targets", ["127.0.0.1"])
     ports = args.get("ports", [22, 80, 443, 8777, 8778])
     results = []
@@ -1531,7 +913,8 @@ async def _tool_network_scan(args: dict) -> dict:
 
 async def _tool_security_tools(args: dict) -> dict:
     """Run security analysis tools (simplified)."""
-    import platform, subprocess
+    import platform
+    import subprocess
     technique = args.get("technique", "info")
     if technique == "info":
         return {
@@ -1543,14 +926,87 @@ async def _tool_security_tools(args: dict) -> dict:
     return {"technique": technique, "status": "not_implemented", "message": "Security tool stub — wire to real implementation"}
 
 async def _tool_file_read(args: dict) -> dict:
-    """Read a file."""
+    """Read a text file (UTF-8 with replacement), capped at 10k chars."""
     path = args.get("path", "")
+    if not isinstance(path, str) or not path:
+        return {"error": "path is required"}
     try:
-        with open(path) as f:
+        with open(path, encoding="utf-8", errors="replace") as f:
             content = f.read()
-        return {"path": path, "content": content[:10000], "bytes": len(content)}
+        limit = 10000
+        return {
+            "path": path,
+            "content": content[:limit],
+            "chars": len(content),
+            "bytes": len(content.encode("utf-8")),
+            "truncated": len(content) > limit,
+        }
     except Exception as e:
         return {"error": str(e), "path": path}
+
+async def _tool_hash_ops(args: dict) -> dict:
+    """Compute cryptographic hashes of a file or inline data (chunked reads)."""
+    import hashlib
+
+    file_path = args.get("file_path")
+    data = args.get("data")
+    algorithms = args.get("algorithms")
+    if algorithms is None:
+        algorithms = ["md5", "sha1", "sha256"]
+
+    if data is not None and not isinstance(data, (str, bytes, bytearray)):
+        return {"error": "data must be a string or bytes"}
+
+    if isinstance(algorithms, str):
+        algorithms = [a.strip() for a in algorithms.split(",") if a.strip()]
+    if not isinstance(algorithms, list) or not algorithms or not all(isinstance(a, str) for a in algorithms):
+        return {"error": "hash_ops requires at least one algorithm"}
+
+    def _normalize(alg: str) -> str:
+        name = alg.strip().lower()
+        # hashlib spells SHA-3 variants "sha3_256"; accept sha3-256 / sha3256 too.
+        return name.replace("-", "_") if name.startswith("sha3") else name.replace("-", "")
+
+    names = [_normalize(a) for a in algorithms]
+    hashers = {}
+    for raw, name in zip(algorithms, names):
+        try:
+            hashers[name] = hashlib.new(name)
+        except ValueError:
+            # Report the spelling the caller actually passed in, so the error
+            # tells them exactly which token to correct.
+            return {"error": f"hash_ops: unsupported algorithm: {raw}"}
+
+    if not file_path and data is None:
+        return {"error": "hash_ops: provide file_path or data"}
+
+    hashes = {name: hasher.hexdigest() for name, hasher in hashers.items()}
+    if file_path:
+        if not isinstance(file_path, str) or not file_path:
+            return {"error": "file_path must be a non-empty string"}
+        total = 0
+        try:
+            with open(file_path, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    total += len(chunk)
+                    for hasher in hashers.values():
+                        hasher.update(chunk)
+            hashes = {name: h.hexdigest() for name, h in hashers.items()}
+            return {"file_path": file_path, "size": total, "hashes": hashes}
+        except FileNotFoundError:
+            return {"error": f"file not found: {file_path}"}
+        except OSError as e:
+            return {"error": str(e)}
+
+    if isinstance(data, str):
+        payload = data.encode("utf-8")
+        for hasher in hashers.values():
+            hasher.update(payload)
+        return {"size": len(payload), "hashes": {n: h.hexdigest() for n, h in hashers.items()}}
+    for hasher in hashers.values():
+        hasher.update(bytes(data))
+    return {"size": len(bytes(data)), "hashes": {n: h.hexdigest() for n, h in hashers.items()}}
+
 
 async def _tool_file_write(args: dict) -> dict:
     """Write to a file."""
@@ -1889,7 +1345,7 @@ async def _tool_reflect(args: dict) -> dict:
             text = (resp.get("content") or "").strip()
             if text.upper().startswith("SATISFACTORY"):
                 return {"satisfactory": True, "improvements": []}
-            improvements = [l.strip("-*1234567890. )") for l in text.splitlines() if l.strip()]
+            improvements = [line.strip("-*1234567890. )") for line in text.splitlines() if line.strip()]
             return {"satisfactory": not improvements, "improvements": improvements[:10]}
         except Exception:
             pass
@@ -1963,17 +1419,21 @@ async def _tool_log_reader(args: dict) -> dict:
             return {"error": "pattern required for search action"}
         try:
             rx = re.compile(pattern)
-            matches = [l.rstrip("\n") for l in all_lines if rx.search(l)]
+            matches = [line.rstrip("\n") for line in all_lines if rx.search(line)]
             return {"action": "search", "path": path, "pattern": pattern,
                     "matches": matches[:500], "count": len(matches)}
         except re.error as e:
             return {"error": f"invalid regex: {e}"}
     elif action == "linewidth":
         return {"action": "linewidth", "path": path,
-                "max_width": max((len(l.rstrip()) for l in all_lines), default=0)}
+                "max_width": max((len(line.rstrip()) for line in all_lines), default=0)}
     else:
         tail = all_lines[-lines:] if lines > 0 else all_lines
-        text = "".join(tail)
+        full = "".join(tail)
+        truncated = len(full) > max_text
+        return {"action": "tail", "path": path, "lines": len(tail),
+                "truncated": truncated,
+                "content": full[-max_text:] if truncated else full}
 
 
 async def _tool_http_request(args: dict) -> dict:
@@ -2096,7 +1556,6 @@ async def _tool_email_sender(args: dict) -> dict:
 
 async def _tool_archive(args: dict) -> dict:
     """Create or extract archives (zip, tar, tar.gz, tar.bz2)."""
-    import shutil
     import tarfile
     import zipfile
     action = args.get("action", "create")
@@ -2185,7 +1644,7 @@ async def _tool_dns_lookup(args: dict) -> dict:
 
 async def _tool_template_render(args: dict) -> dict:
     """Render a Jinja2 template string with provided context variables."""
-    from jinja2 import Template, Environment, BaseLoader
+    from jinja2 import Environment, BaseLoader
     template = args.get("template", "")
     context = args.get("context", {})
     if not template:
@@ -2312,10 +1771,17 @@ async def _tool_data_export(args: dict) -> dict:
         return {"error": "no data to export", "action": action}
     if not output:
         return {"error": "output path required"}
+    # Union of keys across every row, in first-appearance order, so that
+    # heterogeneous rows align into the right columns instead of shifting.
+    fieldnames: list[str] = []
+    for row in data:
+        for key in row.keys():
+            if key not in fieldnames:
+                fieldnames.append(key)
     try:
         if action == "csv":
             with open(output, "w", newline="", encoding="utf-8") as f:
-                writer = csv.DictWriter(f, fieldnames=data[0].keys())
+                writer = csv.DictWriter(f, fieldnames=fieldnames)
                 writer.writeheader()
                 writer.writerows(data)
             return {"action": "csv", "output": output, "rows": len(data),
@@ -2330,9 +1796,9 @@ async def _tool_data_export(args: dict) -> dict:
             ws = wb.active
             ws.title = sheet_name
             if data:
-                ws.append(list(data[0].keys()))
+                ws.append(fieldnames)
                 for row in data:
-                    ws.append(list(row.values()))
+                    ws.append([row.get(key, "") for key in fieldnames])
             wb.save(output)
             return {"action": "excel", "output": output, "sheet": sheet_name,
                     "rows": len(data), "size": os.path.getsize(output)}
@@ -2375,29 +1841,32 @@ async def _tool_yaml_ops(args: dict) -> dict:
 
 async def _tool_qr_generator(args: dict) -> dict:
     """Generate QR codes and save as PNG images."""
-    import qrcode
-    from qrcode.constants import ERROR_CORRECT_L, ERROR_CORRECT_M, ERROR_CORRECT_Q, ERROR_CORRECT_H
+    import os
+
     data = args.get("data", "")
     output = args.get("output", "/tmp/moon_qr.png")
     size = args.get("size", 300)
     border = args.get("border", 4)
     ec = args.get("error_correction", "L")
-    ec_map = {"L": ERROR_CORRECT_L, "M": ERROR_CORRECT_M, "Q": ERROR_CORRECT_Q, "H": ERROR_CORRECT_H}
     if not data:
         return {"error": "data is required"}
     try:
-        qr = qrcode.QRCode(version=None, box_size=size//50 or 5, border=border,
-                            error_correction=ec_map.get(ec, ERROR_CORRECT_L))
+        import qrcode
+        from qrcode.constants import ERROR_CORRECT_L, ERROR_CORRECT_M, ERROR_CORRECT_Q, ERROR_CORRECT_H
+    except ImportError:
+        return {"error": "qrcode is not installed; install it with: pip install qrcode"}
+    try:
+        ec_map = {"L": ERROR_CORRECT_L, "M": ERROR_CORRECT_M, "Q": ERROR_CORRECT_Q, "H": ERROR_CORRECT_H}
+        qr = qrcode.QRCode(version=None, box_size=size // 50 or 5, border=border,
+                           error_correction=ec_map.get(ec, ERROR_CORRECT_L))
         qr.add_data(data)
         qr.make(fit=True)
         img = qr.make_image(fill_color="black", back_color="white")
         img.save(output)
-        size_bytes = os.path.getsize(output)
-        return {"action": "generate", "output": output, "size": size_bytes,
+        return {"action": "generate", "output": output, "size": os.path.getsize(output),
                 "data_length": len(data), "error_correction": ec}
     except Exception as e:
         return {"error": f"qr_generator error: {e}"}
-
 
 async def _tool_rest_api_framework(args: dict) -> dict:
     """Show information about the ai_rest_api handler and its capabilities as an MCP server with FastAPI."""
@@ -2432,7 +1901,6 @@ async def _tool_rest_api_framework(args: dict) -> dict:
 
 async def _tool_pdf_reader(args: dict) -> dict:
     """Read text from PDF files using pypdf. Extracts all page text."""
-    action = args.get("action", "read")
     file_path = args.get("file_path", "")
     max_pages = args.get("max_pages", 50)
     if not file_path:
@@ -2465,7 +1933,6 @@ async def _tool_pdf_reader(args: dict) -> dict:
 
 async def _tool_ocr(args: dict) -> dict:
     """Extract text from images using pytesseract OCR."""
-    action = args.get("action", "extract")
     image_path = args.get("image_path", "")
     lang = args.get("lang", "eng")
     if not image_path:
@@ -2491,76 +1958,97 @@ async def _tool_ocr(args: dict) -> dict:
         return {"error": f"ocr error: {e}", "image": image_path}
 
 
+
+
+
 async def _tool_image_processing(args: dict) -> dict:
-    """Image processing operations: info, resize, convert, grayscale, flip, rotate."""
+    """Image processing operations: info, resize, convert, grayscale, flip, rotate.
+
+    Delegates to :class:`app.tools.image_processing.ImageProcessingTool`, which
+    is also used by the tool-calling orchestrator, so the engine cannot drift
+    from the implementation (or from its atomic, non-overwriting writes).
+    """
     import os as _os
-    action = args.get("action", "info")
+    from pathlib import Path as _Path
+
+    from app.tools.image_processing import SUPPORTED_ACTIONS as SUPPORTED_IMAGE_ACTIONS, ImageProcessingTool, describe_image
+
     image_path = args.get("image_path", "")
     output_path = args.get("output_path", "")
-    width = args.get("width", 0)
-    height = args.get("height", 0)
-    rotate = args.get("rotate", 0)
-    flip = args.get("flip", "")
-    grayscale = args.get("grayscale", False)
-    format_out = args.get("format", "")
+    action = args.get("action", "info")
+    grayscale = bool(args.get("grayscale"))
     if not image_path:
         return {"error": "image_path is required"}
-    try:
-        from PIL import Image, ImageOps
-    except ImportError:
-        return {"error": "Pillow not installed. Install: pip install Pillow"}
-    try:
-        img = Image.open(image_path)
-        info = {
-            "format": img.format,
-            "mode": img.mode,
-            "size": img.size,
-            "width": img.width,
-            "height": img.height,
-        }
-        if action == "info":
-            return {"action": "info", "image": image_path, **info}
-        result = img
-        if action == "resize" and (width or height):
-            if width and height:
-                result = img.resize((width, height))
-            elif width:
-                ratio = width / img.width
-                result = img.resize((width, int(img.height * ratio)))
-            elif height:
-                ratio = height / img.height
-                result = img.resize((int(img.width * ratio), height))
-        elif action == "convert" and format_out:
-            result = img.convert("RGB" if format_out.lower() in ("jpg", "jpeg") else img.mode)
-        elif action == "grayscale":
-            result = ImageOps.grayscale(img)
-        elif action == "flip":
-            if flip == "horizontal":
-                result = img.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-            elif flip == "vertical":
-                result = img.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-        elif action == "rotate" and rotate:
-            result = img.rotate(rotate, expand=True)
-        out = output_path or f"/tmp/moon_img_{action}_{_os.path.basename(image_path)}"
-        save_fmt = format_out.upper() if format_out else None
-        if save_fmt == "JPG":
-            if result.mode in ("RGBA", "P"):
-                result = result.convert("RGB")
-        result.save(out, format=save_fmt)
+
+    # The class resolves relative paths against a single allowed root. Absolute
+    # inputs (a mounted media volume, say) get their own directory as the root so
+    # they still work; relative ones stay inside the current workspace.
+    root = _Path.cwd()
+    expanded = _Path(image_path).expanduser()
+    if expanded.is_absolute():
+        root = expanded.parent
+    tool = ImageProcessingTool(enabled=True, allowed_root=root)
+
+    if not _Path(image_path).expanduser().is_absolute() and not (
+        _Path.cwd() / _Path(image_path).expanduser()
+    ).exists():
+        return {"error": f"image not found: {image_path}", "image": image_path}
+
+    if action == "info" and not grayscale:
+        try:
+            info = describe_image(str(expanded), root)
+        except Exception as e:  # noqa: BLE001
+            return {"error": f"image_processing error: {e}", "image": image_path}
+        return {"action": "info", "image": image_path, **info}
+
+    forwarded = {
+        key: value
+        for key, value in args.items()
+        if key not in {"image_path", "action", "output_path", "overwrite"}
+    }
+    result = await tool.execute(
+        path=image_path,
+        action=action,
+        output_path=output_path or None,
+        overwrite=args.get("overwrite"),
+        **forwarded,
+    )
+
+    if isinstance(result, str) and result == "[unknown action]":
         return {
-            "action": action,
-            "input": image_path,
-            "output": out,
-            "original": info,
-            "size": _os.path.getsize(out),
+            "error": (
+                f"unknown action {args.get('action')!r}; "
+                f"supported: {', '.join(SUPPORTED_IMAGE_ACTIONS)}"
+            ),
+            "image": image_path,
         }
-    except Exception as e:
-        return {"error": f"image_processing error: {e}", "image": image_path}
+    if not isinstance(result, str) or result.startswith("[image error"):
+        message = result if isinstance(result, str) else "[image error: failed]"
+        return {
+            "error": message[len("[image error: "):-1] if message.endswith("]") else message[13:],
+            "image": image_path,
+        }
+
+    try:
+        size = _os.path.getsize(result)
+    except OSError:
+        size = None
+    try:
+        original = describe_image(str(expanded), root)
+    except Exception:  # noqa: BLE001
+        original = None
+    reported_action = "grayscale" if action == "info" and grayscale else action
+    return {
+        "action": reported_action,
+        "input": image_path,
+        "output": result,
+        "original": original,
+        "size": size,
+    }
 
 
 async def _tool_browser(args: dict) -> dict:
     """Browser operations: fetch page HTML/text, get status, extract title and links."""
-    action = args.get("action", "fetch")
     url = args.get("url", "")
     timeout = args.get("timeout", 30)
     if not url:
@@ -3022,7 +2510,6 @@ async def _tool_authorized_scan(args: dict) -> dict:
 
 async def _tool_recon_report(args: dict) -> dict:
     """Generate recon/vulnerability scan report in markdown or HTML format."""
-    action = args.get("action", "generate")
     findings = args.get("findings", "[]")
     format_type = args.get("format", "markdown")
     title = args.get("title", "MOON Recon Report")
@@ -3084,6 +2571,7 @@ async def _tool_packet_capture(args: dict) -> dict:
     filter_expr = args.get("filter", "")
     output_path = args.get("output_path", "")
     interface = args.get("interface", "")
+    file_path = args.get("file_path", "")
     if action == "capture":
         try:
             from scapy.all import sniff, wrpcap, TCP, UDP, IP
@@ -3200,6 +2688,7 @@ default_engine.register_tool("memory_write", _tool_memory_write)
 default_engine.register_tool("network_scan", _tool_network_scan)
 default_engine.register_tool("security_tools", _tool_security_tools)
 default_engine.register_tool("file_read", _tool_file_read)
+default_engine.register_tool("hash_ops", _tool_hash_ops)
 default_engine.register_tool("file_write", _tool_file_write)
 default_engine.register_tool("shell", _tool_shell)
 default_engine.register_tool("web_search", _tool_web_search)
@@ -3452,7 +2941,7 @@ async def _tool_build_mind_map(args: dict) -> dict:
         return {"format": "ascii", "mind_map": "\n".join(ascii_tree(cleaned))}
 
     # DOT
-    lines = [f'digraph "{topic.replace(" ", "_")}" {{', f'  rankdir={rankdir};', f'  label="{topic}";', f'  labelloc="t";', f'  fontsize=16;', f'  node [style=filled, fillcolor="#1a1a2e", fontcolor="#e0e0e0", shape=box];', f'  edge [color="#444466"];', ""]
+    lines = [f'digraph "{topic.replace(" ", "_")}" {{', f'  rankdir={rankdir};', f'  label="{topic}";', "  labelloc=\"t\";", "  fontsize=16;", "  node [style=filled, fillcolor=\"#1a1a2e\", fontcolor=\"#e0e0e0\", shape=box];", "  edge [color=\"#444466\"];", ""]
     topic_id = node_ids.get(topic, "n0")
     lines.append(f'  {topic_id} [label="{topic}", fillcolor="#e94560", fontcolor=white];')
     edges = set()
@@ -3513,10 +3002,11 @@ async def _tool_local_llm_query(args: dict) -> dict:
             return {"model": model, "response": parsed.get("response", ""), "total_duration_ms": parsed.get("total_duration", 0)}
         except Exception:
             return {"model": model, "response": raw.strip(), "raw": True}
-    except _url_err.URLError as e:
-        return {"error": f"Cannot reach Ollama at {base_url}: {e}"}
+    # HTTPError subclasses URLError, so the status-specific clause must come first.
     except _url_err.HTTPError as e:
         return {"error": f"Ollama HTTP {e.code}: {e.read().decode('utf-8', errors='replace')[:200]}"}
+    except _url_err.URLError as e:
+        return {"error": f"Cannot reach Ollama at {base_url}: {e}"}
     except Exception as e:
         return {"error": f"local_llm_query error: {e}"}
 
@@ -3562,8 +3052,10 @@ async def _tool_spawn_swarm(args: dict) -> dict:
             try:
                 r = f.result(timeout=60)
                 results.append(r)
-                if r.get("status") == "ok": successes += 1
-                else: failures += 1
+                if r.get("status") == "ok":
+                    successes += 1
+                else:
+                    failures += 1
             except Exception as e:
                 results.append({"task_id": futs[f]["id"], "status": "error", "error": str(e)})
                 failures += 1
@@ -3581,7 +3073,6 @@ async def _tool_evidence_hub(args: dict) -> dict:
     memory_read, system_info, git_ops, dns_lookup, and threat_intel, then
     consolidates findings into a structured report with citations.
     """
-    import time as _time_mod
     query = args.get("query", "").strip()
     if not query:
         return {"error": "query is required"}
