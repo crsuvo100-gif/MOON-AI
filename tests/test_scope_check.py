@@ -12,11 +12,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
 sys.path.insert(0, str(REPO / "tools" / "governance"))
 
-import audit  # noqa: E402
 import scope_check  # noqa: E402
+from scope_check import audit  # noqa: E402
 
 ALLOWLIST = json.loads((REPO / "tools" / "config" / "allowlist.json").read_text(encoding="utf-8"))
 CATALOG = REPO / "tools" / "catalog"

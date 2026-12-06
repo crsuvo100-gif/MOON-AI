@@ -12,6 +12,7 @@ tools/config/allowlist.json and the catalogue record is reference material
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import ipaddress
 import json
 import os
@@ -23,12 +24,32 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 CATALOG_DIR = REPO / "tools" / "catalog"
 TOOLS_DIR = REPO / "tools"
-for path in (str(CATALOG_DIR), str(TOOLS_DIR)):
+for path in (str(REPO), str(CATALOG_DIR), str(TOOLS_DIR)):
     if path not in sys.path:
         sys.path.insert(0, path)
 
 from loader import load_catalog  # noqa: E402  (paths set up above)
-import audit as audit_log  # noqa: E402
+
+
+def _load_audit_module() -> Any:
+    """Load ``tools/audit.py`` by path.
+
+    The bare module name is ambiguous: the repo ships an ``audit/`` runtime
+    directory and, when ``app`` is on ``sys.path``, ``app/tools`` wins as the
+    top-level ``tools`` package. Loading by file keeps the audit log module
+    unambiguous.
+    """
+    path = TOOLS_DIR / "audit.py"
+    spec = importlib.util.spec_from_file_location("_moon_ai_audit", path)
+    if spec is None or spec.loader is None:  # pragma: no cover - path is static
+        raise ImportError(f"cannot load audit log module from {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+audit = _load_audit_module()
 
 DEFAULT_RUNTIME = REPO / "tools" / "config" / "runtime.json"
 
@@ -65,12 +86,12 @@ def _find_approval(approvals: dict[str, Any], approval_id: str) -> dict[str, Any
 
 
 def _recent_action_count(path: Path, tool_id: str, action: str, now: datetime) -> tuple[int, list[str]]:
-    ok, errors = audit_log.verify(path)
+    ok, errors = audit.verify(path)
     if not ok:
         return 0, errors
     cutoff = now - timedelta(minutes=1)
     count = 0
-    for record in reversed(audit_log.read_entries(path)):
+    for record in reversed(audit.read_entries(path)):
         ts = _parse_utc(record.get("ts_utc"))
         if ts is None:
             continue
@@ -248,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     try:
-        stored = audit_log.append(
+        stored = audit.append(
             {
                 "actor": os.environ.get("USER", "unknown"),
                 "policy": allowlist.get("policy_ref"),
@@ -275,7 +296,8 @@ def main(argv: list[str] | None = None) -> int:
         }
 
     print(json.dumps(decision, indent=2, ensure_ascii=False))
-    return {"allow": 0, "needs_approval": 2, "deny": 3}.get(decision["decision"], 3)
+    code = {"allow": 0, "needs_approval": 2, "deny": 3}.get(str(decision["decision"]), 3)
+    return code
 
 
 if __name__ == "__main__":
