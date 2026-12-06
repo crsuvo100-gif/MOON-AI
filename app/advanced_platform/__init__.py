@@ -22,7 +22,15 @@ from .errors import (
     ToolConflictError,
     ToolError,
 )
-from .observability import Metrics, Span, Trace, Tracer, estimate_cost_usd, estimate_tokens, summary_from_spans
+from .observability import (
+    Metrics,
+    Span,
+    Trace,
+    Tracer,
+    estimate_cost_usd,
+    estimate_tokens,
+    summary_from_spans,
+)
 from .platform import MultiBridge, PlatformRuntime
 from .policy import (
     ApprovalManager,

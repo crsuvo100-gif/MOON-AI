@@ -113,9 +113,7 @@ class BudgetExceeded(Exception):
         self.used = used
         self.requested = requested
         self.scope = scope
-        super().__init__(
-            f"budget exceeded: {scope} {limit} used={used} requested={requested}"
-        )
+        super().__init__(f"budget exceeded: {scope} {limit} used={used} requested={requested}")
 
 
 class ApprovalRequired(Exception):

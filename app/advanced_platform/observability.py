@@ -160,7 +160,9 @@ class Metrics:
     def _key(self, name: str, labels: dict[str, str]) -> str:
         if not labels:
             return name
-        rendered = ",".join(f'{key}="{str(labels[key]).replace(chr(34), chr(34) * 2)}"' for key in sorted(labels))
+        rendered = ",".join(
+            f'{key}="{str(labels[key]).replace(chr(34), chr(34) * 2)}"' for key in sorted(labels)
+        )
         return f"{name}{{{rendered}}}"
 
     def counter(self, name: str, **labels: str) -> float:
@@ -185,7 +187,7 @@ class Metrics:
             lines.append(f"{name}_count {len(values)}")
             lines.append(f"{name}_sum {sum(values):g}")
             for index, value in enumerate(values, start=1):
-                lines.append(f"{name}_bucket{{{name}_index=\"{index}\"}} {value:g}")
+                lines.append(f'{name}_bucket{{{name}_index="{index}"}} {value:g}')
         return "\n".join(lines)
 
 
@@ -226,10 +228,18 @@ class Tracer:
         span.duration_ms = round(span.duration_ms, 3)
         self.metrics.inc("tool_calls_total", server=span.server, tool=span.tool, status=span.status)
         if span.status == "error":
-            self.metrics.inc("tool_errors_total", server=span.server, tool=span.tool, phase=span.phase)
-        self.metrics.observe("tool_latency_ms", span.duration_ms, server=span.server, tool=span.tool)
-        self.metrics.inc("tool_tokens_in_total", span.input_tokens, server=span.server, tool=span.tool)
-        self.metrics.inc("tool_tokens_out_total", span.output_tokens, server=span.server, tool=span.tool)
+            self.metrics.inc(
+                "tool_errors_total", server=span.server, tool=span.tool, phase=span.phase
+            )
+        self.metrics.observe(
+            "tool_latency_ms", span.duration_ms, server=span.server, tool=span.tool
+        )
+        self.metrics.inc(
+            "tool_tokens_in_total", span.input_tokens, server=span.server, tool=span.tool
+        )
+        self.metrics.inc(
+            "tool_tokens_out_total", span.output_tokens, server=span.server, tool=span.tool
+        )
         self.metrics.inc("tool_cost_usd_total", span.cost_usd, server=span.server, tool=span.tool)
         self.metrics.inc("tool_retries_total", span.retries, server=span.server, tool=span.tool)
         if self.observer is not None:

@@ -54,7 +54,9 @@ class ToolSpec:
     tool: str
     name: str
     description: str = ""
-    input_schema: dict[str, Any] = field(default_factory=lambda: {"type": "object", "properties": {}})
+    input_schema: dict[str, Any] = field(
+        default_factory=lambda: {"type": "object", "properties": {}}
+    )
     output_schema: dict[str, Any] | None = None
     dangerous: bool = False
     read_only: bool = True
@@ -86,7 +88,9 @@ class ToolSpec:
         annotations = schema.get("annotations") or schema.get("annotations_") or {}
         if isinstance(annotations, dict):
             dangerous = _as_bool(annotations.get("destructive"), dangerous)
-            read_only = _as_bool(annotations.get("readOnly", annotations.get("read_only")), read_only)
+            read_only = _as_bool(
+                annotations.get("readOnly", annotations.get("read_only")), read_only
+            )
         if output_schema is None:
             output_schema = schema.get("outputSchema") or schema.get("output_schema")
         output_schema = output_schema if isinstance(output_schema, dict) else None
@@ -94,8 +98,11 @@ class ToolSpec:
             server=server,
             tool=remote_tool,
             name=namespaced(server, remote_tool),
-            description=description or str(schema.get("description") or f"Run {server}/{remote_tool}"),
-            input_schema=schema if schema.get("type") == "object" else {"type": "object", "properties": {}},
+            description=description
+            or str(schema.get("description") or f"Run {server}/{remote_tool}"),
+            input_schema=schema
+            if schema.get("type") == "object"
+            else {"type": "object", "properties": {}},
             output_schema=output_schema,
             dangerous=dangerous,
             read_only=read_only,
@@ -199,7 +206,13 @@ class MockBridge:
                 value = self.fail[(server, "__list__")]
                 if isinstance(value, int) and value > 0:
                     self.fail[(server, "__list__")] = value - 1
-                    raise ToolError(server, "tools/list", ErrorPhase.DISCOVERY, "discovery unavailable", retryable=True)
+                    raise ToolError(
+                        server,
+                        "tools/list",
+                        ErrorPhase.DISCOVERY,
+                        "discovery unavailable",
+                        retryable=True,
+                    )
                 if isinstance(value, str):
                     raise ToolError(server, "tools/list", ErrorPhase.DISCOVERY, value)
             return list(self.discovery.get(server, []))
@@ -213,7 +226,9 @@ class MockBridge:
                 value = self.fail[(server, tool)]
                 if isinstance(value, int) and value > 0:
                     self.fail[(server, tool)] = value - 1
-                    raise ToolError(server, tool, ErrorPhase.CALL, "transient transport failure", retryable=True)
+                    raise ToolError(
+                        server, tool, ErrorPhase.CALL, "transient transport failure", retryable=True
+                    )
                 if isinstance(value, str):
                     raise ToolError(server, tool, ErrorPhase.CALL, value, retryable=False)
             handler = self.tools.get((server, tool))
@@ -225,7 +240,9 @@ class MockBridge:
                     def handler(args: dict[str, Any]) -> dict[str, Any]:
                         return {"echo": args}
                 else:
-                    raise ToolError(server, tool, ErrorPhase.CALL, f"unknown tool {tool!r}", retryable=False)
+                    raise ToolError(
+                        server, tool, ErrorPhase.CALL, f"unknown tool {tool!r}", retryable=False
+                    )
             if inspect.iscoroutinefunction(handler):
                 result = await handler(arguments)
             else:
@@ -350,8 +367,8 @@ class ToolRegistry:
                     ),
                     read_only=read_only,
                     cost_usd=float(remote.get("cost_usd") or 0.0),
-                        timeout_s=float(remote.get("timeout_s") or config.timeout_s),
-                        rate_per_second=remote.get("rate_per_second", config.rate_per_second),
+                    timeout_s=float(remote.get("timeout_s") or config.timeout_s),
+                    rate_per_second=remote.get("rate_per_second", config.rate_per_second),
                     output_schema=remote.get("outputSchema") or remote.get("output_schema"),
                 )
                 specs.append(spec)
@@ -370,7 +387,11 @@ class ToolRegistry:
         if isinstance(eager, Mapping):
             eager_map = {name: bool(value) for name, value in eager.items()}
         elif eager is None:
-            configs = connections if isinstance(connections, Mapping) else {c.name: c for c in connections}
+            configs = (
+                connections
+                if isinstance(connections, Mapping)
+                else {c.name: c for c in connections}
+            )
             eager_map = {name: bool(cfg.eager) for name, cfg in configs.items()}
         else:
             eager_map = {}
@@ -422,9 +443,8 @@ class ToolRegistry:
                 "config",
                 "*",
                 ErrorPhase.DISCOVERY,
-                "reload failed: " + "; ".join(
-                    f"{name}: {message}" for name, message in sorted(errors.items())
-                ),
+                "reload failed: "
+                + "; ".join(f"{name}: {message}" for name, message in sorted(errors.items())),
                 retryable=False,
             )
         old_specs = self.list_tools()
@@ -680,7 +700,11 @@ class ToolRegistry:
                 span,
             )
             input_tokens = estimate_tokens(arguments)
-            output_text = json.dumps(result, ensure_ascii=False, default=str) if not isinstance(result, str) else result
+            output_text = (
+                json.dumps(result, ensure_ascii=False, default=str)
+                if not isinstance(result, str)
+                else result
+            )
             output_tokens = estimate_tokens(output_text)
             if spec.output_schema:
                 try:
@@ -745,7 +769,12 @@ class ToolRegistry:
                     metadata={**exc.metadata, "attempts": attempts},
                 ) from exc
             except (asyncio.TimeoutError, TimeoutError, ConnectionError, OSError, EOFError) as exc:
-                if self._should_retry(ToolError(spec.server, spec.tool, ErrorPhase.CALL, "transport failure", retryable=True), attempts):
+                if self._should_retry(
+                    ToolError(
+                        spec.server, spec.tool, ErrorPhase.CALL, "transport failure", retryable=True
+                    ),
+                    attempts,
+                ):
                     attempts += 1
                     span.retries = attempts
                     await self._rebuild(spec.server)
@@ -768,10 +797,15 @@ class ToolRegistry:
                 raise tool_error from exc
 
     def _should_retry(self, error: ToolError, attempts: int) -> bool:
-        return attempts < self.max_retries and error.retryable and error.phase in {
-            ErrorPhase.CONNECT,
-            ErrorPhase.CALL,
-        }
+        return (
+            attempts < self.max_retries
+            and error.retryable
+            and error.phase
+            in {
+                ErrorPhase.CONNECT,
+                ErrorPhase.CALL,
+            }
+        )
 
     async def _rebuild(self, server: str) -> None:
         try:
@@ -820,14 +854,44 @@ def estimate_cost(input_tokens: int, output_tokens: int) -> float:
 def _classify_exception(spec: ToolSpec, exc: BaseException, attempts: int) -> ToolError:
     text = str(exc)
     lowered = text.lower()
-    if any(marker in lowered for marker in ("401", "403", "unauthorized", "forbidden", "permission denied")):
-        return ToolError(spec.server, spec.tool, ErrorPhase.CALL, "authorization or permission denied", retryable=False, cause=exc)
+    if any(
+        marker in lowered
+        for marker in ("401", "403", "unauthorized", "forbidden", "permission denied")
+    ):
+        return ToolError(
+            spec.server,
+            spec.tool,
+            ErrorPhase.CALL,
+            "authorization or permission denied",
+            retryable=False,
+            cause=exc,
+        )
     if any(marker in lowered for marker in ("not found", "no such tool", "unknown tool", "404")):
-        return ToolError(spec.server, spec.tool, ErrorPhase.CALL, "tool or resource not found", retryable=False, cause=exc)
+        return ToolError(
+            spec.server,
+            spec.tool,
+            ErrorPhase.CALL,
+            "tool or resource not found",
+            retryable=False,
+            cause=exc,
+        )
     if any(marker in lowered for marker in ("schema", "invalid argument", "validation")):
-        return ToolError(spec.server, spec.tool, ErrorPhase.VALIDATE_INPUT, "tool input/schema validation failed", retryable=False, cause=exc)
+        return ToolError(
+            spec.server,
+            spec.tool,
+            ErrorPhase.VALIDATE_INPUT,
+            "tool input/schema validation failed",
+            retryable=False,
+            cause=exc,
+        )
     if isinstance(exc, (asyncio.TimeoutError, TimeoutError)):
-        return ToolError(spec.server, spec.tool, ErrorPhase.CALL, "tool timed out", retryable=True, cause=exc)
+        return ToolError(
+            spec.server, spec.tool, ErrorPhase.CALL, "tool timed out", retryable=True, cause=exc
+        )
     if isinstance(exc, (ConnectionError, OSError, EOFError)):
-        return ToolError(spec.server, spec.tool, ErrorPhase.CALL, "transport failure", retryable=True, cause=exc)
-    return ToolError(spec.server, spec.tool, ErrorPhase.CALL, "tool execution failed", retryable=False, cause=exc)
+        return ToolError(
+            spec.server, spec.tool, ErrorPhase.CALL, "transport failure", retryable=True, cause=exc
+        )
+    return ToolError(
+        spec.server, spec.tool, ErrorPhase.CALL, "tool execution failed", retryable=False, cause=exc
+    )

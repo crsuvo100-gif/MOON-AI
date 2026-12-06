@@ -94,8 +94,7 @@ def is_secret(value: str) -> bool:
     if not value or len(value) < 6:
         return False
     return any(
-        re.search(pattern, value, re.IGNORECASE) is not None
-        for pattern, _ in _SECRET_PATTERNS
+        re.search(pattern, value, re.IGNORECASE) is not None for pattern, _ in _SECRET_PATTERNS
     ) or bool(
         re.search(
             r"(?i)(password|passwd|secret|token|api[_-]?key)\s*[:=]",

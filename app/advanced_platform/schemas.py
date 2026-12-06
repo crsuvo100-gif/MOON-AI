@@ -122,14 +122,10 @@ def validate_schema(value: Any, schema: dict[str, Any] | None, path: str = "$") 
                 raise SchemaValidationError([f"{path}: does not match {combinator}"])
 
 
-def validate_tool_arguments(
-    arguments: dict[str, Any], schema: dict[str, Any] | None
-) -> None:
+def validate_tool_arguments(arguments: dict[str, Any], schema: dict[str, Any] | None) -> None:
     validate_schema(arguments, schema or {"type": "object", "properties": {}}, "$")
 
 
-def validate_tool_output(
-    output: Any, schema: dict[str, Any] | None
-) -> None:
+def validate_tool_output(output: Any, schema: dict[str, Any] | None) -> None:
     if schema:
         validate_schema(output, schema, "$result")

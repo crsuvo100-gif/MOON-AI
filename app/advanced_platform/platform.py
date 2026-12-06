@@ -46,9 +46,17 @@ class MultiBridge(ToolBridge):
         except KeyError:
             config = self._connections.get(server)
             if config is None:
-                raise ToolError("registry", server, "discovery", f"unknown server {server!r}", retryable=False)
+                raise ToolError(
+                    "registry", server, "discovery", f"unknown server {server!r}", retryable=False
+                )
             if not config.enabled:
-                raise ToolError("registry", server, "discovery", f"server {server!r} is disabled", retryable=False)
+                raise ToolError(
+                    "registry",
+                    server,
+                    "discovery",
+                    f"server {server!r} is disabled",
+                    retryable=False,
+                )
             bridge = build_bridge(config)
             self._bridges[server] = bridge
             return bridge
@@ -130,7 +138,11 @@ class PlatformRuntime:
         """Start eager servers; optional servers stay lazy unless eager=True."""
         result = await self.lifecycle.start(self.configs, eager=self.default_eager)
         self._started = True
-        self._audit("lifecycle.start", swapped=bool(result.get("swapped", True)), tools=len(result.get("tools") or []))
+        self._audit(
+            "lifecycle.start",
+            swapped=bool(result.get("swapped", True)),
+            tools=len(result.get("tools") or []),
+        )
         return result
 
     async def call(
@@ -200,7 +212,9 @@ class PlatformRuntime:
         probe = MultiBridge(new_configs)
         self.registry.bridge = probe
         try:
-            result = await self.lifecycle.reload(new_configs, eager=self.policy.eager if eager is None else eager)
+            result = await self.lifecycle.reload(
+                new_configs, eager=self.policy.eager if eager is None else eager
+            )
         except Exception:
             self.registry.bridge = old_bridge
             raise

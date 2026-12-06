@@ -114,7 +114,9 @@ class PolicyEngine:
         name = getattr(tool, "qualified_name", None) or getattr(tool, "name", "")
         return self.check(
             name,
-            dangerous=bool(getattr(tool, "destructive", getattr(tool, "is_dangerous", lambda: False)())),
+            dangerous=bool(
+                getattr(tool, "destructive", getattr(tool, "is_dangerous", lambda: False)())
+            ),
             estimated_tokens=estimate_input_tokens(getattr(tool, "arguments", {}) or {}),
         )
 
@@ -189,9 +191,13 @@ class BudgetGovernor:
         if override:
             self._overrides += 1
         if self.elapsed_s + estimated_duration_s > self.limits.max_duration_s:
-            return BudgetDecision(False, False, "duration limit would be exceeded", self.remaining())
+            return BudgetDecision(
+                False, False, "duration limit would be exceeded", self.remaining()
+            )
         if self.tool_calls + 1 > self.limits.max_tool_calls:
-            return BudgetDecision(False, False, "tool-call limit would be exceeded", self.remaining())
+            return BudgetDecision(
+                False, False, "tool-call limit would be exceeded", self.remaining()
+            )
         if self.tokens + estimated_tokens > self.limits.max_tokens:
             return BudgetDecision(False, False, "token limit would be exceeded", self.remaining())
         if self.spend_usd + estimated_cost > self.limits.max_spend_usd:

@@ -39,7 +39,9 @@ class StdioBridge(ToolBridge):
     @classmethod
     def from_config(cls, config: MCPServerConfig) -> "StdioBridge":
         if not config.command:
-            raise ToolError(config.name, "", ErrorPhase.CONNECT, "server has no command", retryable=False)
+            raise ToolError(
+                config.name, "", ErrorPhase.CONNECT, "server has no command", retryable=False
+            )
         return cls(
             command=config.command,
             args=tuple(config.args or ()),
@@ -79,25 +81,35 @@ class StdioBridge(ToolBridge):
                 # Keep stderr bounded and available for diagnostics.  Do not
                 # send it back into the tool result.
                 if len(getattr(self, "_stderr_text", "")) < 65536:
-                    self._stderr_text = (getattr(self, "_stderr_text", "") + line.decode("utf-8", "replace"))[-65536:]
+                    self._stderr_text = (
+                        getattr(self, "_stderr_text", "") + line.decode("utf-8", "replace")
+                    )[-65536:]
         except Exception:  # noqa: BLE001 - stderr reader is best-effort
             pass
 
     async def _ensure_started(self) -> None:
         if self._proc is None or self._proc.returncode is not None:
             await self.start()
-            await self._request("initialize", {
-                "protocolVersion": "2024-11-05",
-                "capabilities": {},
-                "clientInfo": {"name": "moon-ai", "version": "1.0.0"},
-            }, timeout_s=self.timeout_s)
-            await self._send({"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}})
+            await self._request(
+                "initialize",
+                {
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {},
+                    "clientInfo": {"name": "moon-ai", "version": "1.0.0"},
+                },
+                timeout_s=self.timeout_s,
+            )
+            await self._send(
+                {"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}
+            )
 
     async def _send(self, payload: dict[str, Any]) -> None:
         assert self._proc and self._proc.stdin
         data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         if self.framing == "content-length":
-            self._proc.stdin.write(b"Content-Length: " + str(len(data)).encode() + b"\r\n\r\n" + data)
+            self._proc.stdin.write(
+                b"Content-Length: " + str(len(data)).encode() + b"\r\n\r\n" + data
+            )
         else:
             self._proc.stdin.write(data + b"\n")
         await self._proc.stdin.drain()
@@ -126,7 +138,9 @@ class StdioBridge(ToolBridge):
                 return None
         return json.loads(raw.decode("utf-8"))
 
-    async def _request(self, method: str, params: dict[str, Any], *, timeout_s: float | None = None) -> dict[str, Any]:
+    async def _request(
+        self, method: str, params: dict[str, Any], *, timeout_s: float | None = None
+    ) -> dict[str, Any]:
         await self._ensure_started()
         request_id = self._next_id
         self._next_id += 1
@@ -135,10 +149,14 @@ class StdioBridge(ToolBridge):
         while True:
             remaining = deadline - asyncio.get_running_loop().time()
             if remaining <= 0:
-                raise ToolError(self.name, method, ErrorPhase.CALL, "MCP request timed out", retryable=True)
+                raise ToolError(
+                    self.name, method, ErrorPhase.CALL, "MCP request timed out", retryable=True
+                )
             message = await asyncio.wait_for(self._read_message(), timeout=remaining)
             if message is None:
-                raise ToolError(self.name, method, ErrorPhase.CONNECT, "MCP process exited", retryable=False)
+                raise ToolError(
+                    self.name, method, ErrorPhase.CONNECT, "MCP process exited", retryable=False
+                )
             if message.get("id") != request_id:
                 # Notifications / unrelated responses are ignored.
                 continue
@@ -146,7 +164,9 @@ class StdioBridge(ToolBridge):
                 error = message["error"] or {}
                 message_text = str(error.get("message") or error)
                 retryable = error.get("code") in {-32000, -32001, -32002}
-                raise ToolError(self.name, method, ErrorPhase.CALL, message_text, retryable=retryable)
+                raise ToolError(
+                    self.name, method, ErrorPhase.CALL, message_text, retryable=retryable
+                )
             return message.get("result") or {}
 
     async def list_tools(self, server: str) -> list[dict[str, Any]]:
@@ -154,8 +174,12 @@ class StdioBridge(ToolBridge):
         tools = result.get("tools") or []
         return [dict(tool) for tool in tools if isinstance(tool, dict)]
 
-    async def call_tool(self, server: str, tool: str, arguments: dict[str, Any], *, timeout_s: float) -> Any:
-        result = await self._request("tools/call", {"name": tool, "arguments": arguments}, timeout_s=timeout_s)
+    async def call_tool(
+        self, server: str, tool: str, arguments: dict[str, Any], *, timeout_s: float
+    ) -> Any:
+        result = await self._request(
+            "tools/call", {"name": tool, "arguments": arguments}, timeout_s=timeout_s
+        )
         return result
 
     async def reset(self, server: str) -> None:
@@ -193,25 +217,44 @@ class HTTPBridge(ToolBridge):
         import urllib.request
 
         self._next_id += 1
-        payload = json.dumps({"jsonrpc": "2.0", "id": self._next_id, "method": method, "params": params}).encode()
-        request = urllib.request.Request(self.url, data=payload, method="POST", headers={"Content-Type": "application/json", **self.headers})
+        payload = json.dumps(
+            {"jsonrpc": "2.0", "id": self._next_id, "method": method, "params": params}
+        ).encode()
+        request = urllib.request.Request(
+            self.url,
+            data=payload,
+            method="POST",
+            headers={"Content-Type": "application/json", **self.headers},
+        )
         try:
             with urllib.request.urlopen(request, timeout=self.timeout_s) as response:
                 body = json.loads(response.read().decode())
         except urllib.error.HTTPError as exc:
-            raise ToolError(self.url, method, ErrorPhase.CALL, f"HTTP {exc.code}", retryable=False) from exc
+            raise ToolError(
+                self.url, method, ErrorPhase.CALL, f"HTTP {exc.code}", retryable=False
+            ) from exc
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            raise ToolError(self.url, method, ErrorPhase.CONNECT, "transport failure", retryable=True, cause=exc) from exc
+            raise ToolError(
+                self.url, method, ErrorPhase.CONNECT, "transport failure", retryable=True, cause=exc
+            ) from exc
         if body.get("error"):
             error = body["error"] or {}
-            raise ToolError(self.url, method, ErrorPhase.CALL, str(error.get("message") or error), retryable=False)
+            raise ToolError(
+                self.url,
+                method,
+                ErrorPhase.CALL,
+                str(error.get("message") or error),
+                retryable=False,
+            )
         return body.get("result") or {}
 
     async def list_tools(self, server: str) -> list[dict[str, Any]]:
         result = await self._post("tools/list", {})
         return [dict(tool) for tool in (result.get("tools") or []) if isinstance(tool, dict)]
 
-    async def call_tool(self, server: str, tool: str, arguments: dict[str, Any], *, timeout_s: float) -> Any:
+    async def call_tool(
+        self, server: str, tool: str, arguments: dict[str, Any], *, timeout_s: float
+    ) -> Any:
         return await self._post("tools/call", {"name": tool, "arguments": arguments})
 
     async def reset(self, server: str) -> None:
@@ -224,7 +267,9 @@ class HTTPBridge(ToolBridge):
 def build_bridge(config: MCPServerConfig) -> ToolBridge:
     if str(config.transport).lower() in {"http", "streamable-http", "https"}:
         if not config.url:
-            raise ToolError(config.name, "", ErrorPhase.CONNECT, "HTTP server has no URL", retryable=False)
+            raise ToolError(
+                config.name, "", ErrorPhase.CONNECT, "HTTP server has no URL", retryable=False
+            )
         return HTTPBridge(url=config.url)
     return StdioBridge.from_config(config)
 

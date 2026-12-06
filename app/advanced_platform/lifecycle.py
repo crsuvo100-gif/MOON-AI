@@ -26,13 +26,17 @@ def _expand(value: str, env: Mapping[str, str]) -> str:
     return _ENV_REF.sub(repl, value)
 
 
-def normalize_connections(connections: Mapping[str, MCPServerConfig] | list[MCPServerConfig]) -> dict[str, MCPServerConfig]:
+def normalize_connections(
+    connections: Mapping[str, MCPServerConfig] | list[MCPServerConfig],
+) -> dict[str, MCPServerConfig]:
     if isinstance(connections, Mapping):
         return {str(name): config for name, config in connections.items()}
     return {server.name: server for server in connections}
 
 
-def load_connections(path: str | Path, *, environ: Mapping[str, str] | None = None) -> dict[str, MCPServerConfig]:
+def load_connections(
+    path: str | Path, *, environ: Mapping[str, str] | None = None
+) -> dict[str, MCPServerConfig]:
     """Load a small JSON config file.
 
     Example::
