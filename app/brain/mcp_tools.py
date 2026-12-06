@@ -61,7 +61,7 @@ def _content_text(data: Any) -> str:
         content = data.get("content")
         if isinstance(content, list):
             parts = [
-                str(block["text"])
+                block["text"]
                 for block in content
                 if isinstance(block, dict) and isinstance(block.get("text"), str)
             ]
