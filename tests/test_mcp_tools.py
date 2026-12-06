@@ -12,6 +12,12 @@ from app.connector.gateway import ConnectionGateway, ConnectionRecord
 from app.tools.registry import ToolRegistry
 
 
+def _tool(registry: ToolRegistry, name: str) -> MCPTool:
+    tool = registry.get(name)
+    assert isinstance(tool, MCPTool), f"expected MCP tool {name!r}, got {tool!r}"
+    return tool
+
+
 class FakeBridge:
     def __init__(self, tools_by_connection: dict[str, list[dict]]):
         self._tools = tools_by_connection
@@ -79,9 +85,9 @@ def test_register_names_and_dangerous_flags():
     )
 
     assert set(registered) == {"mcp_alpha_same", "mcp_beta_same", "github_pull_plugin"}
-    assert registry.get("mcp_alpha_same").is_dangerous() is False
-    assert registry.get("github_pull_plugin").is_dangerous() is True
-    assert registry.get("mcp_beta_same").is_dangerous() is False
+    assert _tool(registry, "mcp_alpha_same").is_dangerous() is False
+    assert _tool(registry, "github_pull_plugin").is_dangerous() is True
+    assert _tool(registry, "mcp_beta_same").is_dangerous() is False
 
 
 def test_register_avoids_builtin_name_collision():
@@ -200,9 +206,9 @@ def test_builtin_github_connection_registers_three_tools(tmp_path):
 
     names = asyncio.run(scenario())
     assert set(names) == {"github_search_repos", "github_list_repo_tools", "github_pull_plugin"}
-    assert registry.get("github_pull_plugin").is_dangerous() is True
-    assert registry.get("github_search_repos").is_dangerous() is False
-    assert registry.get("github_search_repos").spec()["parameters"]["required"] == ["q"]
+    assert _tool(registry, "github_pull_plugin").is_dangerous() is True
+    assert _tool(registry, "github_search_repos").is_dangerous() is False
+    assert _tool(registry, "github_search_repos").spec()["parameters"]["required"] == ["q"]
 
 
 def test_duplicate_remote_names_are_qualified():
