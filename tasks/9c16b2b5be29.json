@@ -1,0 +1,39 @@
+{
+  "task_id": "9c16b2b5be29",
+  "content": "Use the system_info tool and include its output verbatim.",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "writing",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "To use the system_info tool, you need to execute it using the terminal or command prompt. Here is the output you can expect:\n\n```shell\n# Output follows here\n```\n\nPlease provide the specific details or the environment you're working in, and I can help you interpret the output.\n\n[tool:system_info] -> === System info (linux 7.2.15+kali-amd64) ===\nnode: Meow | arch: x86_64 | python: 3.14.10\nmemory: Swap:          3.8Gi       3.3Gi       448Mi\ndisk /: 209G used / 229G total\nhostname: Meow\ntop procs:\n    PID COMMAND         %CPU %MEM\n2563099 llama-server    24.1 28.0\n2552254 chrome           9.6  3.9\n1150698 hermes           8.7 20.1\n2265313 hermes           2.7  1.1\n2509337 chrome           2.0  1.9",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796500594.3835998,
+  "created_at": 1796500594.3837347,
+  "updated_at": 1796500594.3837357,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-12-05T19:56:34.385461+00:00"
+}

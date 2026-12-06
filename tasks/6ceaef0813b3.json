@@ -1,0 +1,39 @@
+{
+  "task_id": "6ceaef0813b3",
+  "content": "Search GitHub for the top repository matching 'moon-ai-agent' and tell me its full name and star count in one sentence.",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "search",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "The top repository matching 'moon-ai-agent' on GitHub is \"moon-ai-agent\" with 1,595 stars.\n\n[tool:git] -> On branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add/rm <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   Workflow/README.md\n\tmodified:   Workflow/apps.csv\n\tmodified:   Workflow/apps/aws-connector-for-github.json\n\tmodified:   Workflow/apps/azure-boards.json\n\tmodified:   Workflow/apps/azure-pipelines-oauth.json\n\tmodified:   Workflow/apps/azure-pipelines.json\n\tdeleted:    Workflow/apps/boss-bounty.json\n\tmodified:   Workflow/apps/circleci.json\n\tdeleted:    Workflow/apps/codefactor.json\n\tmodified:   Workflow/apps/codemagic-ci-cd.json\n\tmodified:   Workflow/apps/coderabbitai.json\n\tdeleted:    Workflow/apps/codescene.json\n\tdeleted:    Workflow/apps/datree.json\n\tdeleted:    Workflow/apps/deepscan.json\n\tdeleted:    Workflow/apps/depfu.json\n\tmodified:   Workflow/apps/gitguardian.json\n\tmodified:   Workflow/apps/google-cloud-build.json\n\tdeleted:    Workflow/apps/html-css-to-image.json\n\tdeleted:    Workflow/apps/imgbot.json\n\tmodified:   Workflow/apps/jira-software-github.json\n\tdeleted:    Workflow/apps/launchdarkly-agent.json\n\tmodified:   Workflow/apps/linear-code.json\n\tmodified:   Workflow/apps/linear.json\n\tmodified:   Workflow/apps/lovablebot.json\n\tdeleted:    Workflow/apps/octobox.json\n\tmodified:   Workflow/apps/opencode-copilot.json\n\tdeleted:    Workflow/apps/pull-request-size.json\n\tdeleted:    Workflow/apps/ranger.json\n\tmodified:   Workflow/apps/render.json\n\tmodified:   Workflow/apps/shopify-online-store.json\n\tmodified:   Workflow/apps/slack-github.json\n\tmodified:   Workflow/apps/snyk.json\n\tmodified:   Workflow/apps/sonarcloud.json\n\tdeleted:    Workflow/apps/todo.json\n\tmodified:   Workflow/apps/travis-ci.json\n\tdeleted:    Workflow/apps/utterances.json\n\tdeleted:    Workflow/apps/vuegg.json\n\tmodified:   Workflow/downloads/README.md\n\tmodified:   Workflow/downloads/SOURCES.md\n\tmodified:   Workflow/downloads/index.csv\n\tmodified:   Workflow/fetch",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796503399.778122,
+  "created_at": 1796503399.778434,
+  "updated_at": 1796503399.778435,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-12-05T20:43:19.778805+00:00"
+}

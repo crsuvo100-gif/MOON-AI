@@ -18,6 +18,7 @@ project-excludes = [
     "**/.moon_workflow_logs/**",
     "**/moon_ai_agent.egg-info/**",
     "**/moon/libnode/**",
+    "**/Workflow/downloads/**",
 ]
 
 search-path = ["."]
