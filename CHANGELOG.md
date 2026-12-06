@@ -59,6 +59,18 @@ and this project claims adherence to [Semantic Versioning](https://semver.org/).
 - `INFRASTRUCTURE_COST_REPORT.md` — zero-cost-first report (all free tiers;
   no paid resources approved).
 
+### Fixed
+- `tools/governance/scope_check.py` — allowlist/approvals/audit/catalog now
+  resolve as CLI flag → `runtime.json` → bundled default, so the gate works
+  with custom logs and allowlists; `--json` emits a single compact line
+  instead of a pretty-printed block. Fail-closed behaviour preserved.
+- `tools/audit.py` — removed an unused `tempfile` import that failed the lint
+  gate; ruff check is clean across `app/`, `tools/`, `tests/`.
+- `tests/test_scope_check.py` — regression tests for runtime path resolution,
+  CLI-over-runtime precedence, and compact `--json` output.
+- `app/advanced_platform/` — ruff-format clean (re-wrapping only; no behaviour
+  change, suite still 1122 passed).
+
 ### Changed
 - `scripts/install.sh` now works from any working directory (repo-root
   resolution fix); `moon` and `moon-terminal` are symlinked into `~/.local/bin`.
