@@ -25,12 +25,11 @@ import json
 import time
 import uuid
 from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Awaitable, Callable, Iterable, Mapping, Protocol
+from typing import Any, Callable, Iterable, Mapping, Protocol
 
 from .errors import ErrorPhase, ToolConflictError, ToolError
 from .observability import Span, Tracer
-from .policy import ApprovalManager, BudgetGovernor, PolicyDecision, PolicyEngine, RateLimiter, ToolPolicy
+from .policy import ApprovalManager, BudgetGovernor, PolicyEngine, RateLimiter, ToolPolicy
 from .redaction import redact_text
 from .schemas import SchemaValidationError, validate_tool_arguments, validate_tool_output
 
@@ -222,7 +221,9 @@ class MockBridge:
                 if (server, tool) in self.fail:
                     # Failure injection without a handler still completes
                     # successfully once the transient errors run out.
-                    handler = lambda args: {"echo": args}
+
+                    def handler(args: dict[str, Any]) -> dict[str, Any]:
+                        return {"echo": args}
                 else:
                     raise ToolError(server, tool, ErrorPhase.CALL, f"unknown tool {tool!r}", retryable=False)
             if inspect.iscoroutinefunction(handler):
@@ -669,7 +670,6 @@ class ToolRegistry:
             },
         )
         self._trace_spans.append(span)
-        start = time.perf_counter()
         attempts = 0
         try:
             await limiter.acquire()

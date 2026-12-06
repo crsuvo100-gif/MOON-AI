@@ -52,8 +52,10 @@ __version__ = "1.0.0"
 
 __all__ = [
     "ApprovalManager",
+    "ApprovalRequired",
     "ApprovalRequest",
     "AuditLog",
+    "ClarificationRequired",
     "BudgetDecision",
     "BudgetExceeded",
     "BudgetGovernor",
@@ -63,6 +65,7 @@ __all__ = [
     "Metrics",
     "MCPServerConfig",
     "MultiBridge",
+    "MockBridge",
     "PolicyDecision",
     "PolicyEngine",
     "PlatformRuntime",

@@ -5,7 +5,6 @@ from __future__ import annotations
 import asyncio
 import fnmatch
 import json
-import re
 import time
 import uuid
 from dataclasses import dataclass, field
