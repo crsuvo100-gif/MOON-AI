@@ -183,7 +183,7 @@ def test_builtin_github_connection_registers_three_tools(tmp_path):
         url="stdio",
         transport="stdio",
         command=sys.executable,
-        args=(str(root / "app" / "mcp" / "github_mcp.py"),),
+        args=(str(root / "app" / "mcp_servers" / "github_mcp.py"),),
         cwd=str(root),
         enabled=True,
     )
