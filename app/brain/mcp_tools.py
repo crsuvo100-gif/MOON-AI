@@ -6,7 +6,7 @@ each remote tool is wrapped in an :class:`MCPTool` and registered in the normal
 :class:`app.tools.registry.ToolRegistry`. The model then sees and calls it like
 any other function.
 
-The built-in GitHub server (``app/mcp/github_mcp.py``) is bootstrapped in-memory
+The built-in GitHub server (``app/mcp_servers/github_mcp.py``) is bootstrapped in-memory
 when no ``github`` MCP connection exists. It is a local subprocess, not a
 Marketplace app: nothing is installed into a GitHub account, and no external
 credential is used beyond ``GITHUB_TOKEN`` (optional, already in the process
@@ -35,7 +35,7 @@ from app.tools.base import BaseTool
 logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-GITHUB_MCP_SERVER = REPO_ROOT / "app" / "mcp" / "github_mcp.py"
+GITHUB_MCP_SERVER = REPO_ROOT / "app" / "mcp_servers" / "github_mcp.py"
 
 
 def _repo_origin() -> str:
@@ -61,9 +61,9 @@ def _content_text(data: Any) -> str:
         content = data.get("content")
         if isinstance(content, list):
             parts = [
-                block.get("text")
+                block["text"]
                 for block in content
-                if isinstance(block, dict) and block.get("text")
+                if isinstance(block, dict) and isinstance(block.get("text"), str)
             ]
             if parts:
                 return "\n".join(parts)

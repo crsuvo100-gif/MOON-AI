@@ -592,7 +592,7 @@ class Orchestrator:
             logger.warning("Plugin loading skipped: %s", exc)
 
         # MCP connections become normal tools (github_search_repos, ...). The
-        # built-in GitHub server is auto-started from app/mcp/github_mcp.py; a
+        # built-in GitHub server is auto-started from app/mcp_servers/github_mcp.py; a
         # missing or broken server is skipped, never fatal.
         from app.connector.gateway import get_shared_connection_gateway
 

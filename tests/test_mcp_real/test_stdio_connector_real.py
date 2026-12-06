@@ -64,3 +64,13 @@ async def test_stdio_connector_real():
                 pass
 
     await asyncio.wait_for(run_connector(), timeout=30.0)
+
+
+def test_mcp_sdk_is_not_shadowed_by_local_app_package():
+    """Regression guard: `app` on sys.path must not shadow the MCP SDK."""
+    import mcp
+    from mcp.client.stdio import StdioServerParameters  # noqa: F401
+
+    assert "site-packages" in mcp.__file__ or "dist-packages" in mcp.__file__, (
+        f"local app/mcp package shadows the MCP SDK: {mcp.__file__}"
+    )
