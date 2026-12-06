@@ -85,7 +85,9 @@ def _find_approval(approvals: dict[str, Any], approval_id: str) -> dict[str, Any
     return None
 
 
-def _recent_action_count(path: Path, tool_id: str, action: str, now: datetime) -> tuple[int, list[str]]:
+def _recent_action_count(
+    path: Path, tool_id: str, action: str, now: datetime
+) -> tuple[int, list[str]]:
     ok, errors = audit.verify(path)
     if not ok:
         return 0, errors
@@ -234,26 +236,75 @@ def _load_json(path: Path, default: dict[str, Any]) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Evaluate a proposed tool action against the allowlist.")
+    parser = argparse.ArgumentParser(
+        description="Evaluate a proposed tool action against the allowlist."
+    )
     parser.add_argument("--tool", required=True, help="catalogue tool id, e.g. 1")
     parser.add_argument("--action", required=True, help="allowlisted action, e.g. query")
     parser.add_argument("--target", required=True, help="target host, CIDR or wildcard domain")
     parser.add_argument("--session", help="session id from the allowlist")
     parser.add_argument("--approval", help="approved request id from tools/config/approvals.json")
-    parser.add_argument("--allowlist", default=str(REPO / "tools" / "config" / "allowlist.json"))
-    parser.add_argument("--approvals", default=str(REPO / "tools" / "config" / "approvals.json"))
-    parser.add_argument("--audit", default=str(REPO / "audit" / "audit.log.jsonl"))
-    parser.add_argument("--catalog", default=str(CATALOG_DIR))
-    parser.add_argument("--runtime", default=str(DEFAULT_RUNTIME))
-    parser.add_argument("--json", action="store_true", help="print only the JSON decision")
+    parser.add_argument(
+        "--allowlist",
+        default=None,
+        help="allowlist JSON (default: runtime config, then tools/config/allowlist.json)",
+    )
+    parser.add_argument(
+        "--approvals",
+        default=None,
+        help="approvals JSON (default: runtime config, then tools/config/approvals.json)",
+    )
+    parser.add_argument(
+        "--audit",
+        default=None,
+        help="audit log JSONL (default: runtime config, then audit/audit.log.jsonl)",
+    )
+    parser.add_argument(
+        "--catalog",
+        default=None,
+        help="catalog directory (default: runtime config, then tools/catalog)",
+    )
+    parser.add_argument(
+        "--runtime", default=str(DEFAULT_RUNTIME), help="runtime JSON supplying the default paths"
+    )
+    parser.add_argument("--json", action="store_true", help="print a compact JSON decision")
     args = parser.parse_args(argv)
 
     runtime = _load_json(Path(args.runtime), {})
-    allowlist = _load_json(Path(args.allowlist), {})
-    approvals = _load_json(Path(args.approvals), {"approvals": []})
+
+    def _resolve(cli_value: str | None, runtime_key: str, fallback: Path) -> str:
+        if cli_value:
+            return cli_value
+        configured = runtime.get(runtime_key)
+        if configured:
+            candidate = Path(str(configured))
+            return str(candidate if candidate.is_absolute() else REPO / candidate)
+        return str(fallback)
+
+    allowlist_path = _resolve(
+        args.allowlist, "allowlist", REPO / "tools" / "config" / "allowlist.json"
+    )
+    approvals_path = _resolve(
+        args.approvals, "approvals", REPO / "tools" / "config" / "approvals.json"
+    )
+    audit_path = _resolve(args.audit, "audit_log", REPO / "audit" / "audit.log.jsonl")
+    catalog_root = _resolve(args.catalog, "catalog_root", CATALOG_DIR)
+
+    allowlist = _load_json(Path(allowlist_path), {})
+    approvals = _load_json(Path(approvals_path), {"approvals": []})
     if not allowlist:
-        print(json.dumps({"decision": "deny", "reasons": ["allowlist_unavailable"], "tool_id": args.tool,
-                         "action": args.action, "target": args.target}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "decision": "deny",
+                    "reasons": ["allowlist_unavailable"],
+                    "tool_id": args.tool,
+                    "action": args.action,
+                    "target": args.target,
+                },
+                indent=2,
+            )
+        )
         return 3
 
     decision = decide(
@@ -262,8 +313,8 @@ def main(argv: list[str] | None = None) -> int:
         args.target,
         allowlist=allowlist,
         approvals=approvals,
-        catalog_root=args.catalog,
-        audit_path=args.audit,
+        catalog_root=catalog_root,
+        audit_path=audit_path,
         session_id=args.session,
         approval_id=args.approval,
     )
@@ -273,11 +324,22 @@ def main(argv: list[str] | None = None) -> int:
             {
                 "actor": os.environ.get("USER", "unknown"),
                 "policy": allowlist.get("policy_ref"),
-                **{key: decision[key] for key in
-                   ("decision", "reasons", "tool_id", "action", "target", "session_id",
-                    "approval_id", "catalogue_id", "checked_utc")},
+                **{
+                    key: decision[key]
+                    for key in (
+                        "decision",
+                        "reasons",
+                        "tool_id",
+                        "action",
+                        "target",
+                        "session_id",
+                        "approval_id",
+                        "catalogue_id",
+                        "checked_utc",
+                    )
+                },
             },
-            args.audit,
+            audit_path,
         )
         decision["audit_hash"] = stored["hash"]
         decision["audit_seq"] = stored["seq"]
@@ -295,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
             "matched_entry": None,
         }
 
-    print(json.dumps(decision, indent=2, ensure_ascii=False))
+    print(json.dumps(decision, indent=None if args.json else 2, ensure_ascii=False))
     code = {"allow": 0, "needs_approval": 2, "deny": 3}.get(str(decision["decision"]), 3)
     return code
 
