@@ -1,0 +1,65 @@
+{
+  "slug": "ranger",
+  "name": "Ranger",
+  "type": "Integration",
+  "owner_login": "reporanger",
+  "categories": "Utilities;Open Source management",
+  "tagline": "A sidekick for repository maintainers",
+  "installation_count": 854,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/ranger",
+  "docs_url": "https://reporanger.com/docs",
+  "pricing_url": "",
+  "repository_url": "https://github.com/reporanger/ranger",
+  "description": "<blockquote> <p>Repo maintenance is hard — you could use a hand</p> </blockquote> <p><strong>Ranger</strong> is a sidekick for repo maintainers. It reduces the burden of repository maintenance by automating common tasks, like:</p> <ul> <li><strong>Auto-merging</strong> pull requests when all the status checks pass</li> <li><strong>Auto-closing</strong> issues when a specific label is applied after a preconfigured amount of time</li> <li>Creating frequent comments in a standardized manner</li> <li>Auto-deleting branches after pull requests have been merged</li> <li>and more!</li> </ul>",
+  "sources": "recently-added",
+  "raw": {
+    "bgColor": "ffffff",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Utilities",
+        "slug": "utilities"
+      },
+      {
+        "name": "Open Source management",
+        "slug": "open-source-management"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://reporanger.com/docs",
+    "euTrader": "No - Does not classify as a trader in the European Union",
+    "extendedDescription": "<p>Ranger provides maintainers a set of fire-and-forget tools to automate common actions, while making them friendly and consistent.</p>\n<p>Simply apply labels to close issues, merge pull requests, or create typical comments automatically. All configurable through a simple YAML file.</p>\n<p>Applying the specific labels will prompt Ranger to automatically merge your pull request after <em>all</em> the status checks have passed, so you don't have to keep checking on it.</p>\n<p>Ranger will also notify users so you don't have to, for example when explaining why an <code>invalid</code> issue is being closed.</p>\n<p>It works out of the box. However, you can configure Ranger so that each label has a different custom action and comment message, simply by adding a <code>.github/ranger.yml</code> file with your config.</p>\n<p>For more details on how to configure Ranger, or for more ideas on how to use it, check out <a href=\"https://reporanger.com/docs\">the docs</a>!</p>\n<p>Built with <a href=\"https://probot.github.io\">Probot</a> 🤖</p>",
+    "fullDescription": "<blockquote>\n<p>Repo maintenance is hard — you could use a hand</p>\n</blockquote>\n<p><strong>Ranger</strong> is a sidekick for repo maintainers. It reduces the burden of repository maintenance by automating common tasks, like:</p>\n<ul>\n<li><strong>Auto-merging</strong> pull requests when all the status checks pass</li>\n<li><strong>Auto-closing</strong> issues when a specific label is applied after a preconfigured amount of time</li>\n<li>Creating frequent comments in a standardized manner</li>\n<li>Auto-deleting branches after pull requests have been merged</li>\n<li>and more!</li>\n</ul>",
+    "id": 3063,
+    "installationCount": 854,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/3063?s=400&v=4",
+    "llmsInUse": null,
+    "name": "Ranger",
+    "ownerImage": "https://avatars.githubusercontent.com/u/52087075?s=48&v=4",
+    "ownerLogin": "reporanger",
+    "ownerSafeProfileName": "Repo Ranger",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://reporanger.com/privacy",
+    "publisher2faRequired": "No - Publisher organization does not require 2FA",
+    "repositoryVisibility": "public",
+    "repositoryUrl": "https://github.com/reporanger/ranger",
+    "shortDescription": "A sidekick for repository maintainers",
+    "slug": "ranger",
+    "statusUrl": null,
+    "supportEmail": null,
+    "supportUrl": "https://reporanger.com/feedback",
+    "thirdPartyServices": "Heroku, Netlify",
+    "tosUrl": "https://reporanger.com/terms",
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "reporanger.com"
+    ]
+  }
+}

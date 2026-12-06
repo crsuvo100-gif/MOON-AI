@@ -1,0 +1,63 @@
+{
+  "slug": "boss-bounty",
+  "name": "boss-bounty",
+  "type": "Integration",
+  "owner_login": "kistek",
+  "categories": "Utilities;Open Source management",
+  "tagline": "GitHub, now with bounties; create/earn bounties via issue comments",
+  "installation_count": 1033,
+  "verified_owner": false,
+  "listing_url": "https://github.com/marketplace/boss-bounty",
+  "docs_url": "https://www.boss.dev/doc/",
+  "pricing_url": "",
+  "repository_url": "",
+  "description": "<p>GitHub, now with bounties. Create and/or earn bounties for open source development simply by creating a boss account and then using GitHub in the way you already do.</p> <p>Attach bounties to GitHub issues without leaving the GitHub issue. Money is transferred automatically when the issue is closed by a commit or PR, by default.</p> <p>This app integrates <a href=\"https://www.boss.dev\">https://www.boss.dev</a> with your github issues.</p>",
+  "sources": "recently-added",
+  "raw": {
+    "bgColor": "ffffff",
+    "businessId": null,
+    "categories": [
+      {
+        "name": "Utilities",
+        "slug": "utilities"
+      },
+      {
+        "name": "Open Source management",
+        "slug": "open-source-management"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://www.boss.dev/doc/",
+    "euTrader": null,
+    "extendedDescription": "<p>Watch the introduction on youtube: <a href=\"https://www.youtube.com/watch?v=TJNOlpTPLsw\">https://www.youtube.com/watch?v=TJNOlpTPLsw</a></p>\n<p>Boss bounties were designed with maintainer UX and ease of use as top priorities:</p>\n<ul>\n<li>Users don’t have to leave your github issue in order to interact with bounties (except at least one visit to <a href=\"https://www.boss.dev\">https://www.boss.dev</a> to setup the account).</li>\n<li>The up-to-date bounty status is displayed inside the github issue so every user who visits the issue will see it, subtext being: they can contribute too.</li>\n<li>Maintainers and contributors can ask for a certain amount of money in order to close the issue and users can pool their money until it’s reached.</li>\n<li>And by default, when the issue is closed by a commit or PR, all the bounties are automatically paid.</li>\n<li>When you earn boss bounties, they are automatically transferred to your bank account.</li>\n<li>Create bounties in any of 33 international currencies. Currency conversion is automatically.</li>\n<li>Earn bounties from any of 23 countries</li>\n</ul>",
+    "fullDescription": "<p>GitHub, now with bounties. Create and/or earn bounties for open source development simply by creating a boss account and then using GitHub in the way you already do.</p>\n<p>Attach bounties to GitHub issues without leaving the GitHub issue. Money is transferred automatically when the issue is closed by a commit or PR, by default.</p>\n<p>This app integrates <a href=\"https://www.boss.dev\">https://www.boss.dev</a> with your github issues.</p>",
+    "id": 4602,
+    "installationCount": 1033,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": false,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/4602?s=400&v=4",
+    "llmsInUse": null,
+    "name": "boss-bounty",
+    "ownerImage": "https://avatars.githubusercontent.com/u/32401116?s=48&v=4",
+    "ownerLogin": "kistek",
+    "ownerSafeProfileName": "Kistek LLC",
+    "ownerType": "Organization",
+    "pricingUrl": null,
+    "privacyPolicyUrl": "https://www.boss.dev/policies#privacy",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": null,
+    "repositoryUrl": null,
+    "shortDescription": "GitHub, now with bounties; create/earn bounties via issue comments",
+    "slug": "boss-bounty",
+    "statusUrl": null,
+    "supportEmail": null,
+    "supportUrl": "https://www.boss.dev/contact",
+    "thirdPartyServices": null,
+    "tosUrl": "https://www.boss.dev/policies#terms-of-use",
+    "traderAddress": null,
+    "transparencyDisclosure": "",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": []
+  }
+}

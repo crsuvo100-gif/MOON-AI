@@ -1,0 +1,66 @@
+{
+  "slug": "codefactor",
+  "name": "CodeFactor",
+  "type": "Integration",
+  "owner_login": "codefactor-io",
+  "categories": "Code quality;Code review",
+  "tagline": "Automated code review for humans and AI",
+  "installation_count": 8939,
+  "verified_owner": true,
+  "listing_url": "https://github.com/marketplace/codefactor",
+  "docs_url": "https://docs.codefactor.io",
+  "pricing_url": "https://www.codefactor.io/pricing",
+  "repository_url": "",
+  "description": "<h3>Ensure that your code meets quality standards</h3> <p>CodeFactor instantly reviews every GitHub Commit or PR. Get actionable feedback within seconds. Customize rules, get refactoring tips and ignore irrelevant issues.</p> <h3>Autofix</h3> <p>Autofix certain reported issues on-demand or automatically.</p> <h3>Integrate into your workflow</h3> <p>See review status and code suggestions within GitHub pull request page. Keep team updated via Slack or MS Teams integration.</p>",
+  "sources": "recently-added",
+  "raw": {
+    "bgColor": "ffffff",
+    "businessId": "ein: 01-0942205",
+    "categories": [
+      {
+        "name": "Code quality",
+        "slug": "code-quality"
+      },
+      {
+        "name": "Code review",
+        "slug": "code-review"
+      }
+    ],
+    "copilotApp": false,
+    "documentationUrl": "https://docs.codefactor.io",
+    "euTrader": "Yes - Classifies as a trader in the European Union",
+    "extendedDescription": "<h3>For developers by developers</h3>\n<p>Integrate in seconds. Toggle inspection for any branch on the fly. Get actionable refactoring tips. We use it ourselves.</p>\n<h3>Identify Hotspots</h3>\n<p>Track entire code base, raise visibility and understand code quality of the whole project. Dig into commits and the most problematic files.</p>\n<h3>Languages</h3>\n<p>C#, C++, C, Rust, Java, CSS, JavaScript, TypeScript, Go, Python, Ruby, Scala, CoffeeScript, Groovy, PHP, Dockerfile, Shell, YAML, HTML, Vue, Swift, Kotlin, PowerShell, Dart, R and Haskell.</p>",
+    "fullDescription": "<h3>Ensure that your code meets quality standards</h3>\n<p>CodeFactor instantly reviews every GitHub Commit or PR. Get actionable feedback within seconds. Customize rules, get refactoring tips and ignore irrelevant issues.</p>\n<h3>Autofix</h3>\n<p>Autofix certain reported issues on-demand or automatically.</p>\n<h3>Integrate into your workflow</h3>\n<p>See review status and code suggestions within GitHub pull request page. Keep team updated via Slack or MS Teams integration.</p>",
+    "id": 704,
+    "installationCount": 8939,
+    "isAiHighRisk": null,
+    "isVerifiedOwner": true,
+    "listableType": "Integration",
+    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/704?s=400&v=4",
+    "llmsInUse": null,
+    "name": "CodeFactor",
+    "ownerImage": "https://avatars.githubusercontent.com/u/11671095?s=48&v=4",
+    "ownerLogin": "codefactor-io",
+    "ownerSafeProfileName": "CodeFactor",
+    "ownerType": "Organization",
+    "pricingUrl": "https://www.codefactor.io/pricing",
+    "privacyPolicyUrl": "https://www.codefactor.io/privacy",
+    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
+    "repositoryVisibility": "private",
+    "repositoryUrl": null,
+    "shortDescription": "Automated code review for humans and AI",
+    "slug": "codefactor",
+    "statusUrl": null,
+    "supportEmail": null,
+    "supportUrl": "https://docs.codefactor.io",
+    "thirdPartyServices": "Microsoft Azure, Google Analytics, Google Drive, SendGrid",
+    "tosUrl": "https://www.codefactor.io/terms",
+    "traderAddress": "66 W Flagler St. 900, Miami, FL 33130",
+    "transparencyDisclosure": "<h2>Security Measures</h2>\n<ul>\n<li>Authentication method is based on OAuth tokens;</li>\n<li>User tokens are encrypted before storing to database. AES with 256 bit key is used. Implementation is based on .NET Framework Class Library;</li>\n<li>Incident response plan is based on Incident Response Consortium playbooks;</li>\n</ul>\n<h2>File systems and communication</h2>\n<p>All access to the CodeFactor website as well as source code retrieval for GitHub and Bitbucket is restricted to HTTPS encrypted connections.</p>\n<p>CodeFactor never collects or stores passwords for external applications like GitHub, Bitbucket, Google, etc. Integration with third-party apps is done via either OAuth or API keys.</p>\n<p>Repository data is stored on CodeFactor's production servers until deleted by the user. This can be done at anytime by deleting an individual repository or by deleting the account that owns a repository. We do not retroactively delete data from our backups, as we may need to restore data if it was removed accidentally.</p>\n<h2>Server location</h2>\n<p>All servers are hosted on Microsoft Azure within the region of United States. Other third-party SaaS: Google Analytics, Google Drive, SendGrid.</p>\n<h2>Employee access</h2>\n<p>No CodeFactor staff will access private source code unless required for support reasons. In cases where staff must access source code in order to perform support, we will get user's explicit consent each time, except when responding to a critical security issue or suspected abuse.</p>\n<p>When working a support issue we do our best to respect user's privacy as much as possible, we only access the minimum files and settings needed to resolve user's issue. Staff does not have direct access to clone your repository.</p>\n<h2>Data Retention and Deletion</h2>\n<p>Data is kept for the time necessary to provide the products or services requested by the customer. When user deletes their account, we will delete their personal data and it will expire from backups; unless we are legally allowed or required to maintain certain personal data, including situations under the applicable laws to reveal personal data upon reasonable request of public authorities.</p>",
+    "type": "marketplace_listing",
+    "verifiedProfileDomains": [
+      "www.codefactor.io",
+      "codefactor.io"
+    ]
+  }
+}

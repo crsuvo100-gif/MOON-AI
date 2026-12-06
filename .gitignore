@@ -95,3 +95,7 @@ agent-edit
 moon_memory_*.db
 # IDE / editor
 .idea/
+
+# Third-party source clones fetched by the workflow research corpus (local only)
+Workflow/downloads/source/
+Workflow/downloads/cache/

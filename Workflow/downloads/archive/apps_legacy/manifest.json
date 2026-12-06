@@ -1,0 +1,20 @@
+{
+  "note": "Retired app listings moved out of apps/ when the 20 current recommended listings were refreshed.",
+  "slugs": [
+    "boss-bounty",
+    "codefactor",
+    "codescene",
+    "datree",
+    "deepscan",
+    "depfu",
+    "html-css-to-image",
+    "imgbot",
+    "launchdarkly-agent",
+    "octobox",
+    "pull-request-size",
+    "ranger",
+    "todo",
+    "utterances",
+    "vuegg"
+  ]
+}
