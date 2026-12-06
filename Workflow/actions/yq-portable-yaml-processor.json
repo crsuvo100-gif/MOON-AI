@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "yq-portable-yaml-processor",
+  "name": "yq - portable yaml processor",
+  "listable_type": "repository_action",
+  "owner": "mikefarah",
+  "description": "create, read, update, delete, merge, validate and do more with yaml",
+  "categories": [
+    "Deployment",
+    "Utilities"
+  ],
+  "stars": 16460,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/mikefarah/yq",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 43225113,
+  "repository_name": "yq",
+  "repository_owner": "mikefarah",
+  "contributors_count": 172,
+  "open_issues_count": 257,
+  "open_pull_requests_count": 96,
+  "latest_release": "v4.54.3",
+  "latest_release_name": "v4.54.3",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/yq-portable-yaml-processor",
+  "fetched_at": "2026-12-05T19:50:46+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

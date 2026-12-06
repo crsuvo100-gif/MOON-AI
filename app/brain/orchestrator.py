@@ -22,6 +22,7 @@ from app.brain.error_recovery import ErrorRecovery
 from app.brain.intent_detector import detect_intent
 from app.brain.lock import SessionLock
 from app.brain.memory_manager import MemoryManager
+from app.brain.mcp_tools import MCPBridge, register_mcp_tools
 from app.brain.output_formatter import OutputFormatter
 from app.brain.planner import Planner
 from app.brain.prompt_manager import PromptManager
@@ -590,6 +591,28 @@ class Orchestrator:
         except Exception as exc:  # noqa: BLE001
             logger.warning("Plugin loading skipped: %s", exc)
 
+        # MCP connections become normal tools (github_search_repos, ...). The
+        # built-in GitHub server is auto-started from app/mcp_servers/github_mcp.py; a
+        # missing or broken server is skipped, never fatal.
+        from app.connector.gateway import get_shared_connection_gateway
+
+        _gateway = get_shared_connection_gateway()
+        self._mcp_bridge = MCPBridge(_gateway)
+        try:
+            mcp_tools = await register_mcp_tools(
+                registry,
+                _gateway,
+                bridge=self._mcp_bridge,
+            )
+            if mcp_tools:
+                logger.info(
+                    "MCP tools registered (%d): %s",
+                    len(mcp_tools),
+                    ", ".join(mcp_tools[:8]),
+                )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("MCP tool registration skipped: %s", exc)
+
         allow_dangerous = self._settings.enable_dangerous_tools
         enabled_names = {t.name for t in registry.all()}
         self._tools = ToolManager(registry, enabled_tools=enabled_names, allow_dangerous=allow_dangerous)
@@ -676,6 +699,15 @@ class Orchestrator:
                 pass
 
     async def teardown(self) -> None:
+        # MCP stdio servers must be closed before the event loop shuts down;
+        # otherwise the SDK's cancel-scope cleanup reports a spurious
+        # "different task" error.
+        bridge = getattr(self, "_mcp_bridge", None)
+        if bridge is not None:
+            try:
+                await bridge.close()
+            except Exception:  # noqa: BLE001
+                logger.debug("MCP bridge shutdown failed", exc_info=True)
         for attr in ("_llm", "_llm_strong"):
             svc = getattr(self, attr, None)
             if svc is not None and hasattr(svc, "teardown"):

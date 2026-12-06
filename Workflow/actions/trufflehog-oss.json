@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "trufflehog-oss",
+  "name": "TruffleHog OSS",
+  "listable_type": "repository_action",
+  "owner": "trufflesecurity",
+  "description": "Find and verify leaked credentials in your source code",
+  "categories": [
+    "Continuous integration",
+    "Security"
+  ],
+  "stars": 29877,
+  "is_verified_owner": true,
+  "repository_url": "https://github.com/trufflesecurity/trufflehog",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 77726177,
+  "repository_name": "trufflehog",
+  "repository_owner": "trufflesecurity",
+  "contributors_count": 226,
+  "open_issues_count": 307,
+  "open_pull_requests_count": 348,
+  "latest_release": "v3.100.1",
+  "latest_release_name": "v3.100.1",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/trufflehog-oss",
+  "fetched_at": "2026-12-05T19:50:43+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

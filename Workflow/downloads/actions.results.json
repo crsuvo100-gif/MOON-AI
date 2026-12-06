@@ -1,0 +1,222 @@
+{
+  "metrics-embed": {
+    "slug": "metrics-embed",
+    "repository_url": "https://github.com/lowlighter/metrics",
+    "latest_release": "v3.34",
+    "cloned_at": "2026-12-05T19:51:59+00:00",
+    "commit": "366f8b9dfe3a59656c67d5dcad9950f59c9bc96d",
+    "branch": "master",
+    "size_bytes": 28572230,
+    "status": "ok",
+    "note": "clone_seconds=10"
+  },
+  "trufflehog-oss": {
+    "slug": "trufflehog-oss",
+    "repository_url": "https://github.com/trufflesecurity/trufflehog",
+    "latest_release": "v3.100.1",
+    "cloned_at": "2026-12-05T19:52:00+00:00",
+    "commit": "f0e85943d890fd2dd7752fa050cad4749bf4a954",
+    "branch": "main",
+    "size_bytes": 30877182,
+    "status": "ok",
+    "note": "clone_seconds=11"
+  },
+  "yq-portable-yaml-processor": {
+    "slug": "yq-portable-yaml-processor",
+    "repository_url": "https://github.com/mikefarah/yq",
+    "latest_release": "v4.54.3",
+    "cloned_at": "2026-12-05T19:52:01+00:00",
+    "commit": "e1e216a366b80f98dc8f905d56b13f2d8aad052d",
+    "branch": "master",
+    "size_bytes": 2404245,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "the-pr-agent": {
+    "slug": "the-pr-agent",
+    "repository_url": "https://github.com/The-PR-Agent/pr-agent",
+    "latest_release": "v0.51.0",
+    "cloned_at": "2026-12-05T19:52:01+00:00",
+    "commit": "c5af43a14fc9830574e37edce3b7a85a31d68555",
+    "branch": "main",
+    "size_bytes": 22462843,
+    "status": "ok",
+    "note": "clone_seconds=12"
+  },
+  "super-linter": {
+    "slug": "super-linter",
+    "repository_url": "https://github.com/super-linter/super-linter",
+    "latest_release": "v9.0.0",
+    "cloned_at": "2026-12-05T19:52:03+00:00",
+    "commit": "2ceff9bf7a7d19b102e71af6206fb0fd879f942e",
+    "branch": "main",
+    "size_bytes": 3242998,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "openai-codex-security": {
+    "slug": "openai-codex-security",
+    "repository_url": "https://github.com/openai/codex-security",
+    "latest_release": "npm-v0.12.1",
+    "cloned_at": "2026-12-05T19:52:19+00:00",
+    "commit": "3a279eaafa3ad7e80815a5c9adf298d6654c0706",
+    "branch": "main",
+    "size_bytes": 35385029,
+    "status": "ok",
+    "note": "clone_seconds=17"
+  },
+  "claude-code-action-official": {
+    "slug": "claude-code-action-official",
+    "repository_url": "https://github.com/anthropics/claude-code-action",
+    "latest_release": "v1",
+    "cloned_at": "2026-12-05T19:52:21+00:00",
+    "commit": "d305b0f28abc435c6c13fb5a49abec683fbfc74f",
+    "branch": "main",
+    "size_bytes": 2474027,
+    "status": "ok",
+    "note": "clone_seconds=2"
+  },
+  "checkout": {
+    "slug": "checkout",
+    "repository_url": "https://github.com/actions/checkout",
+    "latest_release": "v7.0.1",
+    "cloned_at": "2026-12-05T19:52:22+00:00",
+    "commit": "f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a",
+    "branch": "main",
+    "size_bytes": 2624179,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "gosec-security-checker": {
+    "slug": "gosec-security-checker",
+    "repository_url": "https://github.com/securego/gosec",
+    "latest_release": "v2.30.0",
+    "cloned_at": "2026-12-05T19:52:24+00:00",
+    "commit": "f9d10b5c8edb2590a10683c8d1e72520491621aa",
+    "branch": "master",
+    "size_bytes": 2717142,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "opencommit-improve-commits-with-ai": {
+    "slug": "opencommit-improve-commits-with-ai",
+    "repository_url": "https://github.com/di-sukharev/opencommit",
+    "latest_release": "v4.0.0",
+    "cloned_at": "2026-12-05T19:52:27+00:00",
+    "commit": "ed12a9a45c1cc96df074e65c69c8763bf0e43183",
+    "branch": "master",
+    "size_bytes": 8090019,
+    "status": "ok",
+    "note": "clone_seconds=3"
+  },
+  "rebuild-armbian-and-kernel": {
+    "slug": "rebuild-armbian-and-kernel",
+    "repository_url": "https://github.com/ophub/amlogic-s9xxx-armbian",
+    "latest_release": "Armbian_noble_arm64_server_2026.12",
+    "cloned_at": "2026-12-05T19:52:27+00:00",
+    "commit": "410dfb171bda07b0398cf618eb5a655e936c1962",
+    "branch": "main",
+    "size_bytes": 69886075,
+    "status": "ok",
+    "note": "clone_seconds=24"
+  },
+  "github-readme-streak-stats-action": {
+    "slug": "github-readme-streak-stats-action",
+    "repository_url": "https://github.com/DenverCoder1/github-readme-streak-stats",
+    "latest_release": "v1.8.2",
+    "cloned_at": "2026-12-05T19:52:29+00:00",
+    "commit": "74c6ece2c615b8efbbee6f39be302c74749eae45",
+    "branch": "main",
+    "size_bytes": 744934,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "jscpd-copy-paste-detector": {
+    "slug": "jscpd-copy-paste-detector",
+    "repository_url": "https://github.com/kucherenko/jscpd",
+    "latest_release": "v5.4.3",
+    "cloned_at": "2026-12-05T19:52:31+00:00",
+    "commit": "45390947bd3c77ed2c0a9a5863852197505a6821",
+    "branch": "master",
+    "size_bytes": 9896106,
+    "status": "ok",
+    "note": "clone_seconds=3"
+  },
+  "avoid-ai-writing-gate": {
+    "slug": "avoid-ai-writing-gate",
+    "repository_url": "https://github.com/conorbronsdon/avoid-ai-writing",
+    "latest_release": "v3.41.0",
+    "cloned_at": "2026-12-05T19:52:32+00:00",
+    "commit": "76f901c5eb8be037b7c2701c81bd210c5bd33945",
+    "branch": "main",
+    "size_bytes": 12106974,
+    "status": "ok",
+    "note": "clone_seconds=3"
+  },
+  "ssh-remote-commands": {
+    "slug": "ssh-remote-commands",
+    "repository_url": "https://github.com/appleboy/ssh-action",
+    "latest_release": "v1.2.5",
+    "cloned_at": "2026-12-05T19:52:33+00:00",
+    "commit": "c4f70287fc37c43b14b30b407224bbbc8e8c6327",
+    "branch": "master",
+    "size_bytes": 1909482,
+    "status": "ok",
+    "note": "clone_seconds=2"
+  },
+  "generate-snake-game-from-github-contribution-grid": {
+    "slug": "generate-snake-game-from-github-contribution-grid",
+    "repository_url": "https://github.com/Platane/snk",
+    "latest_release": "v3.5.0",
+    "cloned_at": "2026-12-05T19:52:33+00:00",
+    "commit": "a041d6c27ba561a39f5be9c26a784812765e434b",
+    "branch": "main",
+    "size_bytes": 513000,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "gh-release": {
+    "slug": "gh-release",
+    "repository_url": "https://github.com/softprops/action-gh-release",
+    "latest_release": "v3.0.5",
+    "cloned_at": "2026-12-05T19:52:34+00:00",
+    "commit": "5b67e0445579dbbc73123f98adabbb4d44389730",
+    "branch": "master",
+    "size_bytes": 1607963,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "cache": {
+    "slug": "cache",
+    "repository_url": "https://github.com/actions/cache",
+    "latest_release": "v6.1.0",
+    "cloned_at": "2026-12-05T19:52:35+00:00",
+    "commit": "3edfce9056124e459a23f683a21433670d47daca",
+    "branch": "main",
+    "size_bytes": 15083836,
+    "status": "ok",
+    "note": "clone_seconds=1"
+  },
+  "rebuild-armbian": {
+    "slug": "rebuild-armbian",
+    "repository_url": "https://github.com/armbian/build",
+    "latest_release": "v26.11.0-trunk.151",
+    "cloned_at": "2026-12-05T19:53:41+00:00",
+    "commit": "8cd4a9054087dc8dffdf750c20d819a781bd791a",
+    "branch": "main",
+    "size_bytes": 310658422,
+    "status": "ok",
+    "note": "clone_seconds=66"
+  },
+  "prowler-security-scan": {
+    "slug": "prowler-security-scan",
+    "repository_url": "https://github.com/prowler-cloud/prowler",
+    "latest_release": "5.54.0",
+    "cloned_at": "2026-12-05T19:54:51+00:00",
+    "commit": "a38d6d62a563ff88646ccc102f682120ea10e72b",
+    "branch": "master",
+    "size_bytes": 506892325,
+    "status": "ok",
+    "note": "clone_seconds=170"
+  }
+}

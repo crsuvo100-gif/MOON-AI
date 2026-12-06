@@ -1,65 +1,23 @@
 {
+  "list": "recommended",
   "slug": "codemagic-ci-cd",
   "name": "Codemagic CI/CD",
-  "type": "Integration",
-  "owner_login": "NevercodeHQ",
-  "categories": "Mobile CI;Continuous integration",
-  "tagline": "Cloud-based continuous integration and delivery for Android, iOS, Flutter, React Native, Ionic and Unity projects",
-  "installation_count": 266236,
-  "verified_owner": true,
-  "listing_url": "https://github.com/marketplace/codemagic-ci-cd",
-  "docs_url": "https://docs.codemagic.io/",
-  "pricing_url": "",
-  "repository_url": "",
-  "description": "<p>Improve your workflow with continuous integration and delivery for <strong>Android</strong>, <strong>iOS</strong>, <strong>Flutter</strong>, <strong>React Native</strong>, <strong>Ionic</strong> and <strong>Unity</strong> projects. Codemagic is always up to date with the latest developer tools to equip you with everything you need to build high-quality mobile apps. Use the highly customizable <a href=\"https://docs.codemagic.io/getting-started/yaml/\">codemagic.yaml</a> or the intuitive workflow editor for Flutter, and publish to App Store Connect, Google Play or any other service.</p>",
-  "sources": "recommended",
-  "raw": {
-    "bgColor": "ffffff",
-    "businessId": null,
-    "categories": [
-      {
-        "name": "Mobile CI",
-        "slug": "mobile-ci"
-      },
-      {
-        "name": "Continuous integration",
-        "slug": "continuous-integration"
-      }
-    ],
-    "copilotApp": false,
-    "documentationUrl": "https://docs.codemagic.io/",
-    "euTrader": null,
-    "extendedDescription": "<h3>Automated build pipelines</h3>\n<p>Trigger builds on PR merges or every new commit to automate your builds and deployments.</p>\n<h3>Powerful macOS, Linux and Windows machines</h3>\n<p>Choose the right machine type for optimal build performance. Get parallel builds for faster results.</p>\n<h3>Customizable YAML workflows</h3>\n<p>Use any tools and custom scripting to create workflows that suit your needs.</p>\n<h3>Simplified iOS builds</h3>\n<p>Codemagic integrates with Apple Developer Portal and streamlines the building, code signing and publishing of iOS apps thanks to <a href=\"https://github.com/codemagic-ci-cd/cli-tools\">Codemagic CLI tools</a>.</p>\n<h3>Deploy anywhere</h3>\n<p>Publish to App Store Connect, Google Play, Firebase App Distribution or any other service.</p>\n<h3>Pay-as-you-go or fixed-price plans</h3>\n<p>Personal accounts get 500 free macOS build minutes that renew every month. Enable billing if you need extra build time or work as a team. Only pay for what you use with the Pay-as-you-go plan or get fixed annual costs. We offer tailored solutions for Enterprise customers.</p>\n<h3>Technical support and onboarding assistance</h3>\n<p>Our mobile DevOps experts are here to guide you every step of the way. Contact us via the in-app chat widget. Community support is available via <a href=\"https://discord.com/invite/pefznye93R\">Discord</a> or <a href=\"https://github.com/orgs/codemagic-ci-cd/discussions\">GitHub Discussions</a>.</p>",
-    "fullDescription": "<p>Improve your workflow with continuous integration and delivery for <strong>Android</strong>, <strong>iOS</strong>, <strong>Flutter</strong>, <strong>React Native</strong>, <strong>Ionic</strong> and <strong>Unity</strong> projects. Codemagic is always up to date with the latest developer tools to equip you with everything you need to build high-quality mobile apps. Use the highly customizable <a href=\"https://docs.codemagic.io/getting-started/yaml/\">codemagic.yaml</a> or the intuitive workflow editor for Flutter, and publish to App Store Connect, Google Play or any other service.</p>",
-    "id": 4665,
-    "installationCount": 266236,
-    "isAiHighRisk": null,
-    "isVerifiedOwner": true,
-    "listableType": "Integration",
-    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/4665?s=400&v=4",
-    "llmsInUse": null,
-    "name": "Codemagic CI/CD",
-    "ownerImage": "https://avatars.githubusercontent.com/u/31367575?s=48&v=4",
-    "ownerLogin": "NevercodeHQ",
-    "ownerSafeProfileName": "Nevercode",
-    "ownerType": "Organization",
-    "pricingUrl": null,
-    "privacyPolicyUrl": "https://codemagic.io/privacy-policy/",
-    "publisher2faRequired": "No - Publisher organization does not require 2FA",
-    "repositoryVisibility": null,
-    "repositoryUrl": null,
-    "shortDescription": "Cloud-based continuous integration and delivery for Android, iOS, Flutter, React Native, Ionic and Unity projects",
-    "slug": "codemagic-ci-cd",
-    "statusUrl": "https://status.codemagic.io/",
-    "supportEmail": null,
-    "supportUrl": "https://github.com/orgs/codemagic-ci-cd/discussions",
-    "thirdPartyServices": null,
-    "tosUrl": "https://codemagic.io/terms/",
-    "traderAddress": null,
-    "transparencyDisclosure": "",
-    "type": "marketplace_listing",
-    "verifiedProfileDomains": [
-      "codemagic.io"
-    ]
-  }
+  "listable_type": "Integration",
+  "owner": "NevercodeHQ",
+  "description": "",
+  "categories": [
+    "Mobile CI",
+    "Continuous integration"
+  ],
+  "installation_count": 267050,
+  "is_verified_owner": true,
+  "repository_url": null,
+  "repository_visibility": null,
+  "repository_is_third_party": null,
+  "repository_id": null,
+  "repository_name": null,
+  "repository_owner": null,
+  "page_url": "https://github.com/marketplace/codemagic-ci-cd",
+  "fetched_at": "2026-12-05T19:50:35+00:00",
+  "source": "https://github.com/marketplace?type=apps&tab=recommended"
 }

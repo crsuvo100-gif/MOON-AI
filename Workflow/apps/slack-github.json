@@ -1,65 +1,23 @@
 {
+  "list": "recommended",
   "slug": "slack-github",
   "name": "Slack + GitHub",
-  "type": "Integration",
-  "owner_login": "github",
-  "categories": "Chat;Project management",
-  "tagline": "Connect your code without leaving Slack",
-  "installation_count": 406794,
-  "verified_owner": true,
-  "listing_url": "https://github.com/marketplace/slack-github",
-  "docs_url": "https://github.com/integrations/slack/blob/master/README.md",
-  "pricing_url": "",
-  "repository_url": "",
-  "description": "<p>Bring your code to the conversations you care about with the GitHub and Slack app. A <strong>separate Slack subscription is required</strong>. With two of your most important workspaces connected, you’ll get updates about what’s happening on GitHub—without leaving Slack.</p>",
-  "sources": "recently-added|recommended",
-  "raw": {
-    "bgColor": "2FB67C",
-    "businessId": null,
-    "categories": [
-      {
-        "name": "Chat",
-        "slug": "chat"
-      },
-      {
-        "name": "Project management",
-        "slug": "project-management"
-      }
-    ],
-    "copilotApp": false,
-    "documentationUrl": "https://github.com/integrations/slack/blob/master/README.md",
-    "euTrader": null,
-    "extendedDescription": "<p><strong>Subscribe to repositories</strong><br>\nUse <code>/github subscribe [owner/repo]</code> in Slack to start receiving updates about that project.</p>\n<p><strong>Stay up to date</strong><br>\nGet updates about what’s happening with your repositories in Slack discussions for activities like:</p>\n<ul>\n<li>New commits</li>\n<li>New pull requests</li>\n<li>New issues</li>\n<li>Code reviews</li>\n<li>Deployment statuses</li>\n</ul>\n<p><strong>See the details</strong><br>\nGive your team more information in Slack when you share links to GitHub activities and properties like:</p>\n<ul>\n<li>Pull requests</li>\n<li>Issues</li>\n<li>Linked comments</li>\n<li>Code snippets</li>\n<li>Developer profiles</li>\n</ul>\n<p><strong>Take actions with slash commands</strong><br>\nSlack conversations often lead to decisions and actionable takeaways. Now it’s easier to start on next steps from Slack with slash commands for common GitHub actions, using  <code>/github [action] [resource]</code>. For example, these commands let you:</p>\n<ul>\n<li>Close an issue or pull request</li>\n<li>Reopen an issue or pull request</li>\n<li>Open a new issue using a Slack dialog</li>\n</ul>",
-    "fullDescription": "<p>Bring your code to the conversations you care about with the GitHub and Slack app. A <strong>separate Slack subscription is required</strong>. With two of your most important workspaces connected, you’ll get updates about what’s happening on GitHub—without leaving Slack.</p>",
-    "id": 1478,
-    "installationCount": 406794,
-    "isAiHighRisk": null,
-    "isVerifiedOwner": true,
-    "listableType": "Integration",
-    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/1478?s=400&v=4",
-    "llmsInUse": null,
-    "name": "Slack + GitHub",
-    "ownerImage": "https://avatars.githubusercontent.com/u/9919?s=48&v=4",
-    "ownerLogin": "github",
-    "ownerSafeProfileName": "GitHub",
-    "ownerType": "Organization",
-    "pricingUrl": null,
-    "privacyPolicyUrl": "https://help.github.com/articles/github-privacy-statement/",
-    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
-    "repositoryVisibility": null,
-    "repositoryUrl": null,
-    "shortDescription": "Connect your code without leaving Slack",
-    "slug": "slack-github",
-    "statusUrl": null,
-    "supportEmail": null,
-    "supportUrl": "https://github.com/contact?form%5Bsubject%5D=Re:+GitHub%2BSlack+Integration",
-    "thirdPartyServices": null,
-    "tosUrl": "https://github.com/integrations/slack/blob/master/docs/terms-and-conditions.md",
-    "traderAddress": null,
-    "transparencyDisclosure": "",
-    "type": "marketplace_listing",
-    "verifiedProfileDomains": [
-      "github.com"
-    ]
-  }
+  "listable_type": "Integration",
+  "owner": "github",
+  "description": "",
+  "categories": [
+    "Chat",
+    "Project management"
+  ],
+  "installation_count": 406966,
+  "is_verified_owner": true,
+  "repository_url": null,
+  "repository_visibility": null,
+  "repository_is_third_party": null,
+  "repository_id": null,
+  "repository_name": null,
+  "repository_owner": null,
+  "page_url": "https://github.com/marketplace/slack-github",
+  "fetched_at": "2026-12-05T19:50:25+00:00",
+  "source": "https://github.com/marketplace?type=apps&tab=recommended"
 }

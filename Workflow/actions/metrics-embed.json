@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "metrics-embed",
+  "name": "Metrics embed",
+  "listable_type": "repository_action",
+  "owner": "lowlighter",
+  "description": "An infographics generator with 40+ plugins and 300+ options to display stats about your GitHub account",
+  "categories": [
+    "Utilities",
+    "Community"
+  ],
+  "stars": 17507,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/lowlighter/metrics",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 293860197,
+  "repository_name": "metrics",
+  "repository_owner": "lowlighter",
+  "contributors_count": 58,
+  "open_issues_count": 32,
+  "open_pull_requests_count": 42,
+  "latest_release": "v3.34",
+  "latest_release_name": "Version 3.34",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/metrics-embed",
+  "fetched_at": "2026-12-05T19:50:44+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

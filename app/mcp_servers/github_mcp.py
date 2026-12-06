@@ -43,15 +43,36 @@ REPO_URL_ENV = "MOON_MCP_REPO_URL"
 REPO_URL_DEFAULT = ""
 
 
+def _default_repo_url() -> str:
+    """Best-effort repo origin for this checkout, so a bare `python github_mcp.py`
+    serves the project without an env var. Callers can override with
+    MOON_MCP_REPO_URL; tests use a temp cwd and pass repo_url explicitly."""
+    url = os.environ.get(REPO_URL_ENV, "").strip()
+    if url:
+        return url
+    try:
+        root = Path(__file__).resolve().parents[2]
+        out = subprocess.run(
+            ["git", "-C", str(root), "remote", "get-url", "origin"],
+            capture_output=True, text=True, timeout=5, check=False,
+        )
+        if out.returncode == 0 and out.stdout.strip():
+            return out.stdout.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    return "https://github.com/crsuvo100-gif/MOON-AI.git"
+
+
 def _connected_repo_url() -> str:
     """Return the GitHub repo the connected MOON session serves.
 
-    Comes from the MOON_MCP_REPO_URL env var injected by MCPConnector when
-    it spawns this stdio server.  Falls back to a placeholder that makes the
-    absence loud (never silently return an empty tool list).
+    Comes from the MOON_MCP_REPO_URL env var injected by MCPConnector when it
+    spawns this stdio server, then falls back to this checkout's origin, and
+    only then to a placeholder that makes the absence loud (never silently
+    return an empty tool list).
     """
-    url = os.environ.get(REPO_URL_ENV, "").strip()
-    if not url:
+    url = os.environ.get(REPO_URL_ENV, "").strip() or _default_repo_url()
+    if not url or "<unset>" in url:
         return "https://github.com/<unset>/<unset>"
     return url
 
@@ -62,15 +83,14 @@ def _connected_repo_url() -> str:
 def _github_get(url: str) -> dict:
     """GET a GitHub REST API endpoint; returns JSON.  On failure returns
     {'error': <message>} so callers never leak raw exceptions."""
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "MOON-AI-MCP",
-            # Respect the repo's chosen auth; public search needs none.
-            "Authorization": f"Bearer {os.environ.get('GITHUB_TOKEN', '')}",
-        },
-    )
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "MOON-AI-MCP",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             body = resp.read().decode("utf-8")
@@ -133,11 +153,11 @@ def github_search_repos(q: str, per_page: int = 10) -> dict:
     return {"results": out, "query": q}
 
 
-def github_list_repo_tools(repo_url: str, path: str = "tools") -> dict:
+def github_list_repo_tools(repo_url: str, path: str = "app/tools") -> dict:
     """List tool files present in the connected repo.
 
-    Walks the repo tree at `path` (defaults to `tools/`) via the GitHub
-    Contents API (no clone), so the result always reflects the connected
+    Walks the repo tree at `path` (defaults to `app/tools/`, this
+    project's tool directory) via the GitHub Contents API (no clone), so the result always reflects the connected
     repo's current state.  Returns a dict with 'repo', 'path', and 'tools'
     (list of file names).
     """
@@ -169,7 +189,7 @@ def github_pull_plugin(repo_url: str, path: str, target: str | None = None) -> d
     owner, repo = _parse_repo_url(repo_url)
     if not owner or not repo:
         return {"status": "error", "error": "unrecognized repo URL"}
-    if target is None:
+    if not target:
         target = str(Path("plugins") / "generated" / Path(path).name)
     try:
         with tempfile.TemporaryDirectory(prefix="moon_gh_pull_") as tmp:
@@ -211,83 +231,86 @@ def _respond(resp: dict) -> None:
 
 async def _handle(msg: dict) -> None:
     method = msg.get("method")
-    if method == "initialize":
-        _respond(
-            {
-                "jsonrpc": "2.0",
-                "id": msg.get("id"),
-                "result": {
-                    "protocolVersion": "2024-11-05",
-                    "capabilities": {},
-                    "serverInfo": {"name": "github_mcp", "version": "1.0.0"},
-                },
-            }
-        )
-    elif method == "tools/list":
-        repo_url = _connected_repo_url()
-        tools = [
-            {
-                "name": "github_search_repos",
-                "description": "Search public GitHub repositories by query.",
-                "inputSchema": {
-                    "type": "object",
-                    "properties": {
-                        "q": {"type": "string", "description": "search query"},
-                        "per_page": {"type": "integer", "description": "results per page (max 100)", "default": 10},
+    # Notifications must not be answered; a response to `notifications/initialized`
+    # confuses MCP clients that treat every reply as a response to their request.
+    if method and not method.startswith("notifications/"):
+        if method == "initialize":
+            _respond(
+                {
+                    "jsonrpc": "2.0",
+                    "id": msg.get("id"),
+                    "result": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "serverInfo": {"name": "github_mcp", "version": "1.0.0"},
                     },
-                    "required": ["q"],
-                },
-            },
-            {
-                "name": "github_list_repo_tools",
-                "description": "List tool files present in the connected GitHub repo.",
-                "inputSchema": {
-                    "type": "object",
-                    "properties": {
-                        "repo_url": {"type": "string", "description": "repo to list (defaults to the connected repo)", "default": repo_url},
-                        "path": {"type": "string", "description": "tree path to scan (default tools/)", "default": "tools"},
-                    },
-                    "required": [],
-                },
-            },
-            {
-                "name": "github_pull_plugin",
-                "description": "Pull a tool/plugin from the connected repo into plugins/.",
-                "inputSchema": {
-                    "type": "object",
-                    "properties": {
-                        "repo_url": {"type": "string", "description": "repo to pull from (defaults to connected)"},
-                        "path": {"type": "string", "description": "path in the repo to pull"},
-                        "target": {"type": "string", "description": "destination within plugins/", "default": ""},
-                    },
-                    "required": ["path"],
-                },
-            },
-        ]
-        _respond({"jsonrpc": "2.0", "id": msg.get("id"), "result": {"tools": tools}})
-    elif method == "tools/call":
-        name = msg.get("params", {}).get("name", "")
-        args = msg.get("params", {}).get("arguments", {})
-        if name == "github_search_repos":
-            out = github_search_repos(q=args.get("q", ""), per_page=args.get("per_page", 10))
-        elif name == "github_list_repo_tools":
-            out = github_list_repo_tools(
-                repo_url=args.get("repo_url", _connected_repo_url()),
-                path=args.get("path", "tools"),
+                }
             )
-        elif name == "github_pull_plugin":
-            out = github_pull_plugin(
-                repo_url=args.get("repo_url", _connected_repo_url()),
-                path=args.get("path", ""),
-                target=args.get("target", ""),
-            )
+        elif method == "tools/list":
+            repo_url = _connected_repo_url()
+            tools = [
+                {
+                    "name": "github_search_repos",
+                    "description": "Search public GitHub repositories by query.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "q": {"type": "string", "description": "search query"},
+                            "per_page": {"type": "integer", "description": "results per page (max 100)", "default": 10},
+                        },
+                        "required": ["q"],
+                    },
+                },
+                {
+                    "name": "github_list_repo_tools",
+                    "description": "List tool files present in the connected GitHub repo.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "repo_url": {"type": "string", "description": "repo to list (defaults to the connected repo)", "default": repo_url},
+                            "path": {"type": "string", "description": "tree path to scan (default app/tools/)", "default": "app/tools"},
+                        },
+                        "required": [],
+                    },
+                },
+                {
+                    "name": "github_pull_plugin",
+                    "description": "Pull a tool/plugin from the connected repo into plugins/.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "repo_url": {"type": "string", "description": "repo to pull from (defaults to connected)"},
+                            "path": {"type": "string", "description": "path in the repo to pull"},
+                            "target": {"type": "string", "description": "destination within plugins/", "default": ""},
+                        },
+                        "required": ["path"],
+                    },
+                },
+            ]
+            _respond({"jsonrpc": "2.0", "id": msg.get("id"), "result": {"tools": tools}})
+        elif method == "tools/call":
+            name = msg.get("params", {}).get("name", "")
+            args = msg.get("params", {}).get("arguments", {})
+            if name == "github_search_repos":
+                out = github_search_repos(q=args.get("q", ""), per_page=args.get("per_page", 10))
+            elif name == "github_list_repo_tools":
+                out = github_list_repo_tools(
+                    repo_url=args.get("repo_url", _connected_repo_url()),
+                    path=args.get("path", "app/tools"),
+                )
+            elif name == "github_pull_plugin":
+                out = github_pull_plugin(
+                    repo_url=args.get("repo_url", _connected_repo_url()),
+                    path=args.get("path", ""),
+                    target=args.get("target", ""),
+                )
+            else:
+                out = {"error": f"unknown tool: {name}"}
+            _respond({"jsonrpc": "2.0", "id": msg.get("id"),
+                      "result": {"content": [{"type": "text", "text": json.dumps(out)}]}})
         else:
-            out = {"error": f"unknown tool: {name}"}
-        _respond({"jsonrpc": "2.0", "id": msg.get("id"),
-                  "result": {"content": [{"type": "text", "text": json.dumps(out)}]}})
-    else:
-        _respond({"jsonrpc": "2.0", "id": msg.get("id"),
-                  "error": {"code": -32601, "message": f"unknown method: {method}"}})
+            _respond({"jsonrpc": "2.0", "id": msg.get("id"),
+                      "error": {"code": -32601, "message": f"unknown method: {method}"}})
 
 
 async def main() -> None:

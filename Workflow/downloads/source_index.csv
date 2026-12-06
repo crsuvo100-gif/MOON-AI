@@ -1,0 +1,25 @@
+kind,slug,source_url,directory,commit,size_bytes,status,note
+action,trufflehog-oss,https://github.com/trufflesecurity/trufflehog,downloads/source/trufflehog-oss,f0e85943d890fd2dd7752fa050cad4749bf4a954,30877182,ok,clone_seconds=11; release=v3.100.1
+action,metrics-embed,https://github.com/lowlighter/metrics,downloads/source/metrics-embed,366f8b9dfe3a59656c67d5dcad9950f59c9bc96d,28572230,ok,clone_seconds=10; release=v3.34
+action,the-pr-agent,https://github.com/The-PR-Agent/pr-agent,downloads/source/the-pr-agent,c5af43a14fc9830574e37edce3b7a85a31d68555,22462843,ok,clone_seconds=12; release=v0.51.0
+action,yq-portable-yaml-processor,https://github.com/mikefarah/yq,downloads/source/yq-portable-yaml-processor,e1e216a366b80f98dc8f905d56b13f2d8aad052d,2404245,ok,clone_seconds=1; release=v4.54.3
+action,prowler-security-scan,https://github.com/prowler-cloud/prowler,downloads/source/prowler-security-scan,a38d6d62a563ff88646ccc102f682120ea10e72b,506892325,ok,clone_seconds=170; release=5.54.0
+action,openai-codex-security,https://github.com/openai/codex-security,downloads/source/openai-codex-security,3a279eaafa3ad7e80815a5c9adf298d6654c0706,35385029,ok,clone_seconds=17; release=npm-v0.12.1
+action,super-linter,https://github.com/super-linter/super-linter,downloads/source/super-linter,2ceff9bf7a7d19b102e71af6206fb0fd879f942e,3242998,ok,clone_seconds=1; release=v9.0.0
+action,rebuild-armbian-and-kernel,https://github.com/ophub/amlogic-s9xxx-armbian,downloads/source/rebuild-armbian-and-kernel,410dfb171bda07b0398cf618eb5a655e936c1962,69886075,ok,clone_seconds=24; release=Armbian_noble_arm64_server_2026.12
+action,claude-code-action-official,https://github.com/anthropics/claude-code-action,downloads/source/claude-code-action-official,d305b0f28abc435c6c13fb5a49abec683fbfc74f,2474027,ok,clone_seconds=2; release=v1
+action,checkout,https://github.com/actions/checkout,downloads/source/checkout,f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a,2624179,ok,clone_seconds=1; release=v7.0.1
+action,gosec-security-checker,https://github.com/securego/gosec,downloads/source/gosec-security-checker,f9d10b5c8edb2590a10683c8d1e72520491621aa,2717142,ok,clone_seconds=1; release=v2.30.0
+action,opencommit-improve-commits-with-ai,https://github.com/di-sukharev/opencommit,downloads/source/opencommit-improve-commits-with-ai,ed12a9a45c1cc96df074e65c69c8763bf0e43183,8090019,ok,clone_seconds=3; release=v4.0.0
+action,github-readme-streak-stats-action,https://github.com/DenverCoder1/github-readme-streak-stats,downloads/source/github-readme-streak-stats-action,74c6ece2c615b8efbbee6f39be302c74749eae45,744934,ok,clone_seconds=1; release=v1.8.2
+action,jscpd-copy-paste-detector,https://github.com/kucherenko/jscpd,downloads/source/jscpd-copy-paste-detector,45390947bd3c77ed2c0a9a5863852197505a6821,9896106,ok,clone_seconds=3; release=v5.4.3
+action,avoid-ai-writing-gate,https://github.com/conorbronsdon/avoid-ai-writing,downloads/source/avoid-ai-writing-gate,76f901c5eb8be037b7c2701c81bd210c5bd33945,12106974,ok,clone_seconds=3; release=v3.41.0
+action,ssh-remote-commands,https://github.com/appleboy/ssh-action,downloads/source/ssh-remote-commands,c4f70287fc37c43b14b30b407224bbbc8e8c6327,1909482,ok,clone_seconds=2; release=v1.2.5
+action,generate-snake-game-from-github-contribution-grid,https://github.com/Platane/snk,downloads/source/generate-snake-game-from-github-contribution-grid,a041d6c27ba561a39f5be9c26a784812765e434b,513000,ok,clone_seconds=1; release=v3.5.0
+action,gh-release,https://github.com/softprops/action-gh-release,downloads/source/gh-release,5b67e0445579dbbc73123f98adabbb4d44389730,1607963,ok,clone_seconds=1; release=v3.0.5
+action,cache,https://github.com/actions/cache,downloads/source/cache,3edfce9056124e459a23f683a21433670d47daca,15083836,ok,clone_seconds=1; release=v6.1.0
+action,rebuild-armbian,https://github.com/armbian/build,downloads/source/rebuild-armbian,8cd4a9054087dc8dffdf750c20d819a781bd791a,310658422,ok,clone_seconds=66; release=v26.11.0-trunk.151
+app-legacy,pull-request-size,https://github.com/noqcks/pull-request-size,downloads/source/pull-request-size,c0c77afca50e7d5ba7d2787f3ca646b4d21f6cde,1244726,ok,Legacy app source retained from earlier MOON-AI setup; not part of the current 20+20 marketplace listing.
+app-legacy,ranger,https://github.com/reporanger/ranger,downloads/source/ranger,3a8de41c03b2b0620b4ec4122e821a57993a3caa,7526435,ok,Legacy app source retained from earlier MOON-AI setup; not part of the current 20+20 marketplace listing.
+app-legacy,octobox,https://github.com/octobox/octobox,downloads/source/octobox,404c31c89a77301efc1d3aa04ec44be7b94c55d7,20097471,ok,Legacy app source retained from earlier MOON-AI setup; not part of the current 20+20 marketplace listing.
+app-legacy,launchdarkly-agent,https://github.com/launchdarkly/launchdarkly-github-agent,downloads/source/launchdarkly-agent,6bee872217759348fa5da96484f86d0d0208486a,798939,ok,Legacy app source retained from earlier MOON-AI setup; not part of the current 20+20 marketplace listing.

@@ -1,0 +1,29 @@
+{
+  "list": "recently-added",
+  "slug": "cache",
+  "name": "Cache",
+  "listable_type": "repository_action",
+  "owner": "actions",
+  "description": "Cache artifacts like dependencies and build outputs to improve workflow execution time",
+  "categories": [
+    "Dependency management",
+    "Utilities"
+  ],
+  "stars": 5613,
+  "is_verified_owner": true,
+  "repository_url": "https://github.com/actions/cache",
+  "repository_visibility": null,
+  "repository_is_third_party": false,
+  "repository_id": 215566462,
+  "repository_name": "cache",
+  "repository_owner": "actions",
+  "contributors_count": 151,
+  "open_issues_count": 164,
+  "open_pull_requests_count": 79,
+  "latest_release": "v6.1.0",
+  "latest_release_name": "v6.1.0",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/cache",
+  "fetched_at": "2026-12-05T19:51:06+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

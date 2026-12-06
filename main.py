@@ -293,16 +293,33 @@ def _cmd_doctor() -> int:
     try:
         from app.brain.orchestrator import Orchestrator
         from app.config.settings import get_settings
-        o = Orchestrator(get_settings())
-        try:
-            asyncio.run(o.setup())
-        except Exception as exc:  # noqa: BLE001
-            add("Orchestrator setup", False, f"setup error: {exc}", warn=True)
-        n_agents = len(getattr(o, "_agents", {}) or {})
-        reg = getattr(getattr(o, "_tools", None), "_registry", None)
-        n_tools = len(getattr(reg, "tool_names", []) or [])
-        add("Agents loadable", n_agents > 0, f"{n_agents} agents registered")
-        add("Tools loadable", n_tools > 0, f"{n_tools} tools registered")
+
+        async def _probe() -> tuple[int, int, str | None]:
+            # Set up and tear down in ONE event loop. Running setup and teardown
+            # in separate `asyncio.run` calls can leave MCP client tasks bound to
+            # a closed loop and emit "Task was destroyed" noise at interpreter exit.
+            o = Orchestrator(get_settings())
+            n_agents = n_tools = 0
+            setup_error: str | None = None
+            try:
+                await o.setup()
+                n_agents = len(getattr(o, "_agents", {}) or {})
+                reg = getattr(getattr(o, "_tools", None), "_registry", None)
+                n_tools = len(getattr(reg, "tool_names", []) or [])
+            except Exception as exc:  # noqa: BLE001
+                setup_error = str(exc)
+            try:
+                await o.teardown()
+            except Exception as exc:  # noqa: BLE001
+                setup_error = setup_error or str(exc)
+            return n_agents, n_tools, setup_error
+
+        n_agents, n_tools, probe_error = asyncio.run(_probe())
+        if probe_error:
+            add("Orchestrator setup", False, f"setup error: {probe_error}", warn=True)
+        else:
+            add("Agents loadable", n_agents > 0, f"{n_agents} agents registered")
+            add("Tools loadable", n_tools > 0, f"{n_tools} tools registered")
     except Exception as exc:  # noqa: BLE001
         add("Agents/Tools", False, f"load error: {exc}")
 

@@ -222,8 +222,8 @@ Both files are runtime state and stay ignored by git. They must not be committed
 | `app/knowledge/galaxy` | app | 2 | 4 | knowledge/galaxy.py -- a lightweight knowledge graph ("galaxy"). Nodes are concepts/tools; edges are relations |
 | `app/knowledge/skills_library` | app | 0 | 1 | skills_library.py -- index the bundled Hermes skill corpus into MOON-AI's KB. The corpus under skills/ (copied |
 | `app/learning` | app | 4 | 10 | Learning subsystem (spec sections 20, 23, 25, 26). Implements the learning flow (spec 23): goal -> curriculum  |
-| `app/mcp` | app | 0 | 0 | — |
-| `app/mcp/github_mcp` | app | 0 | 9 | github_mcp.py -- MOON-AI's GitHub-sourced MCP stdio server. A stdio MCP program that MOON connects to (via MCP |
+| `app/mcp_servers` | app | 0 | 0 | — |
+| `app/mcp_servers/github_mcp` | app | 0 | 9 | github_mcp.py -- MOON-AI's GitHub-sourced MCP stdio server. A stdio MCP program that MOON connects to (via MCP |
 | `app/memory` | app | 0 | 0 | Memory subsystem: short/long-term, episodic, semantic, working memory. Includes layer registry, local and clou |
 | `app/memory/advanced` | app | 0 | 0 | Advanced memory system -- unified search, consolidation, proactive surfacing, reasoning, conflict resolution,  |
 | `app/memory/advanced/analytics` | app | 2 | 12 | Memory analytics -- track and report memory system health. Professional AI assistants monitor their memory sys |

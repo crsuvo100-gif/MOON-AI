@@ -1,65 +1,23 @@
 {
+  "list": "recommended",
   "slug": "circleci",
   "name": "CircleCI",
-  "type": "OauthApplication",
-  "owner_login": "circleci",
-  "categories": "Continuous integration;Mobile CI",
-  "tagline": "Ship trusted code with confidence. Fast feedback, flexible execution, and enterprise-grade security",
-  "installation_count": 426460,
-  "verified_owner": true,
-  "listing_url": "https://github.com/marketplace/circleci",
-  "docs_url": "https://circleci.com/docs/?utm_source=github&utm_medium=partner&utm_campaign=ghmarketplace",
-  "pricing_url": "https://circleci.com/pricing/?utm_source=github&utm_medium=partner&utm_campaign=ghmarketplace",
+  "listable_type": "OauthApplication",
+  "owner": "circleci",
+  "description": "",
+  "categories": [
+    "Continuous integration",
+    "Mobile CI"
+  ],
+  "installation_count": 426559,
+  "is_verified_owner": true,
   "repository_url": "https://github.com/circleci-public",
-  "description": "<p>CircleCI is the CI/CD platform built for speed, scale, and compliance - trusted by the world's best engineering teams to build, test, and deploy with confidence. With flexible execution environments, intelligent build optimization, and AI-driven validation with Chunk, CircleCI provides the compute, automation, and insights that power modern software delivery.</p>",
-  "sources": "recommended",
-  "raw": {
-    "bgColor": "ffffff",
-    "businessId": "DUNS #: 078451559",
-    "categories": [
-      {
-        "name": "Continuous integration",
-        "slug": "continuous-integration"
-      },
-      {
-        "name": "Mobile CI",
-        "slug": "mobile-ci"
-      }
-    ],
-    "copilotApp": false,
-    "documentationUrl": "https://circleci.com/docs/?utm_source=github&utm_medium=partner&utm_campaign=ghmarketplace",
-    "euTrader": "Yes - Classifies as a trader in the European Union",
-    "extendedDescription": "<h3>How to set up CircleCI</h3>\n<p>For the best experience, we recommend setting up your CircleCI integration through the CircleCI web app rather than installing from the GitHub Marketplace.</p>\n<h2>To integrate via OAuth (this listing's integration):</h2>\n<ul>\n<li>New to CircleCI? Sign up using \"Log in with GitHub\" at <a href=\"https://circleci.com/signup\">https://circleci.com/signup</a> - your organizations and repositories will be automatically connected through OAuth.</li>\n<li>Already have a CircleCI account? Follow the GitHub OAuth integration guide: <a href=\"https://circleci.com/docs/guides/integration/github-integration/#connect-a-github-account\">https://circleci.com/docs/guides/integration/github-integration/#connect-a-github-account</a></li>\n</ul>\n<h2>To integrate via the CircleCI GitHub App:</h2>\n<ul>\n<li>Log in to your CircleCI account</li>\n<li>Navigate to Organization Settings &gt; VCS Connections</li>\n<li>Follow the prompts to install and configure the CircleCI GitHub App</li>\n</ul>\n<p>Both integrations can be used alongside each other. Learn more: <a href=\"https://circleci.com/docs/guides/integration/using-the-circleci-github-app-in-an-oauth-org/\">Using the CircleCI GitHub App in an OAuth organization - CircleCI Docs</a></p>\n<h3>Why teams choose CircleCI</h3>\n<p><strong>Lightning-fast feedback</strong> - Intelligent caching, test splitting, and autoscaling deliver some of the fastest build times in CI/CD, so your team spends less time waiting and more time shipping.</p>\n<p><strong>Flexible execution</strong> - Run jobs across a wide range of environments - Docker, Linux, macOS, Windows, Arm, GPU - or bring your own infrastructure with self-hosted runners.</p>\n<p><strong>Enterprise-grade confidence</strong> - FedRAMP authorized and SOC 2 Type II certified, with audit logs, OIDC, and granular access controls to protect your software supply chain.</p>\n<p><strong>Autonomous validation</strong> - Chunk, CircleCI's CI/CD agent, tackles flaky tests, failed builds, and configuration drift so your team can focus on building, not pipeline maintenance.</p>\n<p>Need help? Visit <a href=\"https://circleci.com/docs/\">Welcome to CircleCI Documentation - CircleCI Docs</a>  or <a href=\"https://support.circleci.com/\">CircleCI Support Center</a></p>",
-    "fullDescription": "<p>CircleCI is the CI/CD platform built for speed, scale, and compliance - trusted by the world's best engineering teams to build, test, and deploy with confidence. With flexible execution environments, intelligent build optimization, and AI-driven validation with Chunk, CircleCI provides the compute, automation, and insights that power modern software delivery.</p>",
-    "id": 7,
-    "installationCount": 426460,
-    "isAiHighRisk": null,
-    "isVerifiedOwner": true,
-    "listableType": "OauthApplication",
-    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/7?s=400&v=4",
-    "llmsInUse": null,
-    "name": "CircleCI",
-    "ownerImage": "https://avatars.githubusercontent.com/u/1231870?s=48&v=4",
-    "ownerLogin": "circleci",
-    "ownerSafeProfileName": "CircleCI",
-    "ownerType": "Organization",
-    "pricingUrl": "https://circleci.com/pricing/?utm_source=github&utm_medium=partner&utm_campaign=ghmarketplace",
-    "privacyPolicyUrl": "https://circleci.com/privacy/?utm_source=github&utm_medium=partner&utm_campaign=ghmarketplace",
-    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
-    "repositoryVisibility": "public",
-    "repositoryUrl": "https://github.com/circleci-public",
-    "shortDescription": "Ship trusted code with confidence. Fast feedback, flexible execution, and enterprise-grade security",
-    "slug": "circleci",
-    "statusUrl": "http://status.circleci.com/",
-    "supportEmail": null,
-    "supportUrl": "https://discuss.circleci.com?utm_source=github&utm_medium=partner&utm_campaign=ghmarketplace",
-    "thirdPartyServices": "https://trust.circleci.com/subprocessors",
-    "tosUrl": "https://circleci.com/terms-of-service/?utm_source=github&utm_medium=partner&utm_campaign=ghmarketplace",
-    "traderAddress": "2261 Market Street, #22561, San Francisco, CA, 94114",
-    "transparencyDisclosure": "",
-    "type": "marketplace_listing",
-    "verifiedProfileDomains": [
-      "circleci.com"
-    ]
-  }
+  "repository_visibility": "public",
+  "repository_is_third_party": null,
+  "repository_id": null,
+  "repository_name": null,
+  "repository_owner": null,
+  "page_url": "https://github.com/marketplace/circleci",
+  "fetched_at": "2026-12-05T19:50:22+00:00",
+  "source": "https://github.com/marketplace?type=apps&tab=recommended"
 }

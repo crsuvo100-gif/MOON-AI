@@ -1,0 +1,21 @@
+list,slug,name,repository_url,repository_visibility,source_status,source_path,note
+recommended,render,Render,,private,private_repo,,Marketplace lists a private repository; source is not public.
+recommended,lovablebot,LovableBot,,private,private_repo,,Marketplace lists a private repository; source is not public.
+recommended,opencode-copilot,OpenCode,https://github.com/anomalyco/opencode,public,upstream_repo_public_not_app_source,,"Public upstream repo anomalyco/opencode (803 MB per listing); it is the OpenCode project/editor, not a standalone MOON-AI app source. Not cloned."
+recommended,gitguardian,GitGuardian,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,google-cloud-build,Google Cloud Build,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,circleci,CircleCI,https://github.com/circleci-public,public,org_profile_not_app_source,,"Repository URL is the circleci-public GitHub org profile, not an application repo."
+recommended,jira-software-github,Atlassian,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,slack-github,Slack + GitHub,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,coderabbitai,CodeRabbit,,private,private_repo,,Marketplace lists a private repository; source is not public.
+recommended,azure-pipelines,Azure Pipelines,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,travis-ci,Travis CI,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,sonarcloud,SonarQube Cloud,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,linear,Linear,,private,private_repo,,Marketplace lists a private repository; source is not public.
+recommended,linear-code,Linear Code,,private,private_repo,,Marketplace lists a private repository; source is not public.
+recommended,aws-connector-for-github,AWS Connector for GitHub,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,codemagic-ci-cd,Codemagic CI/CD,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,snyk,Snyk,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,shopify-online-store,Shopify,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,azure-boards,Azure Boards,,,no_repository_url,,Marketplace lists no repository URL; the integration is SaaS/OAuth only.
+recommended,azure-pipelines-oauth,Azure Pipelines (OAuth),,private,private_repo,,Marketplace lists a private repository; source is not public.

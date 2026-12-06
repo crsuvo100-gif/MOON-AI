@@ -1,0 +1,28 @@
+{
+  "list": "recently-added",
+  "slug": "rebuild-armbian-and-kernel",
+  "name": "Rebuild Armbian and Kernel",
+  "listable_type": "repository_action",
+  "owner": "ophub",
+  "description": "Support Amlogic, Rockchip and Allwinner boxes",
+  "categories": [
+    "Support"
+  ],
+  "stars": 10408,
+  "is_verified_owner": false,
+  "repository_url": "https://github.com/ophub/amlogic-s9xxx-armbian",
+  "repository_visibility": null,
+  "repository_is_third_party": true,
+  "repository_id": 408083942,
+  "repository_name": "amlogic-s9xxx-armbian",
+  "repository_owner": "ophub",
+  "contributors_count": 76,
+  "open_issues_count": 344,
+  "open_pull_requests_count": 0,
+  "latest_release": "Armbian_noble_arm64_server_2026.12",
+  "latest_release_name": "Armbian_noble_arm64_server_2026.12",
+  "latest_release_prerelease": false,
+  "page_url": "https://github.com/marketplace/actions/rebuild-armbian-and-kernel",
+  "fetched_at": "2026-12-05T19:50:52+00:00",
+  "source": "https://github.com/marketplace?type=actions&tab=recently-added"
+}

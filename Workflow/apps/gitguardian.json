@@ -1,65 +1,23 @@
 {
+  "list": "recommended",
   "slug": "gitguardian",
   "name": "GitGuardian",
-  "type": "Integration",
-  "owner_login": "GitGuardian",
-  "categories": "Security;Monitoring",
-  "tagline": "Secrets visibility & intelligence platform, #1 security app on GitHub. Secures credentials behind code, machines & AI agents",
-  "installation_count": 592688,
-  "verified_owner": true,
-  "listing_url": "https://github.com/marketplace/gitguardian",
-  "docs_url": "https://docs.gitguardian.com/",
-  "pricing_url": "",
-  "repository_url": "",
-  "description": "<h2>Stop hardcoded secrets before they become a risk</h2> <p>GitGuardian protects enterprises against leaked secrets and mismanaged identities.<br> This application helps developers detect and prevent the exposure of 450+ types of secrets, API keys, and credentials across your development environment.</p>",
-  "sources": "recommended",
-  "raw": {
-    "bgColor": "000514",
-    "businessId": null,
-    "categories": [
-      {
-        "name": "Security",
-        "slug": "security"
-      },
-      {
-        "name": "Monitoring",
-        "slug": "monitoring"
-      }
-    ],
-    "copilotApp": false,
-    "documentationUrl": "https://docs.gitguardian.com/",
-    "euTrader": null,
-    "extendedDescription": "<h2>✨ Key Features:</h2>\n<ul>\n<li>Most precise detection engine for enterprise companies</li>\n<li>Pre-commit hooks and CI/CD integration for seamless security</li>\n<li>Real-time validity checks and context analysis for high accuracy</li>\n<li>Custom detection patterns for organization-specific secrets</li>\n<li>Native GitHub integration with PR comments and dashboard visibility</li>\n<li>Multi-Layered Protection – Secure your repositories, pull requests, and historical codebase.</li>\n</ul>\n<p>🚀 Used by Fortune 100 companies and ranked as GitHub's #1 most downloaded security app.</p>\n<h3>🔍 <strong>How It Works</strong></h3>\n<p>1️⃣ <strong>Detect:</strong> GitGuardian scans commits, pull requests, and entire repositories for hardcoded secrets using industry-leading detection algorithms.</p>\n<p>2️⃣ <strong>Prioritize:</strong> Get notified instantly when a secret is found, with detailed context and risk assessment.</p>\n<p>3️⃣ <strong>Remediate:</strong> Follow suggested remediation actions, including revoking secrets, rotating credentials, and cleaning your git history if needed.</p>\n<p>Start securing your code for free today.</p>\n<h2>⚒️ Installation notes</h2>\n<p>You can install GitGuardian directly through your <a href=\"https://dashboard.gitguardian.com/\">GitGuardian</a> workspace on the Integration settings page or using the <a href=\"https://marketplace.visualstudio.com/items?itemName=gitguardian-secret-security.gitguardian\">GitGuardian VS Code extension</a></p>\n<p>Please note that your GitHub organization or GitHub account can only be associated with a single GitGuardian workspace.</p>\n<h2>👋 Support</h2>\n<p>If you experience any difficulties or have any questions, please reach out to us by email (<a href=\"mailto:support@gitguardian.com\">support@gitguardian.com</a>).</p>",
-    "fullDescription": "<h2>Stop hardcoded secrets before they become a risk</h2>\n<p>GitGuardian protects enterprises against leaked secrets and mismanaged identities.<br>\nThis application helps developers detect and prevent the exposure of 450+ types of secrets, API keys, and credentials across your development environment.</p>",
-    "id": 6758,
-    "installationCount": 592688,
-    "isAiHighRisk": null,
-    "isVerifiedOwner": true,
-    "listableType": "Integration",
-    "listingLogoUrl": "https://avatars.githubusercontent.com/ml/6758?s=400&v=4",
-    "llmsInUse": null,
-    "name": "GitGuardian",
-    "ownerImage": "https://avatars.githubusercontent.com/u/27360172?s=48&v=4",
-    "ownerLogin": "GitGuardian",
-    "ownerSafeProfileName": "GitGuardian",
-    "ownerType": "Organization",
-    "pricingUrl": null,
-    "privacyPolicyUrl": "https://www.gitguardian.com/terms",
-    "publisher2faRequired": "Yes - Publisher organization requires 2FA",
-    "repositoryVisibility": null,
-    "repositoryUrl": null,
-    "shortDescription": "Secrets visibility & intelligence platform, #1 security app on GitHub. Secures credentials behind code, machines & AI agents",
-    "slug": "gitguardian",
-    "statusUrl": "https://status.gitguardian.com/",
-    "supportEmail": null,
-    "supportUrl": "https://www.gitguardian.com/security",
-    "thirdPartyServices": null,
-    "tosUrl": "https://www.gitguardian.com/legal-terms",
-    "traderAddress": null,
-    "transparencyDisclosure": "",
-    "type": "marketplace_listing",
-    "verifiedProfileDomains": [
-      "gitguardian.com"
-    ]
-  }
+  "listable_type": "Integration",
+  "owner": "GitGuardian",
+  "description": "",
+  "categories": [
+    "Security",
+    "Monitoring"
+  ],
+  "installation_count": 592745,
+  "is_verified_owner": true,
+  "repository_url": null,
+  "repository_visibility": null,
+  "repository_is_third_party": null,
+  "repository_id": null,
+  "repository_name": null,
+  "repository_owner": null,
+  "page_url": "https://github.com/marketplace/gitguardian",
+  "fetched_at": "2026-12-05T19:50:20+00:00",
+  "source": "https://github.com/marketplace?type=apps&tab=recommended"
 }
