@@ -250,6 +250,9 @@ class Settings(BaseSettings):
     enable_browser_automation: bool = True
     enable_ocr: bool = True
     enable_pdf: bool = True
+    # Image transforms (resize/convert/grayscale/rotate/flip). Kept independent
+    # of enable_pdf: this tool serves photos and scans, not documents.
+    enable_image_processing: bool = True
     # Dangerous tools (shell, python exec, docker) require explicit opt-in.
     # When False (default), ToolManager blocks them even if registered.
     enable_dangerous_tools: bool = Field(

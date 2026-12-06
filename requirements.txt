@@ -29,6 +29,7 @@ python-dotenv>=1.0
 rich>=13.7
 tenacity>=8.2
 PyYAML>=6.0
+qrcode>=7.4
 tomli>=2; python_version < "3.11"
 
 # Testing / quality

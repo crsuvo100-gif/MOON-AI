@@ -563,7 +563,7 @@ class Orchestrator:
             FileManagerTool(allowed_root="."), PythonExecutorTool(), DatabaseTool(),
             ApiRequestsTool(), OcrTool(enabled=self._settings.enable_ocr),
             PdfReaderTool(enabled=self._settings.enable_pdf),
-            ImageProcessingTool(enabled=self._settings.enable_pdf),
+            ImageProcessingTool(enabled=self._settings.enable_image_processing),
             SystemCommandTool(),
             ModelManagementTool(orchestrator=self),
             LearningTool(web_search=self._tools._registry._tools.get('web_search') if self._tools else None),
