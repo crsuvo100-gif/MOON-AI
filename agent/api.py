@@ -13,10 +13,8 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
 import sys
 from pathlib import Path
-from typing import Any
 
 # ---------------------------------------------------------------------------
 # Add project root to path
@@ -26,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.engine import (
+from agent.engine import (  # noqa: E402 -- sys.path is set up above
     default_engine,
     api_agent_process,
     api_agent_list,
@@ -40,11 +38,11 @@ from agent.engine import (
 
 try:
     from starlette.applications import Starlette
-    from starlette.responses import JSONResponse, HTMLResponse, Response
+    from starlette.responses import JSONResponse, HTMLResponse, Response  # noqa: F401 (re-exported)
     from starlette.requests import Request
-    from starlette.routing import Route, WebSocketRoute
+    from starlette.routing import Route, WebSocketRoute  # noqa: F401 (re-exported)
     from starlette.websockets import WebSocket
-    from starlette.types import ASGIApp, Receive, Scope, Send
+    from starlette.types import ASGIApp, Receive, Scope, Send  # noqa: F401 (re-exported)
     HAS_ASGI = True
 except ImportError:
     HAS_ASGI = False
@@ -273,8 +271,7 @@ class MoonTwinAPI:
             parsed_agent, clean_message = self.engine.parse_agent_prefix(message)
             if parsed_agent:
                 explicit_agent = parsed_agent
-        else:
-            clean_message = message
+                message = clean_message  # strip the agent prefix before routing
 
         # Process
         result = await self.engine.process_message(
@@ -315,8 +312,7 @@ class MoonTwinAPI:
             parsed_agent, clean_message = self.engine.parse_agent_prefix(message)
             if parsed_agent:
                 explicit_agent = parsed_agent
-        else:
-            clean_message = message
+                message = clean_message  # strip the agent prefix before routing
         result = await self.engine.process_message(
             message, session_id=session_id, explicit_agent=explicit_agent,
         )
@@ -596,7 +592,7 @@ if __name__ == "__main__":
 
         print("=== Route Test ===")
         result = api_agent_router("write a python script to scan ports")
-        print(f"  Query: write a python script to scan ports")
+        print("  Query: write a python script to scan ports")
         print(f"  Routed to: {result['agent']}")
         print(f"  Persona: {result['persona']['description'][:60]}")
         print()
