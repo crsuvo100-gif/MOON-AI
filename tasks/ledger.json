@@ -3,9 +3,9 @@
   "entries": {
     "06a3db6055fc": {
       "file": "tasks/06a3db6055fc.json",
-      "status": "FAILED",
+      "status": "COMPLETED",
       "recorded_at": "2026-12-04T06:38:23.609105+00:00",
-      "note": "Timed out before completing."
+      "note": "Resolved 2026-12-07: original run timed out at 180s (agent supervised cancel); the question it was answering was then answered directly — app/tools/system_info_tool.py exists."
     },
     "1a12a8f": {
       "file": "tasks/1a12a8f.json",
