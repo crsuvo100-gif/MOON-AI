@@ -17,6 +17,14 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 
+class GitHubSearchUnavailable(RuntimeError):
+    """The GitHub search endpoint could not be reached or refused the request.
+
+    Distinct from "search succeeded but found nothing": callers must not
+    present a transport/auth failure to the agent as an empty result set.
+    """
+
+
 @dataclass
 class RepoCandidate:
     full_name: str
@@ -55,8 +63,8 @@ class GitHubRetriever:
             from app.tools.github_feed import search_github
             raw = search_github(query, limit=limit)
         except Exception as exc:  # noqa: BLE001
-            logger.info("github search unavailable: %s", exc)
-            return []
+            logger.warning("github search unavailable: %s", exc)
+            raise GitHubSearchUnavailable(f"{type(exc).__name__}: {exc}") from exc
         out = [RepoCandidate(full_name=r["full_name"], url=r["url"],
                              default_branch=r.get("default_branch", "main"),
                              stars=r.get("stars", 0)) for r in raw]

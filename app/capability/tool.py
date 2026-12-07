@@ -16,6 +16,7 @@ import json
 import logging
 from typing import Any
 
+from app.capability.github_retriever import GitHubSearchUnavailable
 from app.tools.base import BaseTool
 
 logger = logging.getLogger(__name__)
@@ -65,9 +66,14 @@ class CapabilityManagerTool(BaseTool):
                     "[capabilities] none registered"
             if a == "search_github":
                 q = query or task or name
-                cands = mgr.search_github(q)
+                try:
+                    cands = mgr.search_github(q)
+                except GitHubSearchUnavailable as exc:
+                    # Distinguish "search failed" from "search found nothing"
+                    # so the agent can tell a network/auth problem from a real miss.
+                    return f"[github] GitHub search unavailable: {exc}"
                 if not cands:
-                    return f"[github] no candidates for '{q}' (or search unavailable)"
+                    return f"[github] GitHub search returned no candidates for '{q}'"
                 return "GITHUB CANDIDATES:\n" + "\n".join(
                     f"- {c['full_name']} stars={c.get('stars',0)} "
                     f"trust={c.get('trust_score',0)} flags={list(c.get('flags',[]))}"
