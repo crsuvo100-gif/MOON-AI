@@ -175,6 +175,11 @@
       "file": "tasks/bae1aac.json",
       "status": "COMPLETED",
       "recorded_at": "2026-12-07T14:26:59+00:00"
+    },
+    "1a12a8f": {
+      "file": "tasks/1a12a8f.json",
+      "status": "BLOCKED",
+      "recorded_at": "2026-12-07T14:32:00+00:00"
     }
   }
 }
