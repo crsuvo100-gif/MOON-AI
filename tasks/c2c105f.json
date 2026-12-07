@@ -1,0 +1,23 @@
+{
+  "task_id": "c2c105f",
+  "summary": "Fix image-processing test collection: the Pillow import ran before pytest.importorskip, so a clean env without the optional dependency errored at collection instead of skipping",
+  "status": "COMPLETED",
+  "commit": "c2c105f",
+  "branch": "main",
+  "files_changed": [
+    "tests/test_image_processing_tool.py",
+    "tests/test_image_processing_base_tool.py"
+  ],
+  "verification": {
+    "3.10 fast tier (CI venv + pillow 11.3.0)": "exit 0, 100%, 1 skipped",
+    "3.10 slow/e2e tier": "exit 0, 100%, 1 skipped",
+    "3.14 fast tier": "exit 0, 100%, 1 skipped",
+    "3.14 slow/e2e tier": "exit 0, 100%, 1 skipped",
+    "ruff check (both changed files)": "All checks passed!"
+  },
+  "left_alone": [
+    "ruff format --check: both files were already unformatted before this change (not a CI gate)",
+    "sandbox has a broken /usr/lib/python3/dist-packages/PIL; the 3.10 venv now carries a working pillow 11.3.0 so the image tests actually execute there (Pillow is not a project dependency)"
+  ],
+  "recorded_at": "2026-12-07T14:01:00+00:00"
+}
