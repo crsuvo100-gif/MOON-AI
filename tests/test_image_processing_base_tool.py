@@ -9,9 +9,13 @@ never overwrite an existing file, and alpha is handled when writing JPEG.
 import asyncio
 
 import pytest
-from PIL import Image
 
+# Pillow is an optional dependency (requirements-optional.txt). Skip the whole
+# module when it is absent instead of erroring at collection, which used to
+# happen *before* the importorskip and turned a clean CI env red.
 pytest.importorskip("PIL.Image", reason="image_processing tests need Pillow")
+
+from PIL import Image  # noqa: E402  (must follow the skip above)
 
 from app.tools.image_processing import ImageProcessingTool  # noqa: E402
 
