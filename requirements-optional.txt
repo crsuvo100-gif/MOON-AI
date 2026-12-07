@@ -40,7 +40,7 @@ pypdf>=4.2
 f5-tts>=1.1
 openai>=2.53
 vosk>=0.3
-pyaudio>=0.2
+pyaudio>=0.2.14
 
 # Runtime extras moved from requirements.txt (optional; degraded gracefully):
 asyncpg>=0.29
