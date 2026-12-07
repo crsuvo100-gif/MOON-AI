@@ -16,7 +16,11 @@
     "pytest tests -q -m 'slow or e2e' (CI's second invocation)": "109 passed",
     "note": "verified on the pushed tree f3d4a5c plus this change; the change itself only alters the CI install line and cannot affect the test suite"
   },
-  "remediation": "Either `gh auth refresh -s workflow && git push` with this commit back on main, or apply the diff in the GitHub web UI and commit to main. The commit is preserved on branch wip/ci-test-extra.",
+  "remediation": "1) On your machine: `gh auth refresh -h github.com -s workflow` (opens a device flow; enter the one-time code gh prints), then `git push wip/ci-test-extra:main`. 2) Or apply the diff below in the GitHub web UI and commit to main.",
   "diff": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex a9e6001..a3e322a 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -13,10 +13,10 @@ jobs:\n         uses: actions/setup-python@v5\n         with:\n           python-version: '3.10'\n-      - name: Install (editable)\n+      - name: Install (editable, with test extras)\n         run: |\n           python -m pip install --upgrade pip wheel\n-          pip install -e .\n+          pip install -e \".[test]\"\n           # Pin the quality-gate tools so a green run is reproducible\n           # (ruff's default rule set and mypy's checks change between releases).\n           pip install ruff==0.17.3 mypy==2.4.0 pytest==9.1.1",
-  "recorded_at": "2026-12-07T14:32:00+00:00"
+  "recorded_at": "2026-12-07T14:32:00+00:00",
+  "attempts": [
+    "2026-12-07T14:32Z: `gh auth refresh -s workflow` - rejected as an invalid scope.",
+    "2026-12-07T14:40Z: `gh auth refresh -h github.com -s workflow` - entered the device flow (code 6355-A609, url github.com/login/device) but clipboard handoff failed and the token still reports 'delete_repo, gist, project, read:org, repo', so the push was not retried."
+  ]
 }
