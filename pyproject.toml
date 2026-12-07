@@ -90,6 +90,8 @@ app = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_files = ["test_*.py"]
+norecursedirs = [".git", "Workflow/downloads", "scaffold"]
 pythonpath = ["app"]
 addopts = "-q -m \"not slow and not e2e\""
 asyncio_mode = "auto"
