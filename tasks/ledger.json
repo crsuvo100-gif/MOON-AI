@@ -1,185 +1,204 @@
 {
   "version": 1,
   "entries": {
-    "TEST-001": {
-      "file": "tasks/TEST-001.json",
+    "06a3db6055fc": {
+      "file": "tasks/06a3db6055fc.json",
+      "status": "FAILED",
+      "recorded_at": "2026-12-04T06:38:23.609105+00:00",
+      "note": "Timed out before completing."
+    },
+    "1a12a8f": {
+      "file": "tasks/1a12a8f.json",
+      "status": "APPLIED",
+      "recorded_at": "2026-12-07T14:32:00+00:00",
+      "note": "Closed: CI build job installs the `test` extra so the image-processing suite runs; ruff 23 -> 0."
+    },
+    "2a241b12b001": {
+      "file": "tasks/2a241b12b001.json",
       "status": "COMPLETED",
-      "recorded_at": "2026-10-27T08:39:08.470797+00:00"
+      "recorded_at": "2026-12-05T15:15:59.235434+00:00"
     },
     "2b4b5fbbef72": {
       "file": "tasks/2b4b5fbbef72.json",
       "status": "COMPLETED",
       "recorded_at": "2026-11-25T07:13:26.143562+00:00"
     },
-    "bbf484fd5c3f": {
-      "file": "tasks/bbf484fd5c3f.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-25T08:18:09.126120+00:00"
-    },
-    "6ba62f58c4a0": {
-      "file": "tasks/6ba62f58c4a0.json",
-      "status": "RUNNING",
-      "recorded_at": "2026-11-25T08:27:43.170571+00:00"
-    },
     "2c73c7c811d7": {
       "file": "tasks/2c73c7c811d7.json",
       "status": "COMPLETED",
       "recorded_at": "2026-11-25T08:54:29.685829+00:00"
     },
-    "9c312f72c987": {
-      "file": "tasks/9c312f72c987.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-25T20:13:50.125968+00:00"
-    },
-    "854bdd9ae47d": {
-      "file": "tasks/854bdd9ae47d.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T17:07:56.207337+00:00"
-    },
-    "b1791b7781a9": {
-      "file": "tasks/b1791b7781a9.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T17:18:28.727435+00:00"
-    },
-    "c2b17ab39fe6": {
-      "file": "tasks/c2b17ab39fe6.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T17:18:56.817765+00:00"
-    },
-    "b767baa50b84": {
-      "file": "tasks/b767baa50b84.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T17:26:58.417717+00:00"
-    },
-    "412be9f31f37": {
-      "file": "tasks/412be9f31f37.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T17:41:22.339377+00:00"
-    },
-    "ac3bc1423ff5": {
-      "file": "tasks/ac3bc1423ff5.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T17:41:59.193884+00:00"
+    "2d8464a7c5ed": {
+      "file": "tasks/2d8464a7c5ed.json",
+      "status": "STALE",
+      "recorded_at": "2026-11-27T11:08:44.885461+00:00",
+      "note": "Interrupted/abandoned harness probe; no work product."
     },
     "33de2dff82dd": {
       "file": "tasks/33de2dff82dd.json",
       "status": "COMPLETED",
       "recorded_at": "2026-11-30T17:46:25.430497+00:00"
     },
+    "412be9f31f37": {
+      "file": "tasks/412be9f31f37.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T17:41:22.339377+00:00"
+    },
     "5c7883c426ce": {
       "file": "tasks/5c7883c426ce.json",
       "status": "COMPLETED",
       "recorded_at": "2026-11-30T17:48:06.099089+00:00"
-    },
-    "dba90016e257": {
-      "file": "tasks/dba90016e257.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T17:48:08.816489+00:00"
-    },
-    "a9a2e660e669": {
-      "file": "tasks/a9a2e660e669.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T18:08:44.241073+00:00"
-    },
-    "98b9f24f5d96": {
-      "file": "tasks/98b9f24f5d96.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T18:09:36.723480+00:00"
-    },
-    "97b5ec4150f8": {
-      "file": "tasks/97b5ec4150f8.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T18:09:39.334496+00:00"
-    },
-    "c27f0a110295": {
-      "file": "tasks/c27f0a110295.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-11-30T18:10:05.533494+00:00"
     },
     "64a881873873": {
       "file": "tasks/64a881873873.json",
       "status": "COMPLETED",
       "recorded_at": "2026-12-04T02:27:41.652102+00:00"
     },
-    "06a3db6055fc": {
-      "file": "tasks/06a3db6055fc.json",
-      "status": "FAILED",
-      "recorded_at": "2026-12-04T06:38:23.609105+00:00"
-    },
     "66de11b89a11": {
       "file": "tasks/66de11b89a11.json",
       "status": "COMPLETED",
       "recorded_at": "2026-12-04T06:40:06.870251+00:00"
     },
-    "ad6245f50893": {
-      "file": "tasks/ad6245f50893.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-12-04T10:50:00.690274+00:00"
-    },
-    "939af7068d97": {
-      "file": "tasks/939af7068d97.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-12-05T19:54:41.316048+00:00"
-    },
-    "8d3855d37fbe": {
-      "file": "tasks/8d3855d37fbe.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-12-05T19:55:16.837159+00:00"
-    },
-    "9c16b2b5be29": {
-      "file": "tasks/9c16b2b5be29.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-12-05T19:56:34.385461+00:00"
-    },
-    "d43f4ac5aaf2": {
-      "file": "tasks/d43f4ac5aaf2.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-12-05T19:56:59.369692+00:00"
-    },
-    "e583f339b25d": {
-      "file": "tasks/e583f339b25d.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-12-05T19:57:12.015015+00:00"
-    },
-    "b9176a5c3179": {
-      "file": "tasks/b9176a5c3179.json",
-      "status": "COMPLETED",
-      "recorded_at": "2026-12-05T20:42:36.617901+00:00"
+    "6ba62f58c4a0": {
+      "file": "tasks/6ba62f58c4a0.json",
+      "status": "STALE",
+      "recorded_at": "2026-11-25T08:27:43.170571+00:00",
+      "note": "Interrupted/abandoned harness probe; no work product."
     },
     "6ceaef0813b3": {
       "file": "tasks/6ceaef0813b3.json",
       "status": "COMPLETED",
       "recorded_at": "2026-12-05T20:43:19.778805+00:00"
     },
+    "854bdd9ae47d": {
+      "file": "tasks/854bdd9ae47d.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T17:07:56.207337+00:00"
+    },
+    "8d3855d37fbe": {
+      "file": "tasks/8d3855d37fbe.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-05T19:55:16.837159+00:00"
+    },
+    "939af7068d97": {
+      "file": "tasks/939af7068d97.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-05T19:54:41.316048+00:00"
+    },
+    "97b5ec4150f8": {
+      "file": "tasks/97b5ec4150f8.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T18:09:39.334496+00:00"
+    },
+    "98b9f24f5d96": {
+      "file": "tasks/98b9f24f5d96.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T18:09:36.723480+00:00"
+    },
+    "9c16b2b5be29": {
+      "file": "tasks/9c16b2b5be29.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-05T19:56:34.385461+00:00"
+    },
+    "9c312f72c987": {
+      "file": "tasks/9c312f72c987.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-25T20:13:50.125968+00:00"
+    },
+    "TEST-001": {
+      "file": "tasks/TEST-001.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-10-27T08:39:08.470797+00:00"
+    },
     "a671e02d9bbb": {
       "file": "tasks/a671e02d9bbb.json",
       "status": "COMPLETED",
       "recorded_at": "2026-12-06T21:47:03.332252+00:00"
+    },
+    "a9a2e660e669": {
+      "file": "tasks/a9a2e660e669.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T18:08:44.241073+00:00"
+    },
+    "ac3bc1423ff5": {
+      "file": "tasks/ac3bc1423ff5.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T17:41:59.193884+00:00"
+    },
+    "ad6245f50893": {
+      "file": "tasks/ad6245f50893.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-04T10:50:00.690274+00:00"
+    },
+    "b1791b7781a9": {
+      "file": "tasks/b1791b7781a9.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T17:18:28.727435+00:00"
+    },
+    "b38fafa4f62b": {
+      "file": "tasks/b38fafa4f62b.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-05T12:01:04.658022+00:00"
     },
     "b6b6b7e": {
       "file": "tasks/b6b6b7e.json",
       "status": "COMPLETED",
       "recorded_at": "2026-12-07T00:00:00+00:00"
     },
-    "c2c105f": {
-      "file": "tasks/c2c105f.json",
+    "b767baa50b84": {
+      "file": "tasks/b767baa50b84.json",
       "status": "COMPLETED",
-      "recorded_at": "2026-12-07T14:01:00+00:00"
+      "recorded_at": "2026-11-30T17:26:58.417717+00:00"
     },
-    "dcc2903": {
-      "file": "tasks/dcc2903.json",
+    "b9176a5c3179": {
+      "file": "tasks/b9176a5c3179.json",
       "status": "COMPLETED",
-      "recorded_at": "2026-12-07T14:26:59+00:00"
+      "recorded_at": "2026-12-05T20:42:36.617901+00:00"
     },
     "bae1aac": {
       "file": "tasks/bae1aac.json",
       "status": "COMPLETED",
       "recorded_at": "2026-12-07T14:26:59+00:00"
     },
-    "1a12a8f": {
-      "file": "tasks/1a12a8f.json",
-      "status": "BLOCKED",
-      "recorded_at": "2026-12-07T14:32:00+00:00"
+    "bbf484fd5c3f": {
+      "file": "tasks/bbf484fd5c3f.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-25T08:18:09.126120+00:00"
+    },
+    "c27f0a110295": {
+      "file": "tasks/c27f0a110295.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T18:10:05.533494+00:00"
+    },
+    "c2b17ab39fe6": {
+      "file": "tasks/c2b17ab39fe6.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T17:18:56.817765+00:00"
+    },
+    "c2c105f": {
+      "file": "tasks/c2c105f.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-07T14:01:00+00:00"
+    },
+    "d43f4ac5aaf2": {
+      "file": "tasks/d43f4ac5aaf2.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-05T19:56:59.369692+00:00"
+    },
+    "dba90016e257": {
+      "file": "tasks/dba90016e257.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-11-30T17:48:08.816489+00:00"
+    },
+    "dcc2903": {
+      "file": "tasks/dcc2903.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-07T14:26:59+00:00"
+    },
+    "e583f339b25d": {
+      "file": "tasks/e583f339b25d.json",
+      "status": "COMPLETED",
+      "recorded_at": "2026-12-05T19:57:12.015015+00:00"
     }
   }
 }

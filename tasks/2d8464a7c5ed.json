@@ -6,13 +6,13 @@
   "agent_id": "auto",
   "project_id": "MOON",
   "scope": "TASK",
-  "task_status": "RUNNING",
-  "result": "",
+  "task_status": "STALE",
+  "result": "Interrupted probe trace from 2026-11-27; no completion event and no work product. Closed as STALE for ledger accuracy; raw trace untouched in substance.",
   "exit_code": null,
   "start_time": 1795777724.880126,
   "end_time": null,
   "created_at": 1795777724.8801556,
-  "updated_at": 1795777724.8801558,
+  "updated_at": "2026-12-07T16:31:48.295924+00:00",
   "tags": [
     "hermes-rule",
     "started"
