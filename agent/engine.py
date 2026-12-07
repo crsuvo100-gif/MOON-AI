@@ -1003,9 +1003,18 @@ async def _tool_hash_ops(args: dict) -> dict:
         for hasher in hashers.values():
             hasher.update(payload)
         return {"size": len(payload), "hashes": {n: h.hexdigest() for n, h in hashers.items()}}
+    if isinstance(data, str):
+        payload = data.encode("utf-8")
+    elif isinstance(data, (bytes, bytearray)):
+        payload = bytes(data)
+    else:
+        # Only reachable with neither a file_path nor a usable inline value;
+        # the check above already rejects everything else, so this is a guard
+        # rather than a new failure mode.
+        return {"error": "data must be a string or bytes"}
     for hasher in hashers.values():
-        hasher.update(bytes(data))
-    return {"size": len(bytes(data)), "hashes": {n: h.hexdigest() for n, h in hashers.items()}}
+        hasher.update(payload)
+    return {"size": len(payload), "hashes": {n: h.hexdigest() for n, h in hashers.items()}}
 
 
 async def _tool_file_write(args: dict) -> dict:
@@ -1794,6 +1803,8 @@ async def _tool_data_export(args: dict) -> dict:
         if action == "excel":
             wb = openpyxl.Workbook()
             ws = wb.active
+            if ws is None:  # openpyxl stubs type `active` as Optional[Worksheet]
+                return {"error": "excel export: workbook has no active worksheet"}
             ws.title = sheet_name
             if data:
                 ws.append(fieldnames)

@@ -138,6 +138,7 @@ def test_flip_horizontal_and_vertical(tmp_path):
     source = tmp_path / "d.png"
     image = Image.new("RGB", (2, 2), (255, 255, 255))
     pixels = image.load()
+    assert pixels is not None  # Pillow's stubs are Optional; it is never None here
     pixels[0, 0], pixels[1, 0] = (255, 0, 0), (0, 0, 255)
     pixels[0, 1], pixels[1, 1] = (0, 255, 0), (255, 255, 0)
     image.save(source)

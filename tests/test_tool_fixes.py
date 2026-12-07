@@ -194,7 +194,7 @@ async def test_file_read_short_file_is_not_truncated(tmp_path: Path) -> None:
 
 
 def test_tool_defs_are_wrapped_function_callings_and_include_hash_ops() -> None:
-    defs = engine_module.AgentEngine._build_tool_defs(None, [])
+    defs = engine_module.default_engine._build_tool_defs([])
     by_name = {d["function"]["name"]: d["function"] for d in defs}
     assert "hash_ops" in by_name
     spec = by_name["hash_ops"]
