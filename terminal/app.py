@@ -28,10 +28,6 @@ try:
     from rich.panel import Panel
     from rich.table import Table
     from rich.text import Text
-    from rich.layout import Layout
-    from rich.live import Live
-    from rich.align import Align
-    from rich.spinner import Spinner
     HAS_RICH = True
 except ImportError:
     HAS_RICH = False
@@ -44,14 +40,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.engine import (
+from agent.engine import (  # noqa: E402 - project root is on sys.path above
     AgentEngine,
     default_engine,
     cmd_agent_list,
     cmd_agent_route,
-    api_agent_process,
-    api_agent_list,
-    api_agent_router,
 )
 
 
@@ -293,7 +286,7 @@ class MoonTerminal:
 
         cprint(Panel(
             response,
-            title=f"[bold magenta]RESPONSE[/bold magenta]",
+            title="[bold magenta]RESPONSE[/bold magenta]",
             border_style="magenta",
         ))
 
@@ -366,7 +359,6 @@ class MoonTerminal:
         if not hasattr(self, "ws"):
             return None
         try:
-            import websockets
             msg = {"text": message, "session_id": self.session_id, "agent": agent}
             await self.ws.send_json(msg)
             response = await self.ws.recv_json()

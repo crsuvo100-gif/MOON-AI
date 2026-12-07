@@ -9,7 +9,6 @@ Reads TENOR_API_KEY from the environment. Writes only inside this folder.
 import argparse
 import csv
 import hashlib
-import io
 import os
 import re
 import sys

@@ -111,7 +111,7 @@ class PolicyEngine:
         return decision
 
     def check_tool(self, tool: Any) -> PolicyDecision:
-        name = getattr(tool, "qualified_name", None) or getattr(tool, "name", "")
+        name = str(getattr(tool, "qualified_name", None) or getattr(tool, "name", "") or "")
         return self.check(
             name,
             dangerous=bool(

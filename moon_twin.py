@@ -47,13 +47,11 @@ if ROOT not in sys.path:
 # Agent engine & terminal
 # ---------------------------------------------------------------------------
 
-from agent.engine import (
-    AgentEngine,
-    default_engine,
+from agent.engine import (  # noqa: E402 - project root is on sys.path above
     cmd_agent_list,
     cmd_agent_route,
 )
-from terminal.app import MoonTerminal
+from terminal.app import MoonTerminal  # noqa: E402 - root is on sys.path above
 
 # ---------------------------------------------------------------------------
 # Version

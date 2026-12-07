@@ -18,7 +18,9 @@ class SchemaValidationError(ValueError):
         super().__init__("; ".join(errors) if errors else "schema validation failed")
 
 
-_TYPE_CHECKS = {
+_TypeCheck = type | tuple[type, ...]
+
+_TYPE_CHECKS: dict[str, _TypeCheck] = {
     "object": dict,
     "array": list,
     "string": str,

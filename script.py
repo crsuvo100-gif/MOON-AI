@@ -409,7 +409,7 @@ def ensure_env_file(interactive: bool = True) -> None:
     else:
         answers = run_wizard()
     env.write_text(build_env(answers), encoding="utf-8")
-    ok(f".env created with local-first defaults")
+    ok(".env created with local-first defaults")
 
 
 # ---------------------------------------------------------------------------
@@ -459,18 +459,18 @@ def _install_ollama_windows():
 def install_ollama() -> bool:
     """Ensure Ollama is installed and running. Returns True if available."""
     if _ollama_binary_present():
-        print(f"\033[32m[OK]\033[0m  Ollama binary already present")
+        print("\033[32m[OK]\033[0m  Ollama binary already present")
         return True
 
     sysname = platform.system()
     log(f"Ollama not found -- installing on {sysname} ...")
 
     if sysname == "Linux":
-        ok = _install_ollama_linux()
+        _install_ollama_linux()
     elif sysname == "Darwin":
-        ok = _install_ollama_macos()
+        _install_ollama_macos()
     elif sysname == "Windows":
-        ok = _install_ollama_windows()
+        _install_ollama_windows()
     else:
         warn(f"Unsupported platform: {sysname}")
         return False
@@ -664,7 +664,7 @@ def detect_browser() -> None:
                 break
     if found:
         ok(f"Browser detected: {found[0][0]} ({found[0][1]})")
-        log(f"MOON web HUD will open at http://127.0.0.1:8777")
+        log("MOON web HUD will open at http://127.0.0.1:8777")
     else:
         warn("No common browser detected. MOON web HUD still works -- "
              "open http://127.0.0.1:8777 manually in any browser.")
@@ -760,7 +760,7 @@ examples:
           "╚══════════════════════════════════════════════════════════════════╝\033[0m\n")
 
     log("=== MOON ONE-Click INSTALLER ===")
-    py = check_python()
+    check_python()
     vpy = make_venv()
     ensure_env_file(interactive=not args.yes)
 

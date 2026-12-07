@@ -1,4 +1,3 @@
-import pytest
 
 def test_greeter():
     assert True
