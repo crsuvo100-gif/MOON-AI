@@ -1,0 +1,20 @@
+{
+  "task_id": "dcc2903",
+  "summary": "Add a `test` extra (pytest + Pillow) so the suite can be run with the optional deps present",
+  "status": "COMPLETED",
+  "commit": "dcc2903",
+  "branch": "main",
+  "files_changed": [
+    "pyproject.toml"
+  ],
+  "verification": {
+    "clean venv `pip install -e \".[test]\"`": "build and import succeed",
+    "pytest tests (clean venv)": "exit 0, full fast suite green with Pillow 13.0.0",
+    "reason": "the image-processing tests import PIL directly and skip when it is absent, so the suite is only as good as whatever Pillow happens to be installed"
+  },
+  "recorded_at": "2026-12-07T14:26:59+00:00",
+  "left_alone": [
+    "requirements-optional.txt still lists Pillow separately; the `test` extra deliberately adds pillow>=10.3 on top so dev and the optional dep cannot drift",
+    "CI installs this extra in its own commit, which is still pending a push (GitHub rejects workflow-file changes from an OAuth token without the `workflow` scope)"
+  ]
+}

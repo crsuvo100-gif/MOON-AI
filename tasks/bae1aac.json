@@ -1,0 +1,26 @@
+{
+  "task_id": "bae1aac",
+  "summary": "Skip image-processing tests when Pillow is missing OR broken instead of erroring at collection/import, and cover the two other Pillow-importing tests",
+  "status": "COMPLETED",
+  "commit": "bae1aac",
+  "branch": "main",
+  "files_changed": [
+    "tests/test_image_processing_tool.py",
+    "tests/test_image_processing_base_tool.py",
+    "tests/test_tool_fixes.py",
+    "tests/security/test_media_boundaries.py"
+  ],
+  "verification": {
+    "pytest tests, clean venv, Pillow uninstalled": "exit 0, 5 skips (both image modules, qr_generator test, media-boundaries resize test, optional UI test), 0 failures/errors",
+    "pytest tests, clean venv, Pillow 13.0.0": "exit 0, image tests run and pass (34 image tests in the two modules)",
+    "ruff check (4 changed files)": "All checks passed!",
+    "pyrefly check (4 changed files)": "0 errors",
+    "pytest tests, repo .venv (Pillow 13.0.0)": "exit 0"
+  },
+  "recorded_at": "2026-12-07T14:26:59+00:00",
+  "root_cause": "pytest.importorskip only converts ModuleNotFoundError into a skip; a half-installed Pillow (distro build without _imaging, shadowing the real one) raises ImportError from inside PIL, so the test errored instead of skipping",
+  "left_alone": [
+    "ruff format --check still reports reformat hunks in tests/test_tool_fixes.py and tests/security/test_media_boundaries.py, but all of them are pre-existing long lines outside the touched regions (verified identical with the edits stashed); not introduced here",
+    "sandbox system Pillow at /usr/lib/python3/dist-packages is broken (no _imaging); repo .venv has Pillow 13.0.0, so the repo venv is unaffected"
+  ]
+}
