@@ -1,0 +1,29 @@
+{
+  "task_id": "b6b6b7e",
+  "summary": "Repo-wide ruff cleanup: 23 -> 0 findings, plus the last two mypy errors in app/advanced_platform",
+  "status": "COMPLETED",
+  "commit": "b6b6b7e",
+  "branch": "main",
+  "files_changed": [
+    "app/advanced_platform/policy.py",
+    "app/advanced_platform/schemas.py",
+    "gifs/download.py",
+    "moon_twin.py",
+    "script.py",
+    "terminal/app.py",
+    "test_build_check.py",
+    "verify/test_build_check.py",
+    "scaffold/test_build_check.py"
+  ],
+  "verification": {
+    "ruff check .": "All checks passed!",
+    "mypy app": "Success: no issues found in 371 source files",
+    "pyrefly check": "0 errors (116 warnings, 68 suppressed)",
+    "pytest tests": "all passed, 1 skipped"
+  },
+  "left_alone": [
+    "ruff format --check: 478 files unformatted (pre-existing, not a CI gate)",
+    "tasks/06a3db6055fc FAILED row dated 2026-12-04 (unrelated legacy task)"
+  ],
+  "recorded_at": "2026-12-07T00:00:00+00:00"
+}
