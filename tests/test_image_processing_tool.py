@@ -12,9 +12,14 @@ import asyncio
 import pytest
 
 # Pillow is an optional dependency (requirements-optional.txt). Skip the whole
-# module when it is absent/broken instead of erroring at collection, which used
-# to happen *before* the importorskip and turned a clean CI env red.
-pytest.importorskip("PIL.Image", reason="image_processing tests need Pillow")
+# module when it is missing *or broken* instead of erroring at collection: a
+# half-installed Pillow (e.g. a distro build without its C extension) raises
+# ImportError, which pytest.importorskip does not always convert into a skip.
+# The import must stay below the guard, hence noqa: E402.
+try:
+    import PIL.Image  # noqa: F401
+except ImportError:
+    pytest.skip("image_processing tests need Pillow", allow_module_level=True)
 
 from PIL import Image  # noqa: E402  (must follow the skip above)
 

@@ -33,9 +33,22 @@ async def test_document_and_ocr_tools_reject_paths_outside_root(tmp_path):
     assert "path escapes" in await ocr.execute(path="../secret.png")
 
 
+def _pillow():
+    """Return PIL.Image, skipping the test when Pillow is missing or broken.
+
+    pytest.importorskip only turns ModuleNotFoundError into a skip; a broken
+    Pillow build (missing C extension) raises ImportError from inside PIL.
+    """
+    try:
+        import PIL.Image as image_module
+    except ImportError:
+        pytest.skip("image_processing tests need Pillow")
+    return image_module
+
+
 @pytest.mark.asyncio
 async def test_image_resize_is_bounded_and_never_overwrites(tmp_path):
-    image_module = pytest.importorskip("PIL.Image")
+    image_module = _pillow()
     source = tmp_path / "input.png"
     image_module.new("RGB", (20, 10), color="red").save(source)
     tool = ImageProcessingTool(enabled=True, allowed_root=str(tmp_path))

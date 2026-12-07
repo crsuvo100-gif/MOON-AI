@@ -145,6 +145,12 @@ async def test_hash_ops_file_path_wins_over_data() -> None:
 
 async def test_qr_generator_writes_png(tmp_path: Path) -> None:
     pytest.importorskip("qrcode", reason="qrcode is a declared dependency; install the package first")
+    # qr_generator renders through Pillow (an optional dependency); skip rather
+    # than fail when it is missing or broken, mirroring the image test modules.
+    try:
+        import PIL.Image  # noqa: F401
+    except ImportError:
+        pytest.skip("qr_generator needs Pillow")
     payload = "https://example.com/moon-qr"
     out = tmp_path / "qr.png"
     res = await _run("qr_generator", {"data": payload, "output": str(out), "size": 240, "error_correction": "H"})
