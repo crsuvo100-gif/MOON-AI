@@ -44,5 +44,5 @@ mcp>=1.20,<2
 # Runtime extras imported directly by the app (ASGI helpers, WebSocket gate).
 # Keep a single, strongest bound per package: duplicate lower bounds elsewhere
 # in this file are silently ignored by pip and only confuse dependency audits.
-starlette>=0.27
+starlette>=1.7.0
 websockets>=10.0
