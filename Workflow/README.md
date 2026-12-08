@@ -25,7 +25,7 @@ Actions list at <https://github.com/marketplace>.
 | `actions/` | 20 Action JSON records |
 | `marketplace_lists.json` | The two list slugs and their order |
 | `refresh_marketplace.py` | Re-captures the two live Marketplace views (stdlib, no auth) |
-| `install_manifest.md` | Curated install order for the current 20 Apps (nothing installed yet) |
+| `install_manifest.md` | Curated install order for the current 20 Apps (Snyk live; other 19 Apps not installed) |
 | `clone_actions.py` | Resumable, pin-aware shallow-clone runner for the 20 Actions |
 | `downloads/actions.csv` | Clone index for the 20 Action sources |
 | `downloads/source/` | 20 Action clones + 4 legacy app clones |
