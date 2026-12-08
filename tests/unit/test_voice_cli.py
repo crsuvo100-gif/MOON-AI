@@ -13,6 +13,7 @@ import main as moon_main
 class _FakeVoice:
     tts_ok = True
     stt_ok = False
+    speak_result: str | None = "/tmp/fake_voice.wav"
     spoken: list[str] = []
 
     def available(self) -> bool:
@@ -21,8 +22,10 @@ class _FakeVoice:
     def stt_available(self) -> bool:
         return type(self).stt_ok
 
-    def speak(self, text: str) -> None:
+    async def speak(self, text: str):
+        # Mirror the real app.voice.Voice API: async, returns a WAV path.
         type(self).spoken.append(text)
+        return type(self).speak_result
 
 
 class _FakeEngine:
@@ -34,6 +37,7 @@ class _FakeEngine:
 def _reset_fake_voice(monkeypatch):
     _FakeVoice.tts_ok = True
     _FakeVoice.stt_ok = False
+    _FakeVoice.speak_result = "/tmp/fake_voice.wav"
     _FakeVoice.spoken = []
     monkeypatch.setattr("app.voice.Voice", _FakeVoice)
     monkeypatch.setattr("app.voice_engine.VoiceEngine", _FakeEngine)
@@ -58,6 +62,12 @@ def test_voice_say_without_backend_fails_cleanly(capsys):
     assert moon_main._cmd_voice("say", "hello moon") == 1
     assert "unavailable" in capsys.readouterr().err
     assert _FakeVoice.spoken == []
+
+
+def test_voice_say_reports_backend_failure(capsys):
+    _FakeVoice.speak_result = None
+    assert moon_main._cmd_voice("say", "hello moon") == 1
+    assert "produced no audio" in capsys.readouterr().err
 
 
 def test_voice_say_requires_text():

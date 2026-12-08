@@ -228,7 +228,21 @@ def _cmd_voice(action: str = "status", text: str | None = None) -> int:
                 file=sys.stderr,
             )
             return 1
-        voice.speak(text)
+        # Voice.speak is async (returns a WAV path or None); drive it from
+        # this sync CLI instead of dropping the coroutine.
+        import inspect
+
+        result = voice.speak(text)
+        if inspect.iscoroutine(result):
+            result = asyncio.run(result)
+        if not result:
+            print(
+                "Voice output failed: TTS backend produced no audio "
+                "(see logs for the underlying espeak failure).",
+                file=sys.stderr,
+            )
+            return 1
+        print(f"Voice audio: {result}")
         return 0
     print(f"Voice TTS (fallback) available: {voice.available()}")
     print(f"Voice STT (microphone) available: {voice.stt_available()}")
