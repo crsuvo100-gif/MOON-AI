@@ -240,7 +240,7 @@ path · **Unverified** = exists, needs a live check.
 
 | Capability | Where | Status | Evidence / note |
 | --- | --- | --- | --- |
-| Voice input/output | `app/voice.py`, `app/voice_engine.py` | Gap | documented as not wired; no CLI/Makefile path |
+| Voice input/output | `app/voice.py`, `app/voice_engine.py`, `main.py` (`moon voice`) | Full (CLI status/say; backends honest-reported) | Stage B 2026-12-08: wired `moon voice status\|say` in `main.py`; live status verified (espeak TTS available, STT/Kokoro unavailable reported, not silent); `tests/unit/test_voice_cli.py` |
 | GitHub integration | connector layer | Unverified | needs a configured token/repo; not attempted (secrets) |
 | Telegram bridge | `app/connector/` | Unverified | no live check |
 | ACP bridge to the editor | `.vscode/extensions.json`, `automaitiq.hermes-agent` | Unverified | extension active in the running window |
@@ -253,10 +253,32 @@ path · **Unverified** = exists, needs a live check.
 | Terminal token gate (default off) | `app/terminal_interface.py:196` | Full | documented; aliases accepted |
 | Public paths (`/api/health`, `/health`, docs) | `app/terminal_interface.py:199` | Full | intentional |
 | CORS default | `127.0.0.1:8777` | Full | documented |
-| Secret scanning / dependency audit | — | Missing | not run; see `NEXT_STEPS.md` S-05 |
+| Secret scanning / dependency audit | `.gitleaks.toml`, `.github/workflows/ci.yml` (`secrets` job) | Full | Stage B 2026-12-08: full-history gitleaks (655 commits, 547 findings classified: 534 vendored-doc snapshots, 13 fixtures/placeholders, **0 live credentials**); allowlist committed + CI job added; `pip-audit` clean after `mcp 1.30.0` / `filelock 4.3.3` upgrade (51 env vulns closed) |
 | Structured logging policy | `app/logs/` | Unverified | no policy document found |
 
 ### Deliberately excluded from "verified"
 
 Anything that needs a paid/cloud credential, a physical microphone, or a live
 third-party service is listed as unverified or gap — not as a pass.
+
+---
+
+## Stage B addendum (2026-12-08 execution)
+
+Executed under explicit user approval of all stages (`~/Projects/MOON-AI`,
+branch `chore/compact-task-ledger`). Measured, not copied from older snapshots:
+
+| Area | Stage B result |
+| --- | --- |
+| Baseline rebuild | `make build` PASS (wheel `moon_ai_agent-0.1.0`, sha256 `9b25a78e…`, 976007 bytes); `make compile` PASS; `make verify` **21/21** |
+| Test tiers | Fast tier **1129 passed / 1 skipped**; slow+e2e aggregate **101 passed** (exit 0); total **1230 passed / 1 skipped** |
+| Runtime proof | `moon doctor` PASS (Python 3.14.10, **41 agents / 44 tools**, Ollama reachable); live API `GET /api/health` → HTTP 200 HEALTHY |
+| Voice (former Gap) | `moon voice status\|say` wired in `main.py` (both entry points delegate there); honest backend report; 5 new tests |
+| Deploy units | 10 orphan systemd units referencing the removed `/home/meow/Projects/MOON` path + deleted scripts removed; templated equivalents kept; guard test `tests/unit/test_deploy_units.py` |
+| Secrets / deps | gitleaks full-history: 547 findings → 534 vendored docs, 13 fixtures/placeholders, **0 live**; `.gitleaks.toml` + CI `secrets` job; `pip-audit` env clean after `mcp==1.30.0`, `filelock==4.3.3` (51 vulns closed; `requirements.lock` updated) |
+| Backup / restore | Live round-trip executed: `moon backup` (4,987 items, manifest, `.env` excluded) + `moon restore --confirm-overwrite` exit 0 |
+| Tree hygiene | Duplicate/generated trees moved (not deleted) to gitignored `archive/`: `_MERGED_FROM_OUTER_MOON_AI` (git mv), `build/`, `dist/`, `.venv.moon-ai/`, `.git.moon-preserved/`, root probe scripts. `data/` runtime stores and `Workflow/downloads` vendored corpus intentionally left in place |
+| Acceptance fixture | `tests/test_acceptance_flow.py` copy ignores now exclude `.git*`, `.venv*`, `.moon*`, `.ori`, `_MERGED…`, `Workflow/downloads` (was failing Errno 28 on a 100%-full disk copying preserved git objects) |
+| Connector typecheck | `mypy app` clean after fixing universal `McpConnector`'s invalid `ClientSession(StdioServerTransport)` call (sync adapter now declines explicitly; async path in `app/connector/connectors.py`) |
+| Still unverified | Browser HUD live, Telegram/ACP/cloud live checks, clean-wheel empty-venv install, systemd runtime of remaining templated units, PR #20 external Snyk check (details behind Snyk login; Actions themselves green) |
+

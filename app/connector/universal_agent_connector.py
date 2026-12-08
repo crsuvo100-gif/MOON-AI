@@ -660,15 +660,14 @@ class McpConnector(ConnectorAdapter):
                 "local.exec", "mcp:" + " ".join(cmd[:3])
             ):
                 return False
-            try:
-                self.session = mcp.ClientSession(
-                    mcp.StdioServerTransport(cmd, timeout=10)
-                )
-                self.connected = True
-                return True
-            except Exception:
-                self.connected = False
-                return False
+            # The sync universal adapter cannot drive the async MCP client:
+            # ClientSession needs paired anyio streams from stdio_client().
+            # Real stdio/SSE/streamable-http connections live in the async
+            # app.connector.connectors.McpConnector. (A previous version called
+            # mcp.ClientSession(mcp.StdioServerTransport(...)) -- not a valid
+            # mcp 1.x API -- and always failed into a blanket except.)
+            self.connected = False
+            return False
         else:
             endpoint = self.config.get("endpoint", "")
             if not endpoint or (

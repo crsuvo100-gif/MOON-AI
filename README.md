@@ -90,7 +90,7 @@ See `docs/INSTALLATION.md` and `docs/OFFLINE_MODE.md` for the full runbook.
 | 41 tools (sandboxed) | ✅ Verified |
 | Local memory / knowledge | ✅ Verified |
 | Offline mode | ✅ Verified |
-| Full test suite | ✅ 1095 passed / 2 skipped / 0 failed |
+| Full test suite | ✅ 1230 passed / 1 skipped / 0 failed (2026-12-08 Stage B: fast tier 1129+1 skip, slow/e2e 101) |
 | CI (lint + test + build) | ✅ Green |
 | Cloud (deployment/provisioning) | 🔒 Configured, awaiting approval |
 
@@ -211,7 +211,7 @@ approval; no credentials are requested here.
 12. 🔒 Synchronization (configured, pending test upload)
 13. ✅ Security results (16 PASS / 0 WARN / 0 FAIL)
 14. ✅ Build & compilation (clean)
-15. ✅ Testing results (1095 passed)
+15. ✅ Testing results (1230 passed / 1 skipped — 2026-12-08 Stage B)
 16. 🔒 Deployment results (pending)
 17. ⚙️ Performance results (pending run)
 18. ✅ Infrastructure costs ($0 active)

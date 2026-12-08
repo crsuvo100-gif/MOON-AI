@@ -1,8 +1,38 @@
 import subprocess
 import sys
 from pathlib import Path
+import fnmatch
 import shutil
 import pytest
+
+_SRC_ROOT = Path(__file__).resolve().parents[1]
+
+# Basename patterns excluded from the isolation copy. ".git*"/".venv*" (rather
+# than exact ".git"/".venv") also match preserved trees such as
+# ".git.moon-preserved" and second venvs such as ".venv.moon-ai", which on a
+# full disk previously made this fixture fail with Errno 28 while copying
+# hundreds of MB of objects the acceptance script never reads.
+_IGNORE_PATTERNS = (
+    "__pycache__", "*.pyc", ".git*", ".gitnexus", ".hermes", "node_modules",
+    "archive",
+    ".pre_commit_checkpoint", ".venv*", "build", "dist", "MOON-AI_HOME",
+    "*.egg-info", "backups", "data", "deploy", "skills", "regexr", "voices",
+    "moon_ui", "web", ".claude", ".claude-plugin", ".github", ".vscode",
+    ".pytest_cache", ".moon*", ".ori", "_MERGED_FROM_OUTER_MOON_AI",
+)
+
+
+def _copy_ignore(directory, names):
+    ignored = {
+        name for name in names
+        if any(fnmatch.fnmatch(name, pat) for pat in _IGNORE_PATTERNS)
+    }
+    # Vendored third-party payload (~1.3 GB incl. downloaded sources/binaries)
+    # lives under Workflow/downloads/; the acceptance script's test subset
+    # does not read it, but the tracked Workflow docs/scripts stay copied.
+    if Path(directory) == _SRC_ROOT / "Workflow" and "downloads" in names:
+        ignored.add("downloads")
+    return ignored
 
 @pytest.fixture
 def repo_copy(tmp_path):
@@ -18,13 +48,7 @@ def repo_copy(tmp_path):
         dst,
         symlinks=True,
         ignore_dangling_symlinks=True,
-        ignore=shutil.ignore_patterns(
-            "__pycache__", "*.pyc", ".git", ".gitnexus", ".hermes", "node_modules",
-            ".pre_commit_checkpoint", ".venv", "build", "dist", "MOON-AI_HOME",
-            "*.egg-info", "backups", "data", "deploy", "skills", "regexr", "voices",
-            "moon_ui", "web", ".claude", ".claude-plugin", ".github", ".vscode",
-            ".pytest_cache", ".moon", ".moon_logs",
-        ),
+        ignore=_copy_ignore,
     )
     return dst
 

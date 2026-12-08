@@ -1,0 +1,29 @@
+title = "MOON-AI gitleaks allowlist"
+
+# Stage B (2026-12-08): allowlist derived from a full-history gitleaks scan
+# (547 findings, classified in reports/STAGE_B_DELIVERY_2026-12-08.md):
+#   * 534 findings live in two vendored upstream documentation snapshots
+#     (Unsloth llms-full/llms-txt references under skills/) -- not project code.
+#   * The remaining findings are secret-DETECTION test fixtures (23-char
+#     `sk-...` sample strings inside tests that verify the detectors), dummy
+#     values in test_advanced_platform.py, and one example UUID in docs.
+#   * Two placeholder secrets stay scanned (regex-allowlisted only):
+#     the literal token name in deploy/finish_cloud.sh and the literal
+#     `<TOKEN>` placeholder in tests/test_security.py.
+# No live credentials were found. Anything outside these paths still fails CI.
+
+[allowlist]
+description = "Vendored upstream docs snapshots, secret-detection test fixtures, doc examples, and two literal placeholders (Stage B classification 2026-12-08)"
+paths = [
+    '''skills/mlops/training/unsloth/references/llms-full\.md''',
+    '''skills/mlops/training/unsloth/references/llms-txt\.md''',
+    '''tests/test_cognitive_memory\.py''',
+    '''tests/test_cognitive_memory_full\.py''',
+    '''tests/test_advanced_platform\.py''',
+    '''CYCLONE_TERMINAL_AI_V10/tests/test_cognitive_memory_full\.py''',
+    '''docs/AccessRequests\.md''',
+]
+regexes = [
+    '''^MOON_TERMINAL_TOKEN$''',
+    '''^<TOKEN>$''',
+]

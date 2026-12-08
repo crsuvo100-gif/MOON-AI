@@ -65,3 +65,30 @@ P0 documentation gate completed and merged (see `FEATURE_INVENTORY.md`,
 
 The date-stamped snapshot above remains accurate for HEAD `7e8a8f2`; this log is
 where later measurements are recorded rather than rewriting old numbers.
+
+## Resume log (2026-12-08 — Stage B execution, all stages approved)
+
+Executed on branch `chore/compact-task-ledger` (PR #20 branch) in
+`~/Projects/MOON-AI`. This section supersedes the snapshot rows above where
+they differ (notably: **44 tools**, not 41).
+
+| ID | Item | Result |
+| --- | --- | --- |
+| B-02 | Baseline truth | `make build` + `make compile` PASS; fast tier exit 0; `make verify` **21/21**; `moon doctor` PASS |
+| B-03 | Secrets + dependency audit | gitleaks full history (655 commits): 547 findings classified — 534 vendored Unsloth doc snapshots, 13 test fixtures/placeholders, **0 live credentials**; `.gitleaks.toml` committed, CI `secrets` job added, re-scan with allowlist = 0 findings. `pip-audit`: requirements clean; installed env had 51 vulns (`mcp 1.22.0`, `filelock 3.32.7`) → upgraded to `mcp 1.30.0` / `filelock 4.3.3`, env re-audit **clean**, lockfile updated, 40 connector tests re-passed |
+| B-04 | Orphan systemd units | 10 units pointing at removed `/home/meow/Projects/MOON` + deleted scripts removed (git-recoverable); templated `__MOON_HOME__` units kept; `tests/unit/test_deploy_units.py` guard added |
+| B-05 | Duplicate trees | Move-only archive to gitignored `archive/`: `_MERGED_FROM_OUTER_MOON_AI/` (git mv, 2 tracked files renamed), `build/`, `dist/`, `.venv.moon-ai/`, `.git.moon-preserved/`, root probe scripts. `data/` + `Workflow/downloads` left (runtime stores / vendored corpus) |
+| B-06 | Voice wiring | `moon voice status\|say` added to `main.py` (covers `python -m moon` via delegation); live status: espeak TTS available, STT/Kokoro/F5/XTTS unavailable — reported, not silent; 5 tests in `tests/unit/test_voice_cli.py` |
+| B-07 | Backup/restore proof | `moon backup` → `backups/moon_20261208_152430_123769` (4,987 items + manifest, `.env` excluded); `moon restore --confirm-overwrite` exit 0 |
+| B-08 | Docs reconciliation | `FEATURE_INVENTORY.md` voice + secret-scanning rows updated with Stage B addendum; `README.md` test counts updated to measured values |
+| B-09 | CI | Existing fast+slow tiers/ruff/mypy/Pyrefly/Snyk kept; added gitleaks `secrets` job (allowlist validated locally: 0 findings) |
+| B-10 | Observability smoke | Live server `GET /api/health` → 200 HEALTHY (41 agents, 44 tools); `mypy app` clean after universal-connector `ClientSession` fix |
+| B-11 | Final counts | Fast tier **1129 passed / 1 skipped** (1130 collected, +7 new Stage B tests vs 1122 baseline); slow/e2e **101 passed**; **total 1230 passed / 1 skipped / 0 failed** |
+| B-12 | Delivery | `reports/STAGE_B_DELIVERY_2026-12-08.md`; changes committed locally on `chore/compact-task-ledger` (no push/merge — PR #20 left open for explicit instruction; its external Snyk check still failing for reasons behind Snyk login) |
+
+Not touched (pre-existing user work): dirty `Workflow/README.md`,
+`Workflow/install_manifest.md`, untracked `sonar-project.properties`.
+Tracked `.ori/state.sqlite` inspected: empty seed schema (0 data rows) — kept.
+Disk warning: filesystem was at 100% (≤1.1 GB free) throughout Stage B; the
+acceptance-test fixture was fixed to stop copying preserved/git trees into tmp.
+
