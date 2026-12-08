@@ -205,6 +205,58 @@ def _cmd_status() -> int:
 
 
 
+def _cmd_voice(action: str = "status", text: str | None = None) -> int:
+    """Voice CLI (closes the documented-but-unwired gap F-03/R-05).
+
+    ``status`` (default) reports TTS/STT backend availability without
+    touching audio hardware; ``say <text>`` speaks via ``app.voice.Voice``
+    (the espeak-ng female-voice fallback) when a backend is available and
+    otherwise fails with an actionable message instead of staying silent.
+    """
+    from app.voice import Voice
+
+    voice = Voice()
+    if action == "say":
+        if not text:
+            print('No text given. Use: moon voice say "<text>"', file=sys.stderr)
+            return 1
+        if not voice.available():
+            print(
+                "Voice output unavailable: no TTS backend detected "
+                "(install espeak-ng for the fallback voice, or configure a "
+                "VoiceEngine backend such as Kokoro/F5).",
+                file=sys.stderr,
+            )
+            return 1
+        # Voice.speak is async (returns a WAV path or None); drive it from
+        # this sync CLI instead of dropping the coroutine.
+        import inspect
+
+        result = voice.speak(text)
+        if inspect.iscoroutine(result):
+            result = asyncio.run(result)
+        if not result:
+            print(
+                "Voice output failed: TTS backend produced no audio "
+                "(see logs for the underlying espeak failure).",
+                file=sys.stderr,
+            )
+            return 1
+        print(f"Voice audio: {result}")
+        return 0
+    print(f"Voice TTS (fallback) available: {voice.available()}")
+    print(f"Voice STT (microphone) available: {voice.stt_available()}")
+    try:
+        from app.voice_engine import VoiceEngine
+
+        for name, value in sorted(VoiceEngine().backend_status().items()):
+            print(f"VoiceEngine {name}: {value}")
+    except Exception as exc:  # noqa: BLE001 - status must never crash the CLI
+        print(f"VoiceEngine status unavailable: {exc}")
+    return 0
+
+
+
 def _cmd_doctor() -> int:
     """Real health check (spec 10). Reports PASS / WARN / FAIL per subsystem."""
     import platform
@@ -595,6 +647,18 @@ def main() -> int:
     sub.add_parser("terminal", help="Interactive MOON-AI Terminal REPL (brain-connected)")
     sub.add_parser("telegram", help="Launch MOON-AI's Telegram bot listener (polling)")
     sub.add_parser("doctor", help="Health check: Python/deps/config/DB/agents/tools/model/git")
+    voice_p = sub.add_parser(
+        "voice",
+        help="Voice status (default) or speak text via TTS: moon voice say \"<text>\"",
+    )
+    voice_p.add_argument(
+        "action",
+        nargs="?",
+        default="status",
+        choices=["status", "say"],
+        help="status = report TTS/STT backend availability (default); say = speak the following text",
+    )
+    voice_p.add_argument("text", nargs="*", help="Text to speak (for action 'say')")
     sub.add_parser("status", help="Check the running MOON-AI backend health endpoint")
     sub.add_parser("backup", help="Snapshot runtime data into backups/ (cross-platform)")
     restore_p = sub.add_parser("restore", help="Restore a backups/moon_<timestamp> snapshot")
@@ -692,6 +756,8 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+    elif args.cmd == "voice":
+        raise SystemExit(_cmd_voice(args.action, " ".join(args.text) or None))
     elif args.cmd == "status":
         raise SystemExit(_cmd_status())
     elif args.cmd == "doctor":

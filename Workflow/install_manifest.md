@@ -1,10 +1,23 @@
 # Install manifest — current 20 recommended Apps for `crsuvo100-gif/MOON-AI`
 
 Decision list built from the current 20 recommended Apps captured in `marketplace.csv` /
-`apps.csv`. The 20 recently added Actions are source-cloned in `downloads/source/`; the
-4 legacy app sources (Pull Request Size, Ranger, Octobox, LaunchDarkly agent) are retained
-but are not part of the current 20. **Nothing here is installed yet** — this is what to
-install, in what order.
+`apps.csv`. The 20 recently added Actions are source-cloned locally into
+`downloads/source/` (1.2 GiB, gitignored — records in `downloads/actions.csv` /
+`downloads/SOURCES.md`); the 4 legacy app sources (Pull Request Size, Ranger, Octobox,
+LaunchDarkly agent) are retained but are not part of the current 20.
+
+**Counts, deduped by slug:** Recommended Apps 20 entries / 20 unique slugs; recently added
+Actions 20 entries / 20 unique slugs; union 40 / 40; overlap 0. Serving the Recommended
+Apps for the install decision; the Actions are source-cloned, not install candidates.
+No slug is in both lists, so 20 + 20 = 40 is the true union — do not add them as if the
+overlap were non-zero.
+
+**Live state (measured 2026-12-07T21:10Z):** Snyk's GitHub App is already live on MOON-AI
+(evidence: `security/snyk (crsuvo100-gif)` commit status, FAILURE, "2 tests have failed",
+on PR #20 head `9a4f1e36e6bc`, created 2026-12-07T21:03:04Z). The repo workflow
+`.github/workflows/snyk.yml` is live, but `SNYK_TOKEN` is not set: PR #20 run 47917763852
+logged the "No SNYK_TOKEN secret, so dependencies and the container image were not scanned" warning and exited 0, so its green `Scan (dependencies + image)` check is a skip, not a clean bill. The other 19 Apps are not installed. This manifest is
+what to click/confirm, in order.
 
 ## Why I can't press Install for you
 
@@ -14,80 +27,127 @@ install, in what order.
 - The GitHub token on this machine (`gh`, account `crsuvo100-gif`) is a user token;
   `GET /user/installations` is even rejected for it (403 — it requires an App-authorized
   token), so I can't read or modify your installed apps either.
-- Blanket-installing 20 apps would hand 20 third parties access to a public repo, several of
+- Blanket-installing the 20 would hand 20 third parties access to a public repo, several of
   them paid or org-wide. That needs your pick, one app at a time.
 
 ## Verified installed state (repo level)
-- Check runs on `main`: only `github-actions` (10 runs) — no third-party app has ever
-  posted a check on this repo.
+
+- Check runs on `main`: only `github-actions` (10 runs). No third-party app has ever posted a
+  **check run** here.
+- On PR #20 head `9a4f1e36e6bc`: one third-party **commit status** — Snyk
+  (`security/snyk (crsuvo100-gif)`), FAILURE, "2 tests have failed", created
+  2026-12-07T21:03:04Z (target: Snyk PR-check page). That is repo-level evidence the Snyk
+  GitHub App is installed with access to MOON-AI. I did not install it; the account-wide
+  list still needs your sign-in.
 - Authors on the last 100 PRs: only `crsuvo100-gif` — no app bot (dependabot, codecov, etc.).
-- No app config files at the root (`.snyk`, `sonar-project.properties`, `.coderabbit.yaml`).
+- A `sonar-project.properties` scaffold is in the root (project key/org empty; fill them from the SonarCloud project after it exists). No `.snyk` or `.coderabbit.yaml`.
 - This does **not** prove an app is uninstalled account-wide: it could be installed on
   other repos, or on `MOON-AI` with "No repositories selected".
 - Account-wide list needs your sign-in: `github.com/settings/installations` (GitHub Apps)
   and `github.com/settings/applications` (OAuth apps). From here `gh /user/installations`
   returns 403 (requires an App-authorized token).
 
-## Start with these 3
+## Next clicks / already wired (the first three)
 
-| App | Why |
-|---|---|
-| [CodeRabbit](https://github.com/marketplace/coderabbitai) | PR-level reviews on a Python/agent codebase; catches what CI misses |
-| [SonarQube Cloud](https://github.com/marketplace/sonarcloud) | Quality gate + complexity/dead-code metrics for the monorepo |
-| [Snyk](https://github.com/marketplace/snyk) | Dependency + container CVE scanning, with fix PRs on top of Dependabot |
+| # | App | Bucket | What you'll approve / do |
+|---|---|---|---|
+| 1 | [CodeRabbit](https://github.com/marketplace/coderabbitai) | needs-app-install | Listing → Install → **Only select repositories** → MOON-AI → approve. Scopes are shown in the install preview, not in the public payload; read them before approving. |
+| 2 | [SonarQube Cloud](https://github.com/marketplace/sonarcloud) | needs-app-install | Same click path; approve only the scopes you want. It needs a SonarQube project/account; the `sonar-project.properties` scaffold is in the repo — fill the project key/org after the SonarCloud project exists. |
+| 3 | [Snyk](https://github.com/marketplace/snyk) | config-only; app live, blocked on secret | No install click. The app is live (evidence above) and `.github/workflows/snyk.yml` is in the repo. Add the `SNYK_TOKEN` secret (`gh secret set SNYK_TOKEN`); the workflow then runs on push/PR/schedule. |
 
-## Also in the current 20
+Dependabot, CodeQL, and secret scanning + push protection are native and already wired —
+no third-party click (see "Zero third-party install" below).
 
-| App | Note |
-|---|---|
-| GitGuardian | Secret scanning and pre-commit alerts; complements GitHub secret scanning |
-| CircleCI, Google Cloud Build, Travis CI, Azure Pipelines, Azure Pipelines (OAuth), AWS Connector, Codemagic CI/CD | CI/CD providers; only add if you actually use that provider. They duplicate GitHub Actions for this repo. |
-| Atlassian/Jira, Slack + GitHub, Linear, Linear Code, Azure Boards, Shopify | Product integrations; add only when that tool is in the workflow. |
-| Render, Lovable, OpenCode Copilot | Dev/editor tools, not repo workflow gates; check repo-access scope before granting. |
+## Zero third-party install (native, already covered)
+
+| Native path | Why it's enough | What to do |
+|---|---|---|
+| Dependabot | `.github/dependabot.yml` already has a `pip` entry (`requirements.txt`) plus a `github-actions` entry; GitHub's free supply-chain coverage includes Dependabot alerts/security updates. | Keep it; enable security updates if the repo setting is off. No third-party scanner. |
+| CodeQL | GitHub's default CodeQL setup is active on this repo (the `CodeQL` check passes on PR #20); no custom workflow is needed. | Keep it; no third-party scanner. |
+| Secret scanning + push protection | GitHub native secret scanning (free for public repos) plus push protection; Snyk's secret scanning is not a second coverage layer. | Enable push protection in repo settings; no app. |
+
+Snyk is not native: it is a vendor app already installed, so it is in the "next clicks" list
+above, but its install click is already done; the remaining action is the `SNYK_TOKEN` secret.
+
+## Vendored source (downloadable, no install needed to use)
+
+The 20 current Apps have no public app source: they are SaaS/OAuth integrations. The only
+repo links surfaced are an org profile (`circleci-public`) and an unrelated upstream editor
+repo (`anomalyco/opencode`, 803 MB). So `downloads/index.csv` gives every skipped current App
+`artifact=none - SaaS/OAuth app: no public source`; the two with a surfaced repo link carry
+the org-profile or upstream-editor reason instead. CodeRabbit/SonarQube need an install click
+and Snyk is live/config-only — see the next section. **No current App is vendored.**
+
+The 4 legacy app sources are vendored at pinned commits, retained for the older archive
+(not part of the current 20). Their source is present in this working tree as **gitlinks at
+pinned commits**, but `.gitmodules` is absent, so a fresh clone will not fetch them. They are
+local clones, not deployments, and 34 MB total.
+
+| Legacy app | Repo | Commit | Files | Size | License |
+|---|---|---|---:|---:|---|
+| Pull Request Size | `noqcks/pull-request-size` | `c0c77afca50e7d5ba7d2787f3ca646b4d21f6cde` | 45 | 1.5M | LICENSE |
+| Ranger | `reporanger/ranger` | `3a8de41c03b2b0620b4ec4122e821a57993a3caa` | 68 | 7.6M | LICENSE |
+| Octobox | `octobox/octobox` | `404c31c89a77301efc1d3aa04ec44be7b94c55d7` | 1972 | 24M | LICENSE.txt |
+| LaunchDarkly agent | `launchdarkly/launchdarkly-github-agent` | `6bee872217759348fa5da96484f86d0d0208486a` | 60 | 1.2M | LICENSE.md |
+
+Working-tree files exclude `.git`; sizes are `du -sh` of the full clone (including `.git`).
+The 20 recent Actions are separate shallow clones with their own pins and records; see
+`downloads/SOURCES.md` / `downloads/actions.csv` (20 entries, 20 unique slugs, 1.2 GiB
+local, gitignored).
+
+## All 20 recommended Apps — per-row artifact / absence
+
+`downloads/index.csv` is the listing-facts snapshot; this table is the manifest's per-row
+verdict. All 20 came from the **recommended** list. `none - ...` is the absence reason: these
+are SaaS/OAuth apps with no public app source to clone, so there is no artifact path to
+resolve. CodeRabbit and SonarQube are the two install clicks; Snyk is live and needs the
+secret only; the other 17 are skipped for the reason shown. The full per-listing JSON is in
+`downloads/marketplace-listing-data.json`; this table is the readable projection.
+
+<details>
+<summary>20 rows — all recommended Apps</summary>
+
+| App (slug) | Artifact / absence | Verdict | Why |
+|---|---|---|---|
+| [Render](https://github.com/marketplace/render) (`render`) | `none - SaaS/OAuth app: no public source` | skip | Dev/editor tool, not a repo workflow gate; check repo-access scope before granting. |
+| [LovableBot](https://github.com/marketplace/lovablebot) (`lovablebot`) | `none - SaaS/OAuth app: no public source` | skip | Dev/editor tool, not a repo workflow gate; check repo-access scope before granting. |
+| [OpenCode](https://github.com/marketplace/opencode-copilot) (`opencode-copilot`) | `none - public upstream repo anomalyco/opencode (~803 MB); not a standalone app source` | skip | Public upstream repo is the OpenCode editor, not MOON-AI app source; not a repo workflow gate. |
+| [GitGuardian](https://github.com/marketplace/gitguardian) (`gitguardian`) | `none - SaaS/OAuth app: no public app source` | skip | Native GitHub secret scanning + push protection already covers it; a second secret scanner would duplicate the signal. |
+| [Google Cloud Build](https://github.com/marketplace/google-cloud-build) (`google-cloud-build`) | `none - SaaS/OAuth app: no public app source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
+| [CircleCI](https://github.com/marketplace/circleci) (`circleci`) | `none - GitHub org profile (circleci-public), not an application repository` | skip | CI/CD provider; org profile is not app source. Add only if you adopt CircleCI. |
+| [Atlassian](https://github.com/marketplace/jira-software-github) (`jira-software-github`) | `none - SaaS/OAuth app: no public app source` | skip | Product integration; add only when Jira is in the workflow. |
+| [Slack + GitHub](https://github.com/marketplace/slack-github) (`slack-github`) | `none - SaaS/OAuth app: no public app source` | skip | Product integration; add only when Slack notifications are wanted. |
+| [CodeRabbit](https://github.com/marketplace/coderabbitai) (`coderabbitai`) | `none - SaaS/OAuth app: no public source` | needs-app-install | PR-level reviews; next click: listing → Install → MOON-AI → approve. |
+| [Azure Pipelines](https://github.com/marketplace/azure-pipelines) (`azure-pipelines`) | `none - SaaS/OAuth app: no public app source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
+| [Travis CI](https://github.com/marketplace/travis-ci) (`travis-ci`) | `none - SaaS/OAuth app: no public app source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
+| [SonarQube Cloud](https://github.com/marketplace/sonarcloud) (`sonarcloud`) | `none - SaaS/OAuth app: no public app source` | needs-app-install | Quality gate + complexity/dead-code; next click: same install path; the `sonar-project.properties` scaffold is in the repo — fill the project key/org after the SonarCloud project exists. |
+| [Linear](https://github.com/marketplace/linear) (`linear`) | `none - SaaS/OAuth app: no public source` | skip | Product integration; add only when Linear is in the workflow. |
+| [Linear Code](https://github.com/marketplace/linear-code) (`linear-code`) | `none - SaaS/OAuth app: no public source` | skip | Product integration; add only when Linear is in the workflow. |
+| [AWS Connector for GitHub](https://github.com/marketplace/aws-connector-for-github) (`aws-connector-for-github`) | `none - SaaS/OAuth app: no public app source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
+| [Codemagic CI/CD](https://github.com/marketplace/codemagic-ci-cd) (`codemagic-ci-cd`) | `none - SaaS/OAuth app: no public app source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
+| [Snyk](https://github.com/marketplace/snyk) (`snyk`) | `none - SaaS/OAuth app: no public app source` | config-only | App is live (evidence: `security/snyk` commit status on PR #20 head `9a4f1e36e6bc`, 2026-12-07T21:03:04Z); workflow wired; `SNYK_TOKEN` missing — add the secret, no install click. |
+| [Shopify](https://github.com/marketplace/shopify-online-store) (`shopify-online-store`) | `none - SaaS/OAuth app: no public app source` | skip | Product integration; add only when Shopify is in the workflow. |
+| [Azure Boards](https://github.com/marketplace/azure-boards) (`azure-boards`) | `none - SaaS/OAuth app: no public app source` | skip | Product integration; add only when Azure Boards is in the workflow. |
+| [Azure Pipelines (OAuth)](https://github.com/marketplace/azure-pipelines-oauth) (`azure-pipelines-oauth`) | `none - SaaS/OAuth app: no public source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
+
+</details>
 
 The older 35-listing "skip" table (Imgbot, DeepScan, CodeFactor, Depfu, CodeScene,
 boss-bounty, vuegg, todo, utterances, etc.) is superseded — those are no longer in the
 current 20 Apps.
 
-## Vendored source (downloadable, no install needed to use)
-
-The current 20 Apps have no public app source: they are SaaS/OAuth integrations. The only
-repo links surfaced are an org profile (`circleci-public`) and an unrelated upstream editor
-repo (`anomalyco/opencode`, 803 MB). So `downloads/index.csv` gives every current App
-`verdict=skip` with `artifact=none - SaaS/OAuth app: no public source`; the two with a surfaced
-repo link carry the org-profile or upstream-editor reason instead.
-
-Separately, the **legacy** 4 listings in the earlier 35-app archive are open source with a
-public repo that is the app itself. Their source is cloned at `downloads/source/<slug>/` at a
-pinned commit — 34 MB total:
-
-| App | Repo | Commit | Size | License |
-|---|---|---|---:|---|
-| [Pull Request Size](https://github.com/marketplace/pull-request-size) | `noqcks/pull-request-size` | `c0c77afca5` | 2 MB | LICENSE |
-| [Ranger](https://github.com/marketplace/ranger) | `reporanger/ranger` | `3a8de41c03` | 8 MB | LICENSE |
-| [Octobox](https://github.com/marketplace/octobox) | `octobox/octobox` | `404c31c89a` | 24 MB | LICENSE.txt |
-| [LaunchDarkly agent](https://github.com/marketplace/launchdarkly-agent) | `launchdarkly/launchdarkly-github-agent` | `6bee872217` | 2 MB | LICENSE.md |
-
-The 20 current Actions are also source-cloned in `downloads/source/` (1.2 GiB total); see
-`downloads/actions.csv` and `downloads/SOURCES.md`. Full table, including per-app install
-counts and which list each app came from: `downloads/index.csv`.
-Nothing here is installed on the repo.
-
-## Install checklist (per app, ~1 minute)
+## Install checklist (for the two installs)
 
 1. Open the listing URL in the table.
 2. Click **Install** (GitHub App) or **Authorize** (OAuth app).
 3. Choose **Only select repositories** → `MOON-AI`. Never *All repositories*.
 4. Read the permission list; keep the minimum (usually read contents, pull requests, checks).
-5. Add config files (`.github/workflows/*.yml`, `.snyk`, `sonar-project.properties`) only after the app is installed and `MOON-AI` is selected.
-6. Verify under **Settings → Applications → Installed GitHub Apps** that only `MOON-AI` is ticked.
+5. Add any remaining app-specific config (`.github/workflows/*.yml`, `.snyk`) only after the app is installed and `MOON-AI` is selected; the `sonar-project.properties` scaffold is already in the repo and inert until SonarQube exists.
+6. Verify under **Settings → Applications → Installed GitHub Apps** that `MOON-AI` is ticked (and no other repos, unless you intend it).
 
-## Zero third-party install (already wired into the repo)
+For Snyk, skip steps 1–6: the app is live; add `SNYK_TOKEN` and let the next run do the work.
 
-- **Dependabot** — added as `.github/dependabot.yml`: weekly pip + Actions updates,
-  grouped minor/patch, major bumps kept separate, max 5 open PRs.
-- **CodeQL** — added as `.github/workflows/codeql.yml`: Python analysis on push/PR to
-  `main` plus a weekly Monday cron, uploads to security tab. Free on this public repo.
-- **Secret scanning + push protection** — repo Settings → Code security (not a file; needs one click).
+## Next step
 
-Say which apps you want and I'll add their config/workflow files and run the checks locally before committing anything.
+Commit the manifest, `Workflow/README.md`, and the new `sonar-project.properties`. The only actions for you are the two install
+clicks (CodeRabbit, SonarQube) and the `SNYK_TOKEN` secret; Snyk's app is already live.
