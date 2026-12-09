@@ -76,7 +76,7 @@ moon-terminal = "main:main"
 py-modules = ["main", "moon_terminal"]
 
 [tool.setuptools.packages.find]
-include = ["app*", "plugins*", "scripts*", "moon*", "apps.moon_ui*"]
+include = ["agent*", "app*", "plugins*", "scripts*", "moon*", "apps.moon_ui*"]
 exclude = ["tests*"]
 
 [tool.setuptools.package-data]
