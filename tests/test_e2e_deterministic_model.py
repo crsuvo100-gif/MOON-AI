@@ -272,6 +272,7 @@ async def test_e2e_submit_permission_gate_result_and_learning_cycle(tmp_path, mo
 
     # (a) the task completed and the deterministic answer came back
     assert result.status == "completed", f"expected completed, got {result.status}"
+    assert result.result is not None, "completed task returned no result text"
     assert final_answer in result.result
     assert "tool_call" in fake.response_kinds
     assert "final" in fake.response_kinds
