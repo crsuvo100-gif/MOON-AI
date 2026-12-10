@@ -1,5 +1,8 @@
 # MOON — Troubleshooting Guide
 
+For step-by-step recovery paths (API up but agents stuck, backup/restore, auth
+mixing), see [RUNBOOKS.md](RUNBOOKS.md).
+
 ## MOON won't start
 
 **Symptom:** `moon terminal` exits immediately or hangs.

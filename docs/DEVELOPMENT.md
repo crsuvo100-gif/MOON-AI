@@ -21,6 +21,25 @@ pip install pytest pytest-asyncio          # for running tests
 python setup_wizard.py --yes               # create .env with defaults
 ```
 
+## Toolchain
+
+One Python environment, one linter, no stray caches:
+
+- Use the repo venv (`.venv`) for everything: `source .venv/bin/activate`, then
+  `python -m pytest`, `python -m ruff`, `python -m mypy`. Do not install
+  tools into the system interpreter — that is how you get two pytest/ruff
+  versions and "works on my machine" results.
+- Lint and format check: `python -m ruff check <paths>`. Format: `python -m ruff format --check <paths>`.
+- Type check (optional, not a gate): `python -m mypy <changed files>`.
+- Cache hygiene: pytest writes `.pytest_cache/`, ruff `.ruff_cache/`,
+  coverage `.coverage`/htmlcov. They are gitignored; if a test run behaves
+  oddly (stale collection, weird ordering), `python -m pytest -p no:cacheprovider`
+  or delete `.pytest_cache/` first.
+- `pip install -r requirements.lock` recreates the exact environment from the
+  lockfile; `requirements.txt` is the loose source of truth.
+- `pytest-cov` is a dev convenience, not a runtime dependency — install it in
+  the dev venv, don't add it to the runtime requirements.
+
 ## Running Tests
 
 ```bash
