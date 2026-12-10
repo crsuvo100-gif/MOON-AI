@@ -12,15 +12,27 @@ Apps for the install decision; the Actions are source-cloned, not install candid
 No slug is in both lists, so 20 + 20 = 40 is the true union — do not add them as if the
 overlap were non-zero.
 
-**Live state (re-measured 2026-12-10T20:50Z):** Snyk's GitHub App last showed repo-level evidence on
-merged PR #20 (`security/snyk (crsuvo100-gif)` commit status, FAILURE, "2 tests have failed",
-created 2026-12-07T21:03:04Z on head `9a4f1e36e6bc`; PR #20 merged 2026-12-08T17:48:08Z).
-No third-party check run or status is on `main` now (only github-actions and Vercel deployment
-statuses), so the app's current installation can't be re-confirmed from repo evidence — re-check
-github.com/settings/installations. `.github/workflows/snyk.yml` is live, but `SNYK_TOKEN` is
-still not set (`gh secret list` is empty), so its green `Scan (dependencies + image)` check is a
-skip, not a clean bill: it does not scan until the secret exists. The other 19 Apps have no
-repo-level evidence of installation. This manifest is what to click/confirm, in order.
+**Live state (re-measured 2026-12-10T22:33Z):**
+- `gh secret list` is empty — there are no repository secrets at all, so Snyk cannot scan.
+- Snyk run 48644129616 (push to `main`, 2026-12-10T20:48Z) has a single job, `Scan (dependencies
+  + image)`, and every step is **skipped** because `SNYK_TOKEN` is absent. A skipped job reports
+  `success`: that green is a skip, not a clean bill of health, and there is no third-party check
+  run or status on `main` now.
+- Behaviour changed in this commit: `snyk.yml` now **fails** on a push to `main` and on the weekly
+  schedule when the secret is missing, while pull requests and manual dispatches still warn and
+  skip. `main` is red on that check until the secret exists — deliberately.
+- Branch protection on `main` is now configured: required checks `build`, `catalogue`, `typecheck`,
+  `Analyze (python)`, `Analyze (javascript-typescript)`, `Analyze (actions)`, `secrets`;
+  `strict=false`, `enforce_admins=false` (direct pushes by the owner still work), no PR review
+  required, force-push and deletion disabled. `Scan (dependencies + image)` is intentionally not
+  required yet; add it once the secret exists.
+- CodeQL default setup is on for 5 languages (the `Analyze (…)` jobs on `main`, all success) and
+  there is no custom `codeql` workflow, so the native setup is the single scanner path.
+- Snyk's last repo-level evidence remains merged PR #20 (`security/snyk (crsuvo100-gif)` commit
+  status, FAILURE, "2 tests have failed", 2026-12-07T21:03:04Z on head `9a4f1e36e6bc`). Its
+  current installation cannot be re-confirmed from repo evidence — re-check
+  github.com/settings/installations. The other 19 Apps have no repo-level evidence either.
+- This manifest is what to click/confirm, in order.
 
 ## Why I can't press Install for you
 
