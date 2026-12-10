@@ -72,7 +72,7 @@
 
         <div class="terminal-card glass" id="terminalView">
           <div class="terminal-head">
-            <div class="terminal-tabs"><button class="terminal-tab active">CYCLONE://MAIN</button><button class="terminal-tab">AI://CHAT</button><button class="terminal-tab">SYS://MONITOR</button></div>
+            <div class="terminal-tabs"><button class="terminal-tab active" data-tab="main">CYCLONE://MAIN</button><button class="terminal-tab" data-tab="ai">AI://CHAT</button><button class="terminal-tab" data-tab="sys">SYS://MONITOR</button></div>
             <div class="terminal-meta"><span class="led"></span><span id="connectionLabel">LOCAL CORE</span><span class="divider"></span><span id="clock">--:--:--</span></div>
             <button class="split-toggle" id="splitToggle" title="Toggle split terminal view">⧉</button>
           </div>
@@ -82,8 +82,8 @@
             <div id="panelAi" class="terminal-panel" hidden></div>
             <div id="panelMonitor" class="terminal-panel" hidden></div>
             <div id="splitView" class="split-view" hidden>
-              <div id="splitTop" class="panel-cell"></div>
-              <div id="splitBottom" class="panel-cell"></div>
+              <div id="splitTop" class="panel-cell" aria-label="Split pane top"></div>
+              <div id="splitBottom" class="panel-cell" aria-label="Split pane bottom"></div>
             </div>
             <div id="splitBar" class="split-bar" hidden>
               <span class="prompt">cyclone@core:<b id="splitPanelLabel">main</b>$</span>
@@ -149,7 +149,10 @@
       <label>Accent color<select id="accentSetting"><option value="cyan">Cyan / Ion</option><option value="violet">Violet / Plasma</option><option value="green">Green / Matrix</option><option value="amber">Amber / Solar</option></select></label>
       <label class="setting-check"><input id="motionSetting" type="checkbox"> Reduce motion</label>
       <label class="setting-check"><input id="contrastSetting" type="checkbox"> High contrast</label>
-      <label>Assistant voice<select id="voiceSetting"><option value="female">Female / natural</option><option value="default">System default</option></select></label><div class="settings-note">Provider credentials are configured on the server only. Never paste API keys into this interface. File and command tools remain workspace-limited; no arbitrary OS shell is exposed.</div>
+      <label>Theme<select id="themeSetting"><option value="dark">Dark / ion</option><option value="light">Light / paper</option></select></label>
+      <label>Font size<select id="fontSetting"><option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="16">16px</option></select></label>
+      <label>Cursor shape<select id="cursorSetting"><option value="block">Block</option><option value="line">Line</option><option value="underline">Underline</option></select></label>
+      <label>Assistant voice<select id="voiceSetting"><option value="female">Female / natural</option><option value="default">System default</option></select></label><div class="settings-note">Provider credentials are configured on the server only. Never paste API keys into this interface. File and command tools remain workspace-limited; no arbitrary OS shell is exposed. Shortcuts: ↑↓ command history, Tab completion (cycles), Ctrl+K palette, Enter execute. Settings persist locally and sync to the core on demand.</div>
       <div class="settings-actions"><button id="saveSettings" class="run-btn">APPLY CONFIGURATION</button><button id="resetSettings" class="icon-btn">RESET</button></div>
     </div>
   </dialog>
