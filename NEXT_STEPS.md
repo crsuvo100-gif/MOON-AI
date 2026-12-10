@@ -1,7 +1,7 @@
 # NEXT_STEPS.md — the remaining wall, ranked
 
 Status at recording time: P0 documentation complete, P1 baseline re-run
-(1140 passed, 1 skipped, 0 failed on the fast tier; 100 passed, 1 skipped on
+(1142 passed, 1 skipped, 0 failed on the fast tier; 100 passed, 1 skipped on
 slow/e2e). Everything below is ordered by "must happen before you trust
 the system" → "should happen" → "nice to have". Nothing here is work already
 claimed as done unless the evidence column points at a file.
@@ -26,13 +26,13 @@ Legend: **R** = required (blocks a trustworthy release) · **Rec** = recommended
 | ID | Item | Action |
 | --- | --- | --- |
 | RC-01 | Test tiering | **done** — markers applied at collection (`unit` / `integration` / `slow` / `e2e`, no files moved); default run is the fast tier, `-m slow` / `-m e2e` opt in, CI runs both |
-| RC-02 | Coverage gate | Add coverage on `app/` with a threshold only after a baseline run |
+| RC-02 | Coverage gate | Baseline only: 51% repo-wide (36,494 statements, 17,952 missed), security-critical modules 84%/77%; no threshold set yet — staged gate proposed | **done (baseline)** — `reports/coverage-baseline.md`; threshold deferred until R-06 adds the E2E + model double that `app/brain` and `app/api` need |
 | RC-03 | Lockfile | `requirements.lock` generated from the working venv (231 pins) — **done**; still needs the clean-venv install proof from R-03 |
 | RC-04 | Toolchain hygiene | One venv, one ruff version, clear caches; document it in `docs/DEVELOPMENT.md` |
 | RC-05 | Docs completeness | `docs/ARCHITECTURE.md`, `DEPLOY.md`, `SECURITY.md` exist; add a runbook for "API up but agents not" and for backup/restore |
 | RC-06 | Error-shape consistency | Confirm every `/api/*` failure returns the same JSON envelope; fix outliers |
 | RC-07 | Config validation | Fail fast on missing required env vars at startup, with a clear message (not a traceback in the middle of a request) |
-| RC-08 | Log redaction | Ensure tokens/keys never reach logs; add a test that canaries a token | **done** — `install_logging_redaction()` / `RedactingFilter` / `RedactingFormatter` in `app/advanced_platform/redaction.py` (handler-level, idempotent, exception text redacted); `tests/test_log_redaction.py`, 10 canary tests incl. third-party loggers, tracebacks, malformed args, non-propagating handlers. `reports/log-redaction.md`. |
+| RC-08 | Log redaction | Ensure tokens/keys never reach logs; add a test that canaries a token | **done** — `install_logging_redaction()` / `RedactingFilter` / `RedactingFormatter` in `app/advanced_platform/redaction.py` (handler-level, idempotent, exception text redacted); `tests/test_log_redaction.py`, 12 canary tests incl. a fresh-interpreter end-to-end run through the real `get_logger` path, the pre-configured-root case, third-party loggers, tracebacks, malformed args and non-propagating handlers. `reports/log-redaction.md`. |
 
 ## Missing (Miss) — not promised, so not broken
 
@@ -55,4 +55,4 @@ auth default. Each of those is a one-way door and needs a separate yes.
 2. R-07 memory isolation test. **done** — 3 new tests in `tests/test_memory_isolation.py`; full fast tier 1140 passed, 1 skipped, 0 failed.
 3. RC-01 test tiering split with the full suite still green. **done** — 1064 passed + 1 skipped across the three tiers: fast 963/1 in 22.4s, slow 78/1 in 113s, e2e 23/1 in 56s. Union is exactly 1065, so nothing is lost by narrowing.
 4. R-02 backup/restore, starting from a copy of both SQLite files. **in progress — tooling and drill done on copies** (schema version recorded in manifests and checked on restore; negative case fails correctly); applying the version table to the two live stores is a migration of live data and waits for a separate go-ahead.
-5. RC-08 log redaction. **done** — `install_logging_redaction()` + handler-level filter/formatter in `app/advanced_platform/redaction.py`, wired into `app/config/logging.py::_configure_root()` and `main()`; 12 canary tests in `tests/test_log_redaction.py` (incl. a fresh-interpreter end-to-end test through the real `get_logger` path and the "root configured before us" case). Full fast tier 1142 passed / 1 skipped / 0 failed; slow+e2e 100 passed / 1 skipped / 0 failed; `ruff` + `mypy` clean. Write-up: `reports/log-redaction.md`.
+5. RC-08 log redaction. **done** — `install_logging_redaction()` + handler-level filter/formatter in `app/advanced_platform/redaction.py`, wired into `app/config/logging.py::_configure_root()` and `main()`; 12 canary tests in `tests/test_log_redaction.py` (incl. a fresh-interpreter end-to-end test through the real `get_logger` path and the "root configured before us" case). Full fast tier 1142 passed / 1 skipped / 0 failed; slow+e2e 100 passed / 1 skipped / 0 failed; `ruff` + `mypy` clean. Write-up: `reports/log-redaction.md`. Coverage baseline recorded separately: 51% repo-wide (`reports/coverage-baseline.md`); RC-02 threshold still unset.
