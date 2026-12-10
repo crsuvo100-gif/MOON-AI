@@ -200,7 +200,7 @@ def get_interface_router():
     @router.get("/capabilities")
     async def capabilities(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
         try:
             caps = _build_capability_registry()
             return JSONResponse({"capabilities": caps, "count": len(caps)})
@@ -211,7 +211,7 @@ def get_interface_router():
     @router.post("/run")
     async def run_task(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
         events: list[dict] = []
         try:
             from app.brain.orchestrator import Task
@@ -253,7 +253,7 @@ def get_interface_router():
     @router.get("/models")
     async def models(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
         try:
             from app.brain.agent_model_manager import AgentModelManager
             mgr = AgentModelManager(
@@ -279,7 +279,7 @@ def get_interface_router():
     @router.get("/memory-status")
     async def memory_status(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
         try:
             from app.memory.health import MemoryHealthService
             mgr = MemoryHealthService()
@@ -296,7 +296,7 @@ def get_interface_router():
     @router.get("/diagnostics")
     async def diagnostics(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
         # Build diagnostics from real pieces so the endpoint never returns a 500.
         from app.memory.health import MemoryHealthService
         mgr = MemoryHealthService()
@@ -314,7 +314,7 @@ def get_interface_router():
     @router.get("/version")
     async def version(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
         return JSONResponse(_version())
 
     return router

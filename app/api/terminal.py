@@ -125,21 +125,21 @@ def get_terminal_router():
     @router.get("/help")
     async def terminal_help(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         return JSONResponse(_terminal_help())
 
     # GET /commands
     @router.get("/commands")
     async def terminal_commands(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         return JSONResponse(_terminal_help()["commands"])
 
     # GET /status
     @router.get("/status")
     async def terminal_status(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             return JSONResponse(await _diagnostics_snapshot())
         except Exception as exc:  # noqa: BLE001
@@ -149,7 +149,7 @@ def get_terminal_router():
     @router.get("/agents")
     async def terminal_agents(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             from app.agents.registry import get_registry
             reg = get_registry()
@@ -163,7 +163,7 @@ def get_terminal_router():
     @router.get("/tools")
     async def terminal_tools(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             orch = await _get_orchestrator()
             tm = getattr(orch, "_tools", None)
@@ -177,7 +177,7 @@ def get_terminal_router():
     @router.get("/skills")
     async def terminal_skills(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             from app.runtime.skill_system import SkillSystem
             sys = SkillSystem()
@@ -193,7 +193,7 @@ def get_terminal_router():
     @router.get("/models")
     async def terminal_models(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             from app.brain.agent_model_manager import AgentModelManager
             mgr = AgentModelManager(
@@ -219,7 +219,7 @@ def get_terminal_router():
     @router.get("/memory-status")
     async def terminal_memory_status(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             from app.memory.health import MemoryHealthService
             mgr = MemoryHealthService()
@@ -236,7 +236,7 @@ def get_terminal_router():
     @router.get("/diagnostics")
     async def terminal_diagnostics(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             return JSONResponse(await _diagnostics_snapshot())
         except Exception as exc:  # noqa: BLE001
@@ -246,14 +246,14 @@ def get_terminal_router():
     @router.get("/version")
     async def terminal_version(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         return JSONResponse({"name": "MOON", "version": _load_version(), "app": "MOON-AI"})
 
     # POST /run - dispatch a real task through the Orchestrator
     @router.post("/run")
     async def terminal_run(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         events = []
         try:
             from app.brain.orchestrator import Task

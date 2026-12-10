@@ -29,7 +29,23 @@ TERMINAL_TOKEN = ""
 
 
 def _token_ok(ws_or_headers):  # noqa: F811
-    return bool(TERMINAL_TOKEN)
+    """Verify a bearer token with the interface implementation.
+
+    The previous stub returned ``bool(TERMINAL_TOKEN)``, so a configured token
+    accepted every request and an unset one required none -- the opposite of
+    the intended gate.  This delegates to app.terminal_interface._token_ok,
+    which compares the Authorization header against the configured token.
+    """
+    from app.terminal_interface import _token_ok as real_check
+
+    return real_check(ws_or_headers)
+
+
+def _terminal_token() -> str:
+    """Configured token: the router's own setting or the interface's value."""
+    from app.terminal_interface import TERMINAL_TOKEN as interface_token
+
+    return TERMINAL_TOKEN or interface_token
 
 
 logger = logging.getLogger(__name__)
@@ -52,20 +68,18 @@ def get_gateway_router() -> APIRouter:
     gw = get_gateway()
 
     def _auth_ok(headers: dict | None) -> bool:
-        return not TERMINAL_TOKEN or _token_ok(headers or {})
+        token = TERMINAL_TOKEN or _terminal_token()
+        return not token or _token_ok(headers or {})
 
     def _operator_confirmed(headers: dict, supplied: object) -> bool:
-        return (
-            supplied is True
-            and bool(TERMINAL_TOKEN)
-            and _token_ok(headers)
-        )
+        token = TERMINAL_TOKEN or _terminal_token()
+        return supplied is True and bool(token) and _auth_ok(headers)
 
     # -- lifecycle -----------------------------------------------------------
     @router.get("/health")
     async def gateway_health(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         conns = gw.list()
         return JSONResponse({"ok": True, "count": len(conns),
                              "connections": [c.to_dict() for c in conns]})
@@ -73,7 +87,7 @@ def get_gateway_router() -> APIRouter:
     @router.get("/connections")
     async def list_connections(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         conns = gw.list()
         return JSONResponse({"connections": [c.to_dict() for c in conns],
                              "count": len(conns)})
@@ -81,7 +95,7 @@ def get_gateway_router() -> APIRouter:
     @router.post("/connections")
     async def register_connection(request: Request):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             body = await request.json()
         except Exception:  # noqa: BLE001
@@ -135,7 +149,7 @@ def get_gateway_router() -> APIRouter:
     @router.get("/connections/{conn_id}")
     async def get_connection(request: Request, conn_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         rec = gw.get(conn_id)
         if rec is None:
             return JSONResponse({"error": f"no connection named '{conn_id}'"},
@@ -145,7 +159,7 @@ def get_gateway_router() -> APIRouter:
     @router.delete("/connections/{conn_id}")
     async def disconnect_connection(request: Request, conn_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             body = await request.json()
         except Exception:  # noqa: BLE001
@@ -170,7 +184,7 @@ def get_gateway_router() -> APIRouter:
     @router.post("/connections/{conn_id}/status")
     async def set_connection_status(request: Request, conn_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             body = await request.json()
         except Exception:  # noqa: BLE001
@@ -184,7 +198,7 @@ def get_gateway_router() -> APIRouter:
     async def check_connection(request: Request, conn_id: str):
         """Probe a single connection and record its real status."""
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         rec = gw.get(conn_id)
         if rec is None:
             return JSONResponse({"error": f"no connection named '{conn_id}'"},
@@ -242,7 +256,7 @@ def get_gateway_router() -> APIRouter:
     @router.post("/connections/{conn_id}/discover")
     async def discover_connection_manifest(request: Request, conn_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             body = await request.json()
         except Exception:  # noqa: BLE001
@@ -268,7 +282,7 @@ def get_gateway_router() -> APIRouter:
     @router.post("/connections/{conn_id}/tasks")
     async def submit_agent_task(request: Request, conn_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         try:
             body = await request.json()
         except Exception:  # noqa: BLE001
@@ -300,7 +314,7 @@ def get_gateway_router() -> APIRouter:
     @router.get("/tasks/{task_id}")
     async def get_agent_task(request: Request, task_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         task = gw.get_agent_task(task_id)
         if task is None:
             return JSONResponse({"error": "agent task not found"}, status_code=404)
@@ -309,7 +323,7 @@ def get_gateway_router() -> APIRouter:
     @router.post("/connections/{conn_id}/mute")
     async def mute_connection(request: Request, conn_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         if gw.set_enabled(conn_id, False):
             return JSONResponse({"name": conn_id, "enabled": False})
         return JSONResponse({"error": f"no connection named '{conn_id}'"},
@@ -318,7 +332,7 @@ def get_gateway_router() -> APIRouter:
     @router.post("/connections/{conn_id}/unmute")
     async def unmute_connection(request: Request, conn_id: str):
         if not _auth_ok(dict(request.headers)):
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
         if gw.set_enabled(conn_id, True):
             return JSONResponse({"name": conn_id, "enabled": True})
         return JSONResponse({"error": f"no connection named '{conn_id}'"},

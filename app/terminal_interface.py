@@ -33,6 +33,7 @@ from fastapi.middleware.cors import CORSMiddleware as _CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
+from app.api.errors import install_error_handlers
 from app.brain.orchestrator import Task
 from app.config.settings import get_settings as _get_settings
 
@@ -54,6 +55,10 @@ def _load_settings() -> dict:
     return dict(_DEFAULT_SETTINGS)
 
 app = FastAPI(title="MOON-AI Terminal", version="1.0.0")
+
+# Every /api/* failure returns {"error": ..., "status": ...} (app/api/errors.py),
+# including 401/404/405 from Starlette and 422 from request validation.
+install_error_handlers(app)
 
 # CORS middleware — restrict to configured origins
 app.add_middleware(
@@ -210,7 +215,7 @@ async def _auth_middleware(request: Request, call_next):
     if TERMINAL_TOKEN and request.url.path not in _PUBLIC_PATHS:
         if not _token_ok(dict(request.headers)):
             from fastapi.responses import JSONResponse
-            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
     return await call_next(request)
 
 
