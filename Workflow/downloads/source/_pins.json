@@ -4,8 +4,8 @@
     "status": "ok",
     "commit": "c0c77afca50e7d5ba7d2787f3ca646b4d21f6cde",
     "commit_short": "c0c77afca5",
-    "files": 74,
-    "size_mb": 2,
+    "files": 45,
+    "size_mb": 1.5,
     "license_files": [
       "LICENSE"
     ],
@@ -16,8 +16,8 @@
     "status": "ok",
     "commit": "3a8de41c03b2b0620b4ec4122e821a57993a3caa",
     "commit_short": "3a8de41c03",
-    "files": 97,
-    "size_mb": 8,
+    "files": 68,
+    "size_mb": 7.6,
     "license_files": [
       "LICENSE"
     ],
@@ -28,7 +28,7 @@
     "status": "ok",
     "commit": "404c31c89a77301efc1d3aa04ec44be7b94c55d7",
     "commit_short": "404c31c89a",
-    "files": 2001,
+    "files": 1972,
     "size_mb": 24,
     "license_files": [
       "LICENSE.txt"
@@ -40,8 +40,8 @@
     "status": "ok",
     "commit": "6bee872217759348fa5da96484f86d0d0208486a",
     "commit_short": "6bee872217",
-    "files": 89,
-    "size_mb": 2,
+    "files": 60,
+    "size_mb": 1.2,
     "license_files": [
       "LICENSE.md"
     ],

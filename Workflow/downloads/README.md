@@ -8,12 +8,12 @@ per-item records are under [`../apps/`](../apps) and [`../actions/`](../actions)
 
 | Item | Count | Notes |
 |---|---:|---|
-| Recommended **Apps** | 20 | Marketplace listings; 4 of them are legacy open-source app sources |
+| Recommended **Apps** | 20 | Marketplace listings; 0 of them are vendored app sources |
 | Recently added **Actions** | 20 | Public source repositories, shallow-cloned into `downloads/source/` |
 | **Total listings captured** | **40** | 20 Apps + 20 Actions; no overlap |
 | Action source clones | 20 | `downloads/source/<slug>/`, ~1.2 GiB on disk |
 | Legacy app sources retained | 4 | `downloads/source/<slug>/`, 34 MB (PR Size, Ranger, Octobox, LaunchDarkly agent) |
-| Current app source clones | **0** | All 20 Apps are SaaS/OAuth integrations; no standalone app source to clone |
+| Current app source clones | **0** | All 20 Apps are SaaS/OAuth or private-repo integrations; no standalone public app source to clone |
 
 The 20 Apps are integration/OAuth products (Render, Lovable, OpenCode Copilot, GitGuardian, Google Cloud Build,
 CircleCI, Jira, Slack, CodeRabbit, Azure Pipelines, Travis CI, SonarCloud, Linear, Linear Code, AWS, Codemagic,
@@ -40,7 +40,7 @@ latest release, default branch, source updated date, and source repo metadata wh
 
 ## App source status — 0 current clones
 
-Apps are OAuth/SaaS integrations. Of the 20:
+The Apps are SaaS/OAuth or private-repo integrations. Of the 20:
 
 - **12** list **no repository URL**: `gitguardian`, `google-cloud-build`, `jira-software-github`, `slack-github`,
   `azure-pipelines`, `travis-ci`, `sonarcloud`, `aws-connector-for-github`, `codemagic-ci-cd`, `snyk`,
@@ -51,11 +51,11 @@ Apps are OAuth/SaaS integrations. Of the 20:
 - `circleci` lists `circleci-public` (a GitHub org profile, not an application repository).
 
 So there are **no current app sources to clone**. The Install click in GitHub is the only "download" for those
-integrations; none were installed in this session.
+integrations; Snyk's app was already live before this review, and no standalone app source was cloned.
 
 ## Action clones — all 20
 
-Each of the 20 recently added Actions was cloned shallow (`--depth 1`) at its default branch, at the commit pinned
+Each of the 20 recently added Actions was cloned shallow (`--depth 1`) and pinned to the commit recorded
 in `downloads/actions.csv` and `downloads/source_index.csv`. Total is about 1.2 GiB on disk. See that file for the exact
 per-action commit, default branch, size and file count.
 

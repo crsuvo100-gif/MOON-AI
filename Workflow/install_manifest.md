@@ -16,7 +16,7 @@ overlap were non-zero.
 (evidence: `security/snyk (crsuvo100-gif)` commit status, FAILURE, "2 tests have failed",
 on PR #20 head `9a4f1e36e6bc`, created 2026-12-07T21:03:04Z). The repo workflow
 `.github/workflows/snyk.yml` is live, but `SNYK_TOKEN` is not set: PR #20 run 47917763852
-logged the "No SNYK_TOKEN secret, so dependencies and the container image were not scanned" warning and exited 0, so its green `Scan (dependencies + image)` check is a skip, not a clean bill. The other 19 Apps are not installed. This manifest is
+logged the "No SNYK_TOKEN secret, so dependencies and the container image were not scanned" warning and exited 0, so its green `Scan (dependencies + image)` check is a skip, not a clean bill. The other 19 Apps have no repo-level evidence of installation. This manifest is
 what to click/confirm, in order.
 
 ## Why I can't press Install for you
@@ -55,27 +55,26 @@ what to click/confirm, in order.
 | 2 | [SonarQube Cloud](https://github.com/marketplace/sonarcloud) | needs-app-install | Same click path; approve only the scopes you want. It needs a SonarQube project/account; the `sonar-project.properties` scaffold is in the repo — fill the project key/org after the SonarCloud project exists. |
 | 3 | [Snyk](https://github.com/marketplace/snyk) | config-only; app live, blocked on secret | No install click. The app is live (evidence above) and `.github/workflows/snyk.yml` is in the repo. Add the `SNYK_TOKEN` secret (`gh secret set SNYK_TOKEN`); the workflow then runs on push/PR/schedule. |
 
-Dependabot, CodeQL, and secret scanning + push protection are native and already wired —
-no third-party click (see "Zero third-party install" below).
+Dependabot and CodeQL are wired; secret scanning is a native repo capability, and push protection is a setting to enable. No third-party click is needed.
 
 ## Zero third-party install (native, already covered)
 
 | Native path | Why it's enough | What to do |
 |---|---|---|
 | Dependabot | `.github/dependabot.yml` already has a `pip` entry (`requirements.txt`) plus a `github-actions` entry; GitHub's free supply-chain coverage includes Dependabot alerts/security updates. | Keep it; enable security updates if the repo setting is off. No third-party scanner. |
-| CodeQL | GitHub's default CodeQL setup is active on this repo (the `CodeQL` check passes on PR #20); no custom workflow is needed. | Keep it; no third-party scanner. |
-| Secret scanning + push protection | GitHub native secret scanning (free for public repos) plus push protection; Snyk's secret scanning is not a second coverage layer. | Enable push protection in repo settings; no app. |
+| CodeQL | The repo's own `.github/workflows/codeql.yml` runs CodeQL on `main`, PRs to `main`, and Mondays; it needs no third-party app or token. | Keep it; no third-party app. |
+| Secret scanning + push protection | GitHub native secret scanning (free for public repos) plus push protection; Snyk's secret scanning is not a second coverage layer. The `gitleaks` job in `ci.yml` is an existing CI config, not an app install. | Enable push protection in repo settings; no app install (gitleaks stays a CI job). |
 
-Snyk is not native: it is a vendor app already installed, so it is in the "next clicks" list
-above, but its install click is already done; the remaining action is the `SNYK_TOKEN` secret.
+Snyk is not native: it is a vendor app already installed, so its install click is already done;
+the remaining action is the `SNYK_TOKEN` secret.
 
 ## Vendored source (downloadable, no install needed to use)
 
-The 20 current Apps have no public app source: they are SaaS/OAuth integrations. The only
-repo links surfaced are an org profile (`circleci-public`) and an unrelated upstream editor
-repo (`anomalyco/opencode`, 803 MB). So `downloads/index.csv` gives every skipped current App
-`artifact=none - SaaS/OAuth app: no public source`; the two with a surfaced repo link carry
-the org-profile or upstream-editor reason instead. CodeRabbit/SonarQube need an install click
+The 20 current Apps have no public app source: they are SaaS/OAuth or private-repo integrations. The only
+**public/standalone** repo links surfaced are an org profile (`circleci-public`) and an unrelated upstream editor
+repo (`anomalyco/opencode`, 803 MB); six additional entries list private app repositories that are not public or cloned. `downloads/index.csv` is the clone decision table: all 20 current Apps are `skip` for
+cloning; the six private entries carry private-repo notes, and the two public entries carry the org-profile or
+upstream-editor notes. CodeRabbit/SonarQube need an install click
 and Snyk is live/config-only — see the next section. **No current App is vendored.**
 
 The 4 legacy app sources are vendored at pinned commits, retained for the older archive
@@ -97,12 +96,15 @@ local, gitignored).
 
 ## All 20 recommended Apps — per-row artifact / absence
 
-`downloads/index.csv` is the listing-facts snapshot; this table is the manifest's per-row
-verdict. All 20 came from the **recommended** list. `none - ...` is the absence reason: these
-are SaaS/OAuth apps with no public app source to clone, so there is no artifact path to
-resolve. CodeRabbit and SonarQube are the two install clicks; Snyk is live and needs the
-secret only; the other 17 are skipped for the reason shown. The full per-listing JSON is in
-`downloads/marketplace-listing-data.json`; this table is the readable projection.
+`downloads/index.csv` is the clone decision table for the 20 current Apps: all 20 are `skip`
+for cloning because none has a standalone public source; the six private entries carry private-repo notes,
+and the two public entries carry the org-profile or upstream-editor notes. It is not the onboarding verdict table — this
+table is. All 20 came from the **recommended** list. `none - ...` is the absence reason: these
+are SaaS/OAuth/private-repo integrations with no public app source to clone, so there is no
+artifact path to resolve. CodeRabbit and SonarQube are the two install clicks; Snyk is live
+and needs the secret only; the other 17 are skipped for the reason shown. The authoritative
+per-listing record is `Workflow/marketplace.csv` (40 rows); this table is the readable
+projection for the 20 App rows.
 
 <details>
 <summary>20 rows — all recommended Apps</summary>
@@ -132,6 +134,17 @@ secret only; the other 17 are skipped for the reason shown. The full per-listing
 
 </details>
 
+## Install scopes for the two pending clicks
+
+Read from each listing's `permissionsData` (not inferred from the app name):
+
+| App | Scopes it will ask for |
+|---|---|
+| CodeRabbit (`coderabbitai`) | Repository read: actions, discussions, merge queues, metadata. Repository write: checks, code, commit statuses, issues, pull requests, workflows. Organization read: members. |
+| SonarQube Cloud (`sonarcloud`) | Repository read: code, metadata. Repository write: checks, commit statuses, pull requests, security events. Organization read: members, organization copilot seat management. User read: email addresses. |
+
+The install path for both is the same: listing → **Install** → **MOON-AI** → approve the repository/org access and the scopes above. Refuse any scope not listed here; do not grant org-wide access for a repo-level review.
+
 The older 35-listing "skip" table (Imgbot, DeepScan, CodeFactor, Depfu, CodeScene,
 boss-bounty, vuegg, todo, utterances, etc.) is superseded — those are no longer in the
 current 20 Apps.
@@ -145,9 +158,13 @@ current 20 Apps.
 5. Add any remaining app-specific config (`.github/workflows/*.yml`, `.snyk`) only after the app is installed and `MOON-AI` is selected; the `sonar-project.properties` scaffold is already in the repo and inert until SonarQube exists.
 6. Verify under **Settings → Applications → Installed GitHub Apps** that `MOON-AI` is ticked (and no other repos, unless you intend it).
 
-For Snyk, skip steps 1–6: the app is live; add `SNYK_TOKEN` and let the next run do the work.
+For Snyk, skip steps 1–6: the app is live; add `SNYK_TOKEN` and let the next run do the work. From the repo root:
+`gh secret set SNYK_TOKEN` (it prompts for the value; the workflow reads it from the
+repository's secrets).
 
-## Next step
+## Status
 
-Commit the manifest, `Workflow/README.md`, and the new `sonar-project.properties`. The only actions for you are the two install
+The manifest, `Workflow/README.md`, `downloads/README.md`, `downloads/SOURCES.md`,
+`downloads/source/_pins.json`, and the removal of
+`Workflow/configs/hosted/README.md` are the complete change set. The only actions for you are the two install
 clicks (CodeRabbit, SonarQube) and the `SNYK_TOKEN` secret; Snyk's app is already live.

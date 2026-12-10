@@ -5,7 +5,7 @@ Actions list at <https://github.com/marketplace>.
 
 - **Apps captured: 20** (Recommended)
 - **Actions captured: 20** (Recently added)
-- **Total listings: 40** (no overlap between the two lists)
+- **Total listings: 40** — Recommended 20 + recently added 20; union 40, overlap 0
 - Per-item JSON: `apps/<slug>.json` (20) and `actions/<slug>.json` (20)
 - Flat index: `apps.csv` (20 current Apps) and `marketplace.csv` (40 listings)
 - Action sources cloned: `downloads/source/` (20 Actions, ~1.2 GiB on disk)
@@ -25,13 +25,13 @@ Actions list at <https://github.com/marketplace>.
 | `actions/` | 20 Action JSON records |
 | `marketplace_lists.json` | The two list slugs and their order |
 | `refresh_marketplace.py` | Re-captures the two live Marketplace views (stdlib, no auth) |
-| `install_manifest.md` | Curated install order for the current 20 Apps (Snyk live; other 19 Apps not installed) |
+| `install_manifest.md` | Curated install order for the current 20 Apps (Snyk live; CodeRabbit and SonarQube need install clicks; 17 skipped) |
 | `clone_actions.py` | Resumable, pin-aware shallow-clone runner for the 20 Actions |
 | `downloads/actions.csv` | Clone index for the 20 Action sources |
 | `downloads/source/` | 20 Action clones + 4 legacy app clones |
 | `downloads/source_index.csv` | All 24 source dirs (20 Actions + 4 legacy Apps) |
 | `downloads/app_sources.csv` | Source status for the 20 current Apps |
-| `downloads/index.csv` | Current 20 Apps with clone/no-clone decisions |
+| `downloads/index.csv` | Current 20 Apps with clone decision table (all no-clone) |
 | `downloads/SOURCES.md` | What is vendored, what is not, and why |
 
 ## Recommended Apps (20)
@@ -62,7 +62,7 @@ Actions list at <https://github.com/marketplace>.
 ## Recently added Actions (20)
 
 | # | Action | Slug | Owner | Stars | Latest release |
-|---:|---|---|---|---|---:|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | [TruffleHog OSS](https://github.com/marketplace/actions/trufflehog-oss) | `trufflehog-oss` | trufflesecurity | 29,877 | v3.100.1 |
 | 2 | [Metrics embed](https://github.com/marketplace/actions/metrics-embed) | `metrics-embed` | lowlighter | 17,507 | v3.34 |
 | 3 | [The PR Agent](https://github.com/marketplace/actions/the-pr-agent) | `the-pr-agent` | The-PR-Agent | 16,888 | v0.51.0 |
