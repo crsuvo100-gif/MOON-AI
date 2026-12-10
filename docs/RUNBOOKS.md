@@ -84,9 +84,13 @@ exist and you want them replaced, add `--confirm-overwrite`:
 python main.py restore backups/moon_<timestamp> --confirm-overwrite
 ```
 
-Restoring is a replace, not a merge: anything created after the snapshot is
-gone for those paths. Take a fresh backup immediately before restoring so the
-current state is recoverable too.
+Restoring overlays the snapshot onto the project: snapshot files win for any
+path that exists in both (which is why `--confirm-overwrite` is required — the
+command refuses outright if it would clobber existing files), while files the
+project currently has that are **not** in the snapshot are left untouched. If
+you need the project to match the snapshot exactly, delete those paths first
+(or restore into a clean checkout), then take a fresh backup immediately before
+restoring so the current state is recoverable too.
 
 ### Verify after restore
 
