@@ -40,6 +40,23 @@ def _stub_registry(known=("web_search",)):
     return FakeReg()
 
 
+def _hermetic_ledger(tmp_path, monkeypatch):
+    """Point the task ledger at tmp_path so tests never dirty the repo.
+
+    The default ledger writes ``tasks/*.json`` and ``tasks/ledger.json`` into
+    the source folder; these tests run through a real Orchestrator and would
+    otherwise leave task traces behind after a green test run.
+    """
+    import app.memory.task_ledger as task_ledger_module
+    from app.memory.task_ledger import LocalTaskLedger
+
+    monkeypatch.setattr(
+        task_ledger_module,
+        "get_ledger",
+        lambda: LocalTaskLedger(tmp_path / "project"),
+    )
+
+
 @pytest.mark.asyncio
 async def test_auto_acquire_runs_without_breaking_task():
     """_auto_acquire_for_task must be safe: never raises, even if acquisition
@@ -58,9 +75,10 @@ async def test_auto_acquire_runs_without_breaking_task():
 
 
 @pytest.mark.asyncio
-async def test_run_task_end_to_end_local_model():
+async def test_run_task_end_to_end_local_model(tmp_path, monkeypatch):
     """Full run_task path (as `main.py run`) returns a real, non-empty answer
     from the local model for a simple query. Skips the tool loop via fast-path."""
+    _hermetic_ledger(tmp_path, monkeypatch)
     o = Orchestrator(get_settings())
     await o.setup()
     try:
