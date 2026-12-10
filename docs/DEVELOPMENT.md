@@ -56,13 +56,14 @@ python -m pytest tests -m e2e -q           # e2e tier only
 python -m pytest tests -m "" -q            # every test in one run
 ```
 
-The full suite is **1097 collected / 1095 passed + 2 skipped** in the dev venv
-(1065 collected / 1063 passed + 2 skipped from a clean venv; the difference is
-environment-dependent collection of optional engine tests). Narrowing loses
-nothing: CI runs the fast tier, then `-m "slow or e2e"`. The default tier's skip
-is the headless Textual UI test; the clean-venv run also skips
-`tests/test_computer_use.py` when the Playwright driver is unreachable. Live-model
-tests also auto-skip when Ollama is unreachable.
+The fast tier is **1143 passed / 1 skipped / 0 failed** in the dev venv (the
+skip is the headless Textual UI test); the slow+e2e tier is **100 passed /
+1 skipped / 0 failed** (101 collected). `python -m pytest tests -q` is the
+default; `-m "slow or e2e"` runs the rest. Earlier counts (1097 collected /
+1095 passed) predate the auth and error-envelope work and are superseded —
+re-run before quoting them. Clean-venv counts were measured before those
+changes and need a re-run before being quoted. Live-model tests also
+auto-skip when Ollama is unreachable.
 
 ### Test Categories
 
@@ -75,10 +76,36 @@ tests also auto-skip when Ollama is unreachable.
 | `tests/security/` | Security boundary tests |
 | `tests/test_*.py` | Feature-specific tests (each is tagged a tier — see Test Tiers) |
 
-Collected total: **1097** in the dev venv (1095 passed, 2 skipped);
-**1065** from a clean venv (1063 passed, 2 skipped).
+Collected total: **1143** in the dev venv (1143 passed, 1 skipped);
+**101** in the slow+e2e tier (100 passed, 1 skipped). Clean-venv totals were
+measured before the auth and error-envelope work and need a re-run before
+being quoted.
 
 ---
+
+## API Error Contract
+
+Every `/api/*` endpoint returns one JSON envelope for failures:
+
+```json
+{"error": "Unauthorized", "status": 401}
+```
+
+- `401` — missing or invalid bearer token (routes that check the token
+  themselves; anything else that fails an HTTP check goes through the same
+  handler).
+- `404` / `405` — unknown route or method, with the same envelope.
+- `422` — request body/params failed validation; `error` is the first
+  location that failed (e.g. `body.run.<field>`), not a list.
+- Success responses are unchanged; only failure bodies changed, so clients
+  should read `error`/`status` instead of `detail`.
+
+Auth is one source of truth: `app/terminal_interface.py::TERMINAL_TOKEN` is
+the configured token, and `app/api/gateway.py` delegates to
+`app.api.interface._auth_ok` instead of holding a copy. An empty token means
+the API is open (the default, intended for local dev only) — set it before
+exposing the service. Operator confirmations (`operator_confirmed: true`)
+require a configured token plus valid auth.
 
 ## Code Structure
 
