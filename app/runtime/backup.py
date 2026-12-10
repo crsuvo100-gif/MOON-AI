@@ -189,7 +189,18 @@ def _warn_schema_drift(snapshot: Path, root: Path) -> None:
 
 
 def backup(dest_root: Path | None = None) -> Path:
-    """Create a timestamped backup of MOON-AI runtime data. Returns the backup dir."""
+    """Create a timestamped backup of MOON-AI runtime data. Returns the backup dir.
+
+    Snapshot creation is disabled by default (owner decision); opt in with
+    SNAPSHOTS_ENABLED=1. Restore stays available without the flag.
+    """
+    from app.config.settings import get_settings
+
+    if not get_settings().snapshots_enabled:
+        raise RuntimeError(
+            "snapshot creation is disabled (set SNAPSHOTS_ENABLED=1 to opt in)"
+        )
+
     root = _project_root()
     dest_root = dest_root or (root / "backups")
     dest_root.mkdir(parents=True, exist_ok=True)

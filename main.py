@@ -406,10 +406,14 @@ def _cmd_backup() -> int:
     -- spec 1: never duplicate an equivalent system, reuse the existing one.
     """
     try:
+        from app.config.settings import get_settings
         from app.runtime.backup import backup
     except Exception as exc:  # noqa: BLE001
         print(f"backup unavailable: {exc}")
         return 1
+    if not get_settings().snapshots_enabled:
+        print("snapshots disabled (SNAPSHOTS_ENABLED=1 to opt in)")
+        return 2
     try:
         dest = backup()
         print(f"BACKUP COMPLETE -> {dest}")

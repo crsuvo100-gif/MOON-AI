@@ -54,7 +54,8 @@ response parsing or a tool call, not the model connection.
 ### 1.5 Reset, don't improvise
 
 If state is suspect (memory/context corrupted after a bad deploy), take a
-snapshot first (`python main.py backup`), then restart the service. Only
+snapshot first (`SNAPSHOTS_ENABLED=1 python main.py backup` — snapshots are
+disabled by default), then restart the service. Only
 restore a snapshot from a known-good point if the runbook's own checks show
 corruption — restoring replaces runtime files, and `--confirm-overwrite` is
 required on purpose.
@@ -63,8 +64,11 @@ required on purpose.
 
 ### Snapshot
 
+Snapshot creation is disabled by default (owner decision); opt in for one
+command with `SNAPSHOTS_ENABLED=1`.
+
 ```bash
-python main.py backup
+SNAPSHOTS_ENABLED=1 python main.py backup
 ```
 
 Writes `backups/moon_<timestamp>` (runtime data: memory, config/runtime files, the `data/` trees (every

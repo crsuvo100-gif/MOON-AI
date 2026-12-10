@@ -7,6 +7,30 @@ import pytest
 from app.runtime.backup import restore
 
 
+@pytest.fixture(autouse=True)
+def _snapshot_opt_in(monkeypatch):
+    """Existing backup tests opt in explicitly; the default is disabled."""
+    monkeypatch.setenv("SNAPSHOTS_ENABLED", "1")
+    _clear_settings_cache()
+
+
+def _clear_settings_cache():
+    """get_settings() is lru_cached; tests must drop it before changing env/patches."""
+    from app.config.settings import get_settings
+
+    get_settings.cache_clear()
+
+
+def _disable_snapshots(monkeypatch):
+    import app.config.settings as settings_module
+
+    monkeypatch.setattr(
+        settings_module,
+        "get_settings",
+        lambda: settings_module.Settings(snapshots_enabled=False),
+    )
+
+
 def _make_sqlite(path: Path, user_version: int) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
@@ -364,3 +388,22 @@ def test_backup_manifest_tracks_arbitrary_sqlite_stores(tmp_path, monkeypatch):
 
     assert "data/scratch.db" in versions
     assert "data/nested/cache.sqlite" in versions
+
+
+def test_backup_disabled_by_default(tmp_path, monkeypatch):
+    import app.runtime.backup as backup_module
+
+    _disable_snapshots(monkeypatch)
+    with pytest.raises(RuntimeError, match="disabled"):
+        backup_module.backup(tmp_path / "backups")
+    assert not (tmp_path / "backups").exists()
+
+
+def test_backup_cli_exits_when_disabled(monkeypatch, capsys):
+    import main
+
+    _disable_snapshots(monkeypatch)
+    assert main._cmd_backup() == 2
+    out = capsys.readouterr().out
+    assert "disabled" in out
+    assert "SNAPSHOTS_ENABLED=1" in out

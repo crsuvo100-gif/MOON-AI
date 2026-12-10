@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     environment: Literal["development", "staging", "production"] = "development"
     log_level: str = "INFO"
     log_dir: str = "app/logs"
+    snapshots_enabled: bool = Field(
+        default=False,
+        description="Allow creating backup snapshots (SNAPSHOTS_ENABLED=1). Off by default.",
+    )
 
     model_base_url: str = Field(
         default="http://127.0.0.1:11434/v1",
