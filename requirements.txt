@@ -13,6 +13,10 @@ fastapi>=0.141
 uvicorn[standard]>=0.52
 pydantic>=2.13
 pydantic-settings>=2.15
+# Web UI / realtime layers used directly by app.terminal_interface and the
+# SocketIO blueprint (must be present for `make serve-web` to start).
+flask
+flask-socketio
 
 # Async runtime / HTTP tooling
 anyio>=4.3
