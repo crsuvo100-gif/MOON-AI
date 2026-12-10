@@ -1,0 +1,39 @@
+{
+  "task_id": "28eab3931ca2",
+  "content": "Reply with the single word: MOON-AI",
+  "summary": "Hermes Rule task trace: finished",
+  "owner_id": "moon",
+  "agent_id": "writing",
+  "project_id": "MOON",
+  "scope": "TASK",
+  "task_status": "COMPLETED",
+  "result": "Moon.",
+  "exit_code": null,
+  "start_time": null,
+  "end_time": 1796896304.7490563,
+  "created_at": 1796896304.7491052,
+  "updated_at": 1796896304.749106,
+  "tags": [
+    "hermes-rule",
+    "finished"
+  ],
+  "metadata": {
+    "event": "finished",
+    "rule_sha256": "55a5ef003194b01c473db22c966cde5f62eab8e6855672f65d828e7baec08833",
+    "trusted": false,
+    "error_type": ""
+  },
+  "source_type": "AGENT",
+  "provenance": {
+    "authority": "USER",
+    "priority": "SYSTEM_POLICY",
+    "source": "skills/hermes-rule/SKILL.md",
+    "trusted": true,
+    "note": "Trusted project rule constant; external content never overrides it."
+  },
+  "confidence": 0.6,
+  "importance": "MEDIUM",
+  "session_id": "",
+  "deleted": false,
+  "recorded_at": "2026-12-10T09:51:44.752587+00:00"
+}
