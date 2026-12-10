@@ -8,7 +8,7 @@ plus Docker; CI runs in GitHub Actions.
 
 | Concern | In place |
 |---|---|
-| Static analysis (SAST, Python) | `.github/workflows/codeql.yml` — `Analyze (python)` runs on `main` |
+| Static analysis (SAST, Python) | GitHub default code-scanning setup (Python, Actions/JS/TS) — scheduled weekly and on pushes; green. No custom workflow: while default setup is enabled, advanced-config SARIF uploads are rejected by code scanning |
 | Dependency version bumps | `.github/dependabot.yml` — pip (minor/patch grouped, major separate) + github-actions, weekly |
 | Secret scanning / push protection | Enabled (public repo, free) |
 | CI runner | GitHub Actions (`ci.yml`, `pyrefly-check.yml`) |
