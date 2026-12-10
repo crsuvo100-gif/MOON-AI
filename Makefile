@@ -54,8 +54,12 @@ run:
 	$(PY) main.py run
 
 # --- test (original) ---------------------------------------------------------
+# Fast tier, then slow/e2e one file per pytest process: the combined slice
+# (~102 tests) accumulates memory and is OOM-killed around test 92 in
+# 3.7 GB sandboxes, so each file runs with a fresh interpreter.
 test:
-	$(PY) -m pytest tests -q && $(PY) -m pytest tests -q -m "slow or e2e"
+	$(PY) -m pytest tests -q
+	@$(PY) scripts/run_slow_e2e.py
 
 # Coverage gate (RC-02): fast tier, fail below 50% on app/. Measured 51.24%.
 test-coverage:
