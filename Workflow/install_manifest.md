@@ -21,6 +21,14 @@ overlap were non-zero.
 - Behaviour changed in this commit: `snyk.yml` now **fails** on a push to `main` and on the weekly
   schedule when the secret is missing, while pull requests and manual dispatches still warn and
   skip. `main` is red on that check until the secret exists — deliberately.
+- **Measured on the pushed commit `a725c86` (2026-12-10T22:37Z):** `MOON CI` 48664172041 →
+  success; `Pyrefly Type Check` → success; `Snyk` 48664172032 → failure, with
+  `::error title=Snyk not configured::SNYK_TOKEN is missing, so the scan did not run (main push
+  or weekly schedule)…` and a step summary saying the scan did not run. Check runs on that SHA:
+  `build`, `catalogue`, `typecheck`, `Analyze (python)`, `Analyze (javascript-typescript)`,
+  `Analyze (actions)`, `secrets` = success; `Scan (dependencies + image)` = failure, and it is
+  deliberately **not** in the required list, so the push is not blocked. Every later doc-only
+  push reproduces this pattern (Snyk red by design, MOON CI green).
 - Branch protection on `main` is now configured: required checks `build`, `catalogue`, `typecheck`,
   `Analyze (python)`, `Analyze (javascript-typescript)`, `Analyze (actions)`, `secrets`;
   `strict=false`, `enforce_admins=false` (direct pushes by the owner still work), no PR review
