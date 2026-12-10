@@ -80,7 +80,7 @@ mypy app/advanced_platform/redaction.py
 python -m compileall ... on both files
 ```
 
-All green. The 10 new tests are in the fast tier and run on every default run.
+All green. The 12 new tests are in the fast tier and run on every default run.
 
 ## Integration
 
@@ -95,6 +95,25 @@ install_logging_redaction()   # root + every existing logger, idempotent
 
 For handlers created later, either re-run the call (idempotent) or attach the
 formatter directly: `handler.setFormatter(RedactingFormatter(...))`.
+
+## Wiring (where the hook actually lives)
+
+`app/config/logging.py` is the injection point — `main.py` calls `get_logger`
+at import, so this runs before the CLI or uvicorn starts:
+
+* `_configure_root()` builds the root handler with a `RedactingFormatter` and
+  adds a `RedactingFilter` to it, then calls `install_logging_redaction()`.
+* `get_logger()` checks whether root is already redacted; if something else
+  (uvicorn, an embedding app) configured root first, it installs the filter
+  on those handlers too instead of skipping configuration.
+* `main()` calls `install_logging_redaction()` again as a cheap idempotent
+  assert before any subcommand logs config, prompts or tool payloads.
+
+`tests/test_log_redaction.py::test_app_logging_root_handler_redacts_end_to_end`
+spins up a fresh interpreter through the real `get_logger` path and asserts a
+canary in both a message and an exception traceback is gone while the
+traceback stays readable; `test_get_logger_redacts_when_root_was_configured_first`
+covers the "root configured before us" case.
 
 ## Residual risk
 

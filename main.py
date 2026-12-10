@@ -14,7 +14,7 @@ from pathlib import Path
 import moon.build as build_mod
 
 from app.brain.orchestrator import Orchestrator
-from app.config.logging import get_logger
+from app.config.logging import get_logger, install_logging_redaction
 from app.config.settings import get_settings
 
 logger = get_logger(__name__)
@@ -632,6 +632,9 @@ def _cmd_build(args) -> int:
 
 
 def main() -> int:
+    # Redact before anything is logged: the CLI logs config, prompts and tool
+    # payloads, and uvicorn/library loggers can emit them too.
+    install_logging_redaction()
     ap = argparse.ArgumentParser(prog="moon", description="Standalone AI Agent")
     sub = ap.add_subparsers(dest="cmd")
     run_p = sub.add_parser("run", help="Run a single task via LLM (use 'terminal' for interactive mode)")

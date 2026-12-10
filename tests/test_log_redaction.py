@@ -8,6 +8,10 @@ before a record reaches a handler.
 import io
 import json
 import logging
+import os
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -180,3 +184,59 @@ def test_filter_returns_true_for_every_record(capture_logs):
     record = logging.LogRecord("t", logging.INFO, __file__, 1, "plain %s", ("message",), None)
     assert RedactingFilter().filter(record) is True
     assert record.getMessage() == "plain message"
+
+def test_app_logging_root_handler_redacts_end_to_end():
+    """Fresh interpreter: the app's own root handler must not leak a canary."""
+    repo_root = Path(__file__).resolve().parents[1]
+    script = (
+        "import logging\n"
+        "import os\n"
+        "from app.config.logging import get_logger\n"
+        "canary = os.environ['CANARY']\n"
+        "log = get_logger('e2e.log_redaction')\n"
+        "log.info('api_key=*** ' + canary)\n"
+        "try:\n"
+        "    raise RuntimeError('boom ' + canary)\n"
+        "except RuntimeError:\n"
+        "    log.exception('failed')\n"
+        "print('DONE')\n"
+    )
+    env = {
+        **os.environ,
+        "PYTHONPATH": str(repo_root),
+        "CANARY": CANARY,
+    }
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=str(repo_root),
+        timeout=60,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert "DONE" in result.stdout
+    assert CANARY not in result.stdout + result.stderr
+    # The traceback stays readable; only the secret disappears.
+    assert "RuntimeError" in result.stderr
+
+
+def test_get_logger_redacts_when_root_was_configured_first():
+    """uvicorn/embedding apps may configure root before MOON-AI imports."""
+    import app.config.logging as logcfg
+
+    root = logging.getLogger()
+    saved_handlers = root.handlers[:]
+    saved_level = root.level
+    stream = io.StringIO()
+    try:
+        root.handlers[:] = [logging.StreamHandler(stream)]
+        root.setLevel(logging.INFO)
+        logcfg.get_logger("preconfigured.root").info("api_key=*** " + CANARY)
+        assert CANARY not in stream.getvalue()
+        # The record is still emitted, just with the secret gone.
+        assert "api_key" in stream.getvalue()
+    finally:
+        root.handlers[:] = saved_handlers
+        root.setLevel(saved_level)
