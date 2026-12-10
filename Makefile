@@ -30,13 +30,14 @@ RECOMMENDED_EXTENSIONS := ms-python.python ms-python.vscode-pylance \
         agents agent-build agent-edit agent-rum agent-run agent-verify \
         editor-open verify-full pipeline release serve-web \
         rebuild rebuild-open check-extensions \
-        catalogue catalogue-write
+        catalogue catalogue-write voice voice-install voice-test
 
 help:
 	@echo "MOON-AI targets (original): run test build serve clean install install-optional verify live"
 	@echo "MOON-AI targets (added):    bootstrap editor-tools install-ollama arrange compile tree agents agent-build agent-edit agent-rum agent-run agent-verify verify-full pipeline release serve-web"
 	@echo "MOON-AI rebuild targets:    rebuild | rebuild-open | check-extensions"
 	@echo "MOON-AI catalogue targets:  catalogue | catalogue-write"
+	@echo "MOON-AI voice targets:     voice | voice-install | voice-test"
 	@echo "Rebuild sequence: make rebuild   (venv -> deps -> editable install -> arrange -> compile -> package -> pytest -> live smoke -> code-oss extension check)"
 	@echo "Build sequence: make install -> make build -> make arrange -> make compile -> make verify -> make serve"
 	@echo "Catalogue sequence: make catalogue  (workbook -> validate -> rebuild -> tests -> scope gate)"
@@ -55,6 +56,10 @@ run:
 # --- test (original) ---------------------------------------------------------
 test:
 	$(PY) -m pytest tests -q && $(PY) -m pytest tests -q -m "slow or e2e"
+
+# Coverage gate (RC-02): fast tier, fail below 50% on app/. Measured 51.24%.
+test-coverage:
+	$(PY) -m pytest tests -q --cov=app --cov-fail-under=50
 
 # --- build (original) --------------------------------------------------------
 build:
@@ -234,3 +239,17 @@ pipeline:
 
 release: pipeline
 	$(MAKE) serve
+
+# --- voice (optional; espeak-ng + sox, vosk STT optional) --------------------
+voice:
+	@PYTHONPATH=. $(PY) scripts/voice_loop.py
+
+voice-install:
+	@if command -v espeak-ng >/dev/null 2>&1 || command -v espeak >/dev/null 2>&1; then \
+		echo "voice deps present (espeak-ng/espeak), sox"; \
+	else \
+		sudo apt-get update && sudo apt-get install -y espeak-ng sox; \
+	fi
+
+voice-test:
+	@PYTHONPATH=. $(PY) scripts/voice_loop.py --text "MOON voice test." --no-play
