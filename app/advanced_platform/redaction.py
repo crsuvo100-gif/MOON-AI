@@ -4,11 +4,24 @@ Memory, logs, traces, and error messages all pass through this module before
 leaving the process.  The patterns are deliberately conservative: they target
 known credential formats and key/value assignment, while ordinary prose is left
 alone.
+
+Logging support
+---------------
+:func:`install_logging_redaction` attaches a :class:`RedactingFilter` to the
+handlers that actually emit records (root and, by default, every existing
+logger).  Handler-level filters are used on purpose: logger-level filters do
+not apply to records logged by child loggers, while handler filters do, so
+third-party loggers and the MCP server are covered as well.  Exception text is
+formatted and redacted here and cached on ``record.exc_text``, which the
+handler's formatter then reuses -- so a handler with its own formatter still
+gets clean output.
 """
 
 from __future__ import annotations
 
+import logging
 import re
+import traceback
 from typing import Any
 
 # Order matters: longer/private-key shapes first.
@@ -120,3 +133,107 @@ def redact_mapping(data: Any, _key: str | None = None) -> Any:
             return "***"
         return redact_text(data)
     return data
+
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+
+
+def _render_exception(exc_info: Any) -> str:
+    if not exc_info or exc_info[0] is None:
+        return ""
+    exc_type, exc, tb = exc_info
+    if not (isinstance(exc_type, type) and issubclass(exc_type, BaseException)):
+        return ""
+    return "".join(traceback.format_exception(exc_type, exc, tb))
+
+
+def redact_record(record: logging.LogRecord) -> None:
+    """Redact *record* in place.  Safe to call on records with odd args.
+
+    Never raises: logging must stay up even if a caller passes arguments that
+    do not match the message template.
+    """
+    try:
+        message = record.getMessage()
+    except Exception:  # noqa: BLE001 - fall back to a redacted rendering
+        message = f"{record.msg!r} {record.args!r}" if record.args else str(record.msg)
+        record.msg = redact_text(message)
+        record.args = None
+        return
+    record.msg = redact_text(message)
+    record.args = None
+    if record.exc_info and not record.exc_text:
+        try:
+            record.exc_text = redact_text(_render_exception(record.exc_info))
+        except Exception:  # noqa: BLE001
+            pass
+    if record.stack_info:
+        record.stack_info = redact_text(record.stack_info)
+
+
+class RedactingFilter(logging.Filter):
+    """Handler filter that redacts a record before any handler sees it."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        redact_record(record)
+        return True
+
+
+class RedactingFormatter(logging.Formatter):
+    """Formatter that redacts the final rendered line.
+
+    Useful for handlers that are created before :func:`install_logging_redaction`
+    runs, or for code that formats records itself.
+    """
+
+    def format(self, record: logging.LogRecord) -> str:
+        return redact_text(super().format(record))
+
+
+def _candidate_loggers(
+    logger: logging.Logger, *, include_existing_loggers: bool
+) -> list[logging.Logger]:
+    loggers = [logger]
+    if include_existing_loggers:
+        loggers.extend(
+            item
+            for item in logging.Logger.manager.loggerDict.values()
+            if isinstance(item, logging.Logger)
+        )
+    # De-duplicate by identity: loggerDict can contain the same object more
+    # than once through placeholders/aliases in exotic setups.
+    seen: set[int] = set()
+    unique: list[logging.Logger] = []
+    for item in loggers:
+        if id(item) not in seen:
+            seen.add(id(item))
+            unique.append(item)
+    return unique
+
+
+def install_logging_redaction(
+    logger: logging.Logger | None = None, *, include_existing_loggers: bool = True
+) -> int:
+    """Redact everything emitted through the handlers under *logger*.
+
+    Call this once at process start (after the logging configuration is
+    applied).  Handler-level filters are used because logger-level filters do
+    not reach child loggers, while handlers do -- so third-party libraries and
+    the MCP server that log through propagated records are covered too.
+
+    Idempotent: a handler that already carries a :class:`RedactingFilter` is
+    left alone, so calling this twice does not stack filters.
+
+    Returns the number of handlers newly covered.
+    """
+    target = logger if logger is not None else logging.getLogger()
+    installed = 0
+    for log in _candidate_loggers(target, include_existing_loggers=include_existing_loggers):
+        for handler in log.handlers:
+            if any(isinstance(f, RedactingFilter) for f in handler.filters):
+                continue
+            handler.addFilter(RedactingFilter())
+            installed += 1
+    return installed

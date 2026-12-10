@@ -1,7 +1,8 @@
 # NEXT_STEPS.md — the remaining wall, ranked
 
 Status at recording time: P0 documentation complete, P1 baseline re-run
-(1057 passed). Everything below is ordered by "must happen before you trust
+(1140 passed, 1 skipped, 0 failed on the fast tier; 100 passed, 1 skipped on
+slow/e2e). Everything below is ordered by "must happen before you trust
 the system" → "should happen" → "nice to have". Nothing here is work already
 claimed as done unless the evidence column points at a file.
 
@@ -18,7 +19,7 @@ Legend: **R** = required (blocks a trustworthy release) · **Rec** = recommended
 | R-04 | Secret/dependency hygiene | `gitleaks`-style scan of tracked files; `pip audit` against the pinned set; document that `.env` is untracked | **done** — `reports/security-hygiene.md`: no live credentials (only truncated test fixtures), `pip-audit` clean, `.env` untracked/ignored |
 | R-05 | Voice decision | Either add a real `voice` CLI subcommand or remove the implication from README/docs | Product decision: is voice in scope? |
 | R-06 | E2E for R-03/R-04 | One scripted flow: submit task → permission gate → result; one learning cycle with a recorded assertion | A deterministic test double for the model |
-| R-07 | Memory isolation test | Two agents, separate stores, prove no bleed | None |
+| R-07 | Memory isolation test | Two agents, separate stores, prove no bleed | **done** — `tests/test_memory_isolation.py`, 3 tests: separate `LocalMemoryStore` per agent (no bleed), shared backend still scopes by agent, explicit shared store still readable cross-agent. Green. |
 
 ## Recommended (Rec)
 
@@ -31,7 +32,7 @@ Legend: **R** = required (blocks a trustworthy release) · **Rec** = recommended
 | RC-05 | Docs completeness | `docs/ARCHITECTURE.md`, `DEPLOY.md`, `SECURITY.md` exist; add a runbook for "API up but agents not" and for backup/restore |
 | RC-06 | Error-shape consistency | Confirm every `/api/*` failure returns the same JSON envelope; fix outliers |
 | RC-07 | Config validation | Fail fast on missing required env vars at startup, with a clear message (not a traceback in the middle of a request) |
-| RC-08 | Log redaction | Ensure tokens/keys never reach logs; add a test that canaries a token |
+| RC-08 | Log redaction | Ensure tokens/keys never reach logs; add a test that canaries a token | **done** — `install_logging_redaction()` / `RedactingFilter` / `RedactingFormatter` in `app/advanced_platform/redaction.py` (handler-level, idempotent, exception text redacted); `tests/test_log_redaction.py`, 10 canary tests incl. third-party loggers, tracebacks, malformed args, non-propagating handlers. `reports/log-redaction.md`. |
 
 ## Missing (Miss) — not promised, so not broken
 
@@ -51,6 +52,7 @@ auth default. Each of those is a one-way door and needs a separate yes.
 ## Next 90 minutes of work (if approved)
 
 1. R-03 clean-venv install + record result (read-only). **done** — 1065 collected, 0 failed, 0 errors, 2 skipped.
-2. R-07 memory isolation test. **done** — 3 new tests, full suite 1064 passed.
+2. R-07 memory isolation test. **done** — 3 new tests in `tests/test_memory_isolation.py`; full fast tier 1140 passed, 1 skipped, 0 failed.
 3. RC-01 test tiering split with the full suite still green. **done** — 1064 passed + 1 skipped across the three tiers: fast 963/1 in 22.4s, slow 78/1 in 113s, e2e 23/1 in 56s. Union is exactly 1065, so nothing is lost by narrowing.
 4. R-02 backup/restore, starting from a copy of both SQLite files. **in progress — tooling and drill done on copies** (schema version recorded in manifests and checked on restore; negative case fails correctly); applying the version table to the two live stores is a migration of live data and waits for a separate go-ahead.
+5. RC-08 log redaction. **done** — `install_logging_redaction()` + handler-level redaction filter in `app/advanced_platform/redaction.py`, 10 canary tests in `tests/test_log_redaction.py`, full fast tier still 1140 passed / 1 skipped; write-up in `reports/log-redaction.md`. Next: wire the call into the real entrypoint (after logging config) and re-run the suite.
