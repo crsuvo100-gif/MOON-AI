@@ -67,9 +67,13 @@ required on purpose.
 python main.py backup
 ```
 
-Writes `backups/moon_<timestamp>` (runtime data: memory, config/runtime
-files). Verify the directory is non-empty and contains the files you expect
-before relying on it.
+Writes `backups/moon_<timestamp>` (runtime data: memory, config/runtime files, the `data/` trees (every
+`*.sqlite`/`.db` under `data/`), `moon_settings.json` and `.ori/state.sqlite`).
+Every SQLite store's schema version is recorded in `BACKUP_MANIFEST.txt`
+(`sqlite_schema_versions:` lines, read-only). SQLite stores are copied as
+consistent single files, so a hot WAL is included and the snapshot never
+contains `-wal`/`-shm` sidecars that could be replayed later. Verify the
+directory is non-empty and contains the files you expect before relying on it.
 
 ### Restore
 
@@ -91,6 +95,17 @@ project currently has that are **not** in the snapshot are left untouched. If
 you need the project to match the snapshot exactly, delete those paths first
 (or restore into a clean checkout), then take a fresh backup immediately before
 restoring so the current state is recoverable too.
+
+If the snapshot's SQLite stores are on a newer schema than the live copies,
+`restore` prints a `WARNING: ... schema_version=<N> is newer than the live
+copy` line before writing. Stop and migrate the live stores (or restore into a
+matching installation) instead of overwriting — a newer schema on an older
+build will fail later, not now.
+
+If the live copies carry a stale `-wal`/`-shm` (a crash, or writes made after
+the snapshot), `restore` removes those sidecars next to the restored database
+so old frames cannot be replayed onto it; the snapshot's data is authoritative.
+The console says which sidecars were dropped.
 
 ### Verify after restore
 

@@ -14,6 +14,8 @@ Recorded: fast tier only (the default `addopts` marker: `not slow and not e2e`).
 - Missed: 17,952
 - **Total: 51%**
 
+Re-measured after the R-02 backup/restore change (17 tests, `app/runtime/backup.py` now carries the manifest version rows for `.sqlite` and `.db` stores, the drift warning, hot-WAL-consistent copies and stale-sidecar dropping): 36,688 statements / 17,960 missed / 51% (51.04%, floor met). No regression; `app/runtime/backup.py` measures 84% overall, with the remainder in defensive branches and the CLI entry point that the fast tier does not exercise.
+
 Top ten files by uncovered lines:
 
 | File | Missed | Coverage |
