@@ -56,7 +56,7 @@ python -m pytest tests -m e2e -q           # e2e tier only
 python -m pytest tests -m "" -q            # every test in one run
 ```
 
-The fast tier is **1143 passed / 1 skipped / 0 failed** in the dev venv (the
+The fast tier is **1162 passed / 1 skipped / 0 failed** in the dev venv (the
 skip is the headless Textual UI test); the slow+e2e tier is **100 passed /
 1 skipped / 0 failed** (101 collected). `python -m pytest tests -q` is the
 default; `-m "slow or e2e"` runs the rest. Earlier counts (1097 collected /
@@ -76,7 +76,7 @@ auto-skip when Ollama is unreachable.
 | `tests/security/` | Security boundary tests |
 | `tests/test_*.py` | Feature-specific tests (each is tagged a tier — see Test Tiers) |
 
-Collected total: **1143** in the dev venv (1143 passed, 1 skipped);
+Collected total: **1162** in the dev venv (1162 passed, 1 skipped);
 **101** in the slow+e2e tier (100 passed, 1 skipped). Clean-venv totals were
 measured before the auth and error-envelope work and need a re-run before
 being quoted.
@@ -106,6 +106,19 @@ the configured token, and `app/api/gateway.py` delegates to
 the API is open (the default, intended for local dev only) — set it before
 exposing the service. Operator confirmations (`operator_confirmed: true`)
 require a configured token plus valid auth.
+
+## Startup Validation
+
+`app/terminal_interface.py` registers a startup event that runs
+`app.config.validate.validate_startup_config()`. If anything is wrong it
+raises `RuntimeError` listing every problem, so the process never comes up
+half-working or unauthenticated. Covered: environment value, log level, model
+base URL (must be http(s)), `model_max_tokens > 0`, `model_temperature` in
+[0, 2], and — production only — a terminal token that is present and at least
+16 characters. `tests/test_config_validation.py` (13 tests) covers each rule,
+the real pydantic `Settings`, and the boot path (boots in development, refuses
+in production without a token). Set `MOON_ENV=production` plus a generated
+token (`openssl rand -hex 32`) to exercise the guarded path.
 
 ## Code Structure
 

@@ -180,6 +180,28 @@ def _token_ok(ws_or_headers) -> bool:
     return auth == f"Bearer {TERMINAL_TOKEN}"
 
 
+@app.on_event("startup")
+async def _fail_fast_on_bad_config() -> None:
+    """Refuse to start when the configuration would misbehave or be open.
+
+    Detected here rather than on the first request so a misconfigured deploy
+    fails in its logs/health check instead of half-serving traffic.
+    """
+    from app.config.validate import validate_startup_config
+
+    try:
+        settings = _get_settings()
+    except Exception as exc:  # noqa: BLE001 - never hide the cause
+        raise RuntimeError(f"could not load settings at startup: {exc}") from exc
+
+    problems = validate_startup_config(settings, TERMINAL_TOKEN)
+    if problems:
+        raise RuntimeError(
+            "MOON-AI refusing to start with an invalid configuration:\n  - "
+            + "\n  - ".join(problems)
+        )
+
+
 # Mount the gateway only after the auth gate exists, so the router binds the
 # real token. Importing here also breaks the circular import with this module.
 try:
