@@ -12,12 +12,15 @@ Apps for the install decision; the Actions are source-cloned, not install candid
 No slug is in both lists, so 20 + 20 = 40 is the true union — do not add them as if the
 overlap were non-zero.
 
-**Live state (measured 2026-12-07T21:10Z):** Snyk's GitHub App is already live on MOON-AI
-(evidence: `security/snyk (crsuvo100-gif)` commit status, FAILURE, "2 tests have failed",
-on PR #20 head `9a4f1e36e6bc`, created 2026-12-07T21:03:04Z). The repo workflow
-`.github/workflows/snyk.yml` is live, but `SNYK_TOKEN` is not set: PR #20 run 47917763852
-logged the "No SNYK_TOKEN secret, so dependencies and the container image were not scanned" warning and exited 0, so its green `Scan (dependencies + image)` check is a skip, not a clean bill. The other 19 Apps have no repo-level evidence of installation. This manifest is
-what to click/confirm, in order.
+**Live state (re-measured 2026-12-10T20:50Z):** Snyk's GitHub App last showed repo-level evidence on
+merged PR #20 (`security/snyk (crsuvo100-gif)` commit status, FAILURE, "2 tests have failed",
+created 2026-12-07T21:03:04Z on head `9a4f1e36e6bc`; PR #20 merged 2026-12-08T17:48:08Z).
+No third-party check run or status is on `main` now (only github-actions and Vercel deployment
+statuses), so the app's current installation can't be re-confirmed from repo evidence — re-check
+github.com/settings/installations. `.github/workflows/snyk.yml` is live, but `SNYK_TOKEN` is
+still not set (`gh secret list` is empty), so its green `Scan (dependencies + image)` check is a
+skip, not a clean bill: it does not scan until the secret exists. The other 19 Apps have no
+repo-level evidence of installation. This manifest is what to click/confirm, in order.
 
 ## Why I can't press Install for you
 
@@ -32,13 +35,14 @@ what to click/confirm, in order.
 
 ## Verified installed state (repo level)
 
-- Check runs on `main`: only `github-actions` (10 runs). No third-party app has ever posted a
-  **check run** here.
-- On PR #20 head `9a4f1e36e6bc`: one third-party **commit status** — Snyk
-  (`security/snyk (crsuvo100-gif)`), FAILURE, "2 tests have failed", created
+- Check runs on `main` HEAD `b0ed272`: 8 runs, all `github-actions`, all success — including the
+  default-setup CodeQL `Analyze (python)`, `Analyze (javascript-typescript)` and
+  `Analyze (actions)`. No third-party app has posted a check run here.
+- Historical evidence on merged PR #20 head `9a4f1e36e6bc`: one third-party **commit status** —
+  Snyk (`security/snyk (crsuvo100-gif)`), FAILURE, "2 tests have failed", created
   2026-12-07T21:03:04Z (target: Snyk PR-check page). That is repo-level evidence the Snyk
-  GitHub App is installed with access to MOON-AI. I did not install it; the account-wide
-  list still needs your sign-in.
+  GitHub App was installed with access to MOON-AI; no equivalent status appears on `main` since.
+  I did not install it; the account-wide list still needs your sign-in.
 - Authors on the last 100 PRs: only `crsuvo100-gif` — no app bot (dependabot, codecov, etc.).
 - A `sonar-project.properties` scaffold is in the root (project key/org empty; fill them from the SonarCloud project after it exists). No `.snyk` or `.coderabbit.yaml`.
 - This does **not** prove an app is uninstalled account-wide: it could be installed on
@@ -53,20 +57,20 @@ what to click/confirm, in order.
 |---|---|---|---|
 | 1 | [CodeRabbit](https://github.com/marketplace/coderabbitai) | needs-app-install | Listing → Install → **Only select repositories** → MOON-AI → approve. Scopes are shown in the install preview, not in the public payload; read them before approving. |
 | 2 | [SonarQube Cloud](https://github.com/marketplace/sonarcloud) | needs-app-install | Same click path; approve only the scopes you want. It needs a SonarQube project/account; the `sonar-project.properties` scaffold is in the repo — fill the project key/org after the SonarCloud project exists. |
-| 3 | [Snyk](https://github.com/marketplace/snyk) | config-only; app live, blocked on secret | No install click. The app is live (evidence above) and `.github/workflows/snyk.yml` is in the repo. Add the `SNYK_TOKEN` secret (`gh secret set SNYK_TOKEN`); the workflow then runs on push/PR/schedule. |
+| 3 | [Snyk](https://github.com/marketplace/snyk) | config-only; app live at last evidence, blocked on secret | No install click. The app was live (PR #20 evidence above) and `.github/workflows/snyk.yml` is in the repo. Add the `SNYK_TOKEN` secret (`gh secret set SNYK_TOKEN`); the workflow then runs on push/PR/schedule. |
 
-Dependabot and CodeQL are wired; secret scanning is a native repo capability, and push protection is a setting to enable. No third-party click is needed.
+Dependabot and CodeQL are wired (CodeQL via default setup, no custom workflow); secret scanning is a native repo capability, and push protection is a setting to enable. No third-party click is needed.
 
 ## Zero third-party install (native, already covered)
 
 | Native path | Why it's enough | What to do |
 |---|---|---|
 | Dependabot | `.github/dependabot.yml` already has a `pip` entry (`requirements.txt`) plus a `github-actions` entry; GitHub's free supply-chain coverage includes Dependabot alerts/security updates. | Keep it; enable security updates if the repo setting is off. No third-party scanner. |
-| CodeQL | The repo's own `.github/workflows/codeql.yml` runs CodeQL on `main`, PRs to `main`, and Mondays; it needs no third-party app or token. | Keep it; no third-party app. |
+| CodeQL | GitHub default code-scanning setup (Python, Actions/JS/TS) is configured and green: on `main` it runs `Analyze (python)`, `Analyze (javascript-typescript)` and `Analyze (actions)` (2026-12-10). It needs no third-party app or token, and a custom workflow is deliberately not used because advanced SARIF uploads are rejected while default setup is enabled. | Keep it; no third-party app. |
 | Secret scanning + push protection | GitHub native secret scanning (free for public repos) plus push protection; Snyk's secret scanning is not a second coverage layer. The `gitleaks` job in `ci.yml` is an existing CI config, not an app install. | Enable push protection in repo settings; no app install (gitleaks stays a CI job). |
 
-Snyk is not native: it is a vendor app already installed, so its install click is already done;
-the remaining action is the `SNYK_TOKEN` secret.
+Snyk is not native: it is a vendor app with last evidence of installation on PR #20, so its
+install click was done by someone; the remaining action is the `SNYK_TOKEN` secret.
 
 ## Vendored source (downloadable, no install needed to use)
 
@@ -75,12 +79,13 @@ The 20 current Apps have no public app source: they are SaaS/OAuth or private-re
 repo (`anomalyco/opencode`, 803 MB); six additional entries list private app repositories that are not public or cloned. `downloads/index.csv` is the clone decision table: all 20 current Apps are `skip` for
 cloning; the six private entries carry private-repo notes, and the two public entries carry the org-profile or
 upstream-editor notes. CodeRabbit/SonarQube need an install click
-and Snyk is live/config-only — see the next section. **No current App is vendored.**
+and Snyk is live at last evidence / config-only — see the next section. **No current App is vendored.**
 
 The 4 legacy app sources are vendored at pinned commits, retained for the older archive
-(not part of the current 20). Their source is present in this working tree as **gitlinks at
-pinned commits**, but `.gitmodules` is absent, so a fresh clone will not fetch them. They are
-local clones, not deployments, and 34 MB total.
+(not part of the current 20). Their source is present in this working tree as **clones at
+pinned commits** (verified: `git rev-parse HEAD` and `git ls-files | wc -l` match the table),
+but `.gitmodules` is absent, so a fresh clone will not fetch them. They are local clones, not
+deployments, and 34 MB total.
 
 | Legacy app | Repo | Commit | Files | Size | License |
 |---|---|---|---:|---:|---|
