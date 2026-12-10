@@ -3,14 +3,27 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import app.api.gateway as gateway_api
+import app.terminal_interface as terminal_interface
 from app.connector.gateway import ConnectionGateway, ConnectionRecord
 from app.connector.hub import IntegrationHub
+
+
+def _unauthenticated(monkeypatch):
+    """Pin the real token source to empty so runs are hermetic with a .env present.
+
+    The router's own TERMINAL_TOKEN is a legacy copy; auth delegates to
+    app.terminal_interface, which resolves the token from the environment at
+    import time. Patching only the copy leaves a configured .env token in
+    force and makes no-auth requests 401.
+    """
+    monkeypatch.setattr(terminal_interface, "TERMINAL_TOKEN", "")
 
 
 def _client(monkeypatch, tmp_path):
     gateway = ConnectionGateway(root=tmp_path)
     monkeypatch.setattr(gateway_api, "_gateway", gateway)
     monkeypatch.setattr(gateway_api, "TERMINAL_TOKEN", "")
+    _unauthenticated(monkeypatch)
     app = FastAPI()
     app.include_router(gateway_api.get_gateway_router())
     return TestClient(app), gateway
@@ -334,6 +347,7 @@ async def test_api_agent_task_executes_and_persists_result(monkeypatch, tmp_path
     ))
     monkeypatch.setattr(gateway_api, "_gateway", gateway)
     monkeypatch.setattr(gateway_api, "TERMINAL_TOKEN", "")
+    _unauthenticated(monkeypatch)
 
     class FakeAgent:
         async def ask(self, message, *, system="", history=None):
