@@ -136,8 +136,10 @@ base URL (must be http(s)), `model_max_tokens > 0`, `model_temperature` in
 [0, 2], and — production only — a terminal token that is present and at least
 16 characters. `tests/test_config_validation.py` (13 tests) covers each rule,
 the real pydantic `Settings`, and the boot path (boots in development, refuses
-in production without a token). Set `MOON_ENV=production` plus a generated
-token (`openssl rand -hex 32`) to exercise the guarded path.
+in production without a token). Set `ENVIRONMENT=production` plus a generated
+token (`openssl rand -hex 32`) to exercise the guarded path — note the
+variable is the unprefixed field name `environment`, not `MOON_ENV`, since
+`Settings` declares no `env_prefix`.
 
 ## Code Structure
 
