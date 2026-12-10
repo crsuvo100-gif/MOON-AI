@@ -12,9 +12,10 @@ name: Snyk
 #   2. Install the Snyk GitHub App on MOON-AI if you want results posted to
 #      PRs as well as this check.
 #
-# Until the secret exists, push/PR/dispatch runs skip with a warning and a
-# job summary; the weekly schedule fails instead, so an unscanned main can't
-# read as healthy.
+# Until the secret exists, pull requests and manual dispatches skip with a
+# warning and a job summary. Merges to main and the weekly schedule FAIL
+# instead: an unscanned default branch must not read as healthy, so a main
+# push is red until SNYK_TOKEN exists.
 #
 # Threshold is "high" on purpose. Blocking on medium would fire on
 # unmaintained transitive pins and train people to re-run past red; if the
@@ -65,7 +66,7 @@ jobs:
         run: |
           if [ -n "${SNYK_TOKEN:-}" ]; then
             echo "has_token=true" >> "$GITHUB_OUTPUT"
-          elif [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+          elif [ "${GITHUB_EVENT_NAME}" = "schedule" ] || { [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/main" ]; }; then
             {
               echo "### WARNING: Snyk scanning is NOT configured"
               echo ""
@@ -76,7 +77,7 @@ jobs:
               echo "gh secret set SNYK_TOKEN"
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
-            echo "::error title=Snyk still not configured::SNYK_TOKEN is missing, so the weekly scan did not run. Add the secret to enable it."
+            echo "::error title=Snyk not configured::SNYK_TOKEN is missing, so the scan did not run (main push or weekly schedule). Add the secret to enable it."
             echo "Snyk weekly scan did not run: no SNYK_TOKEN (red on purpose, summary above)."
             exit 1
           else
