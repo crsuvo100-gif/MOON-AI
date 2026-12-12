@@ -151,6 +151,102 @@
       "command": "hermes acp",
       "group": "none",
       "detail": "Start hermes ACP server for VS Code MCP integration"
+    },
+    {
+      "label": "MOON: start (ASGI API)",
+      "type": "shell",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "uvicorn",
+        "app.terminal_interface:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8777"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Launch the MOON terminal API on :8777"
+    },
+    {
+      "label": "MOON: run <TASK>",
+      "type": "shell",
+      "command": ".venv/bin/python",
+      "args": [
+        "main.py",
+        "run",
+        "${input:task}",
+        "--agent",
+        "${input:agent}"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Run one-shot task: main.py run <TASK> --agent <AGENT>",
+      "promptOnClose": false
+    },
+    {
+      "label": "MOON: models (pre-pull models)",
+      "type": "shell",
+      "command": ".venv/bin/python",
+      "args": [
+        "main.py",
+        "models"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Pre-pull each agent's preferred local model"
+    },
+    {
+      "label": "MOON: pytest (whole suite)",
+      "type": "shell",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "detail": "Run the full test suite"
+    },
+    {
+      "label": "MOON: voice-test (female voice WAV)",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "voice-test"
+      ],
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "Verify the female voice engine produces WAV"
+    },
+    {
+      "label": "MOON: install (python bootstrap)",
+      "type": "shell",
+      "command": ".venv/bin/python",
+      "args": [
+        "main.py",
+        "install"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Install MOON's Python bootstrap and dependencies"
+    },
+    {
+      "label": "MOON: help",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "help"
+      ],
+      "group": "none",
+      "problemMatcher": [],
+      "detail": "Show Makefile help"
     }
   ],
   "inputs": [
@@ -165,6 +261,18 @@
       "type": "promptString",
       "description": "AI task description for hermes",
       "password": false
+    },
+    {
+      "id": "task",
+      "type": "promptString",
+      "description": "Task to run",
+      "default": "Summarize the repository"
+    },
+    {
+      "id": "agent",
+      "type": "promptString",
+      "description": "Agent name",
+      "default": "orchestrator"
     }
   ]
 }

@@ -31,6 +31,9 @@ plugins/generated/
 app/laboratory/
 home/
 
+# Generated quick-start outputs
+output/
+
 # Python
 __pycache__/
 *.py[cod]

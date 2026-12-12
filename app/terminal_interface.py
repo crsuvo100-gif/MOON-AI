@@ -1607,9 +1607,9 @@ async def _run_diagnostics(orch) -> dict:
     sync = getattr(orch, "_sync_engine", None)
     if sync is not None:
         try:
-            st = sync.status()
-            checks.append(("Memory sync", "OK" if st.get("pending", 0) == 0 else "PENDING",
-                           f"{st.get('pending',0)} pending / {st.get('conflicts',0)} conflicts"))
+            sync_st = sync.status()
+            checks.append(("Memory sync", "OK" if sync_st.get("pending", 0) == 0 else "PENDING",
+                           f"{sync_st.get('pending',0)} pending / {sync_st.get('conflicts',0)} conflicts"))
         except Exception:
             checks.append(("Memory sync", "FAIL", "status error"))
     else:
