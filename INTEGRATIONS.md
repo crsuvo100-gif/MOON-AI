@@ -14,14 +14,15 @@ plus Docker; CI runs in GitHub Actions.
 | CI runner | GitHub Actions (`ci.yml`, `pyrefly-check.yml`) |
 
 No second SAST vendor: Snyk Code would duplicate CodeQL on the same signal and
-would conflict as a required check. The one thing CodeQL cannot do is container
-image scanning, which is why Snyk stays.
+would conflict as a required check. Container image scanning is covered by Trivy
+in `dependency-scan.yml` (advisory, schedule/manual only); the dependency gate
+is `pip-audit`. Snyk itself is retired — no app, no `SNYK_TOKEN`, no SARIF upload.
 
 ## Config-only — files that exist, activate once the app/credential does
 
 | File | Why it's here |
 |---|---|
-| `.github/workflows/dependency-scan.yml` | Token-free replacement for the retired Snyk workflow: `pip-audit` on `requirements.txt` (blocking) and `requirements-optional.txt` (advisory), plus a Trivy scan of the built `moon-ai:scan` image (advisory, not a gate). Runs on push/PR/weekly schedule/manual; needs no app, no token, no secret. |
+| `.github/workflows/dependency-scan.yml` | Token-free replacement for the retired Snyk workflow: `pip-audit` on `requirements.txt` (blocking) and `requirements-optional.txt` (advisory), plus a Trivy scan of the built `moon-ai:scan` image (advisory, not a gate). Runs on push/PR for the dependency gate and on the weekly schedule or manual dispatch for the image build + Trivy; needs no app, no token, no secret. |
 | `.github/dependabot.yml` | Already valid at the path Dependabot reads; no app needed to run. |
 
 `.snyk` is deliberately absent: there are no ignores/regards to justify one
@@ -41,23 +42,15 @@ Snyk needs neither: the app and its workflow are retired, so there is no token t
 
 ## State, measured rather than assumed
 
-Runs so far: PR #6 (`47451814393`, `pull_request`) skipped with
-`SNYK_TOKEN is not set`, and the run on `main` (`47531978040`) failed with the
-same cause. Neither is a clean bill of health, and nothing was scanning at all.
-After the skip/redesign below, an unconfigured `main` push is green with a
-warning and a "scanning is NOT configured" job summary, and the weekly schedule
-goes red until the secret is added — visible without painting every push red.
+The retired `snyk.yml` was red on pushes and on the weekly schedule solely
+because `SNYK_TOKEN` was unset (e.g. run `47531978040` on `main`): a missing
+credential, not a vulnerability signal, and nothing was scanning. Retirement
+landed 2026-12-12 in PR #26 — `snyk.yml` is deleted and no secret is referenced
+anywhere in CI.
 
 ## Blocked on a credential
 
 Nothing. Every remaining item is either a secret you own or a click you make.
-
-## Verified on the listing (not inferred)
-
-Snyk's Marketplace entry: Free plan, **$0**, not per-repo/per-seat, open to
-individuals and small orgs; "unlimited tests on open-source projects, 200
-tests/month on private projects". `MOON-AI` is public, so the 200/month cap does
-not apply. `snyk@1.1309.1` is both the pinned version and the current release.
 
 ## Not part of this setup
 
