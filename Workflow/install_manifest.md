@@ -189,7 +189,37 @@ repository's secrets).
 
 ## Status
 
+## Delivery re-measurement (2026-12-12T16:40Z, fresh)
+
+- Re-measured on the pushed commit `84fae13`: `MOON CI` success, `Pyrefly Type Check`
+  success, `Snyk` failure at 2026-12-12T15:26:04Z. The Snyk failure is the designed
+  failure mode: no `SNYK_TOKEN` (`gh secret list` is empty), so the job exits 1 on the
+  main push with `::error title=Snyk not configured::` and a step summary saying the scan
+  did not run. PR/dispatch still warn and skip. This is wired-but-blocked (state 2), not
+  a broken workflow, and not a clean bill of health.
+- `python3 Workflow/onboard.py` (full, writes `Workflow/onboard_report.json`): exit 0,
+  defects 0. Reports 20 recommended Apps / 20 recently-added Actions / union 40 / overlap 0,
+  20/20 current Action pins verified against the real tree, 4/4 legacy pins verified,
+  5 manifest tables with 0 ragged rows.
+- Stale output removed: `Workflow/downloads/archive/` (100K: `manifest.json` plus 15
+  retired listing snapshots — boss-bounty, codefactor, codescene, datree, deepscan,
+  depfu, html-css-to-image, imgbot, launchdarkly-agent, octobox, pull-request-size,
+  ranger, todo, utterances, vuegg). Its own header says these listings "moved out of
+  apps/ when the 20 current recommended listings were refreshed"; nothing in the repo
+  referenced them, and `apps.csv`/`index.csv` already carry all 20 current rows. They
+  were listing metadata, not vendored source — the 4 legacy clones remain in
+  `downloads/source/` at their pins (45/68/1972/60 files), so nothing claimed in the
+  manifest was destroyed.
+- New: `Workflow/onboard.py` (verifier/regenerator, `--check` read-only) and
+  `app/mcp_servers/onboarding_mcp.py` (stdio MCP server with `onboarding_status`,
+  `onboarding_clicks`, `onboarding_blocked`, `onboarding_manifest`; handshake and tool
+  list verified). The MCP server reports counts and defects from `onboard_report.json`
+  and never states an install happened.
+- Not done by the agent, and not claimed: no Marketplace install click. CodeRabbit and
+  SonarQube still need the user's click; Snyk still needs the `SNYK_TOKEN` secret.
+
 The manifest, `Workflow/README.md`, `downloads/README.md`, `downloads/SOURCES.md`,
-`downloads/source/_pins.json`, and the removal of
+`downloads/source/_pins.json`, `Workflow/onboard.py`, `Workflow/onboard_report.json`,
+`app/mcp_servers/onboarding_mcp.py`, and the removal of
 `Workflow/configs/hosted/README.md` are the complete change set. The only actions for you are the two install
 clicks (CodeRabbit, SonarQube) and the `SNYK_TOKEN` secret; Snyk's app is already live.

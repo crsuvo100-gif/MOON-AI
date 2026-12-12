@@ -1,0 +1,30 @@
+{
+  "checked_at": "",
+  "defects": [],
+  "notes": [
+    "legacy pull-request-size: pinned c0c77afca50e, 45 files",
+    "legacy ranger: pinned 3a8de41c03b2, 68 files",
+    "legacy octobox: pinned 404c31c89a77, 1972 files",
+    "legacy launchdarkly-agent: pinned 6bee87221775, 60 files"
+  ],
+  "listings": {
+    "recommended_apps": 20,
+    "recently_added_actions": 20,
+    "union": 40,
+    "overlap": 0,
+    "served": "union (Apps + Actions)"
+  },
+  "actions": {
+    "rows": 20,
+    "verified_pins": 20
+  },
+  "apps": {
+    "rows": 20
+  },
+  "manifest": {
+    "tables": 5,
+    "ragged": 0
+  },
+  "stale_removed": [],
+  "clean": true
+}
