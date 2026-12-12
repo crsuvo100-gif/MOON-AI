@@ -1,8 +1,10 @@
 name: dependency-scan
 
 # Token-free replacement for the retired Snyk workflow (.github/workflows/snyk.yml).
-# PyPA pip-audit scans the Python requirement sets (no account, no secret);
-# Trivy scans the container image. No Marketplace app and no credential involved.
+# PyPA pip-audit scans the Python requirement sets (no account, no secret) and is
+# the PR gate. Trivy scans the container image, but on main and schedule only —
+# the image build is minutes long and is not a merge gate. No Marketplace app
+# and no credential involved.
 
 on:
   push:
@@ -52,6 +54,9 @@ jobs:
 
   image:
     name: Image (Trivy, advisory)
+    # Built and scanned on main/schedule only: the image build (pip install
+    # core + optional + editable) is minutes long and is not a merge gate.
+    if: github.event_name != 'pull_request'
     continue-on-error: true
     runs-on: ubuntu-latest
     steps:
