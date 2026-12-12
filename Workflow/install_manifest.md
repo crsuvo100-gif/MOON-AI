@@ -189,6 +189,22 @@ repository's secrets).
 
 ## Status
 
+### After the fix (commit `6989765`, run `48997645826`)
+
+- The red `build` job in the previous measurement was ruff `F401` in the new MCP file
+  (unused `import os`) — a defect I introduced, not the vendored sources. Fixed together
+  with two more ruff findings in `Workflow/onboard.py` (`F841`, `E713`) and the
+  `.gitmodules` registration, in `6989765`.
+- Re-run on `6989765`: `build` success, `catalogue` success, `secrets` success, and
+  zero `No url found for submodule path` warnings (run `48997645826`). The checkout
+  warning is gone with the `.gitmodules` entries.
+- `python3 Workflow/onboard.py --check` on `6989765`: `defects: 0`, exit 0.
+- MCP smoke: handshake ok, tools `onboarding_status`, `onboarding_clicks`,
+  `onboarding_blocked`, `onboarding_manifest`.
+- Still blocked on you, unchanged: the two install clicks (CodeRabbit, SonarQube) and
+  the `SNYK_TOKEN` secret. Snyk's app is live and its workflow is wired and
+  fail-closed; with no secret, a main push stays red by design.
+
 ## Delivery re-measurement (2026-12-12T16:40Z, fresh)
 
 - Re-measured on the pushed commit `84fae13`: `MOON CI` success, `Pyrefly Type Check`
