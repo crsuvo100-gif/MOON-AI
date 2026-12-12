@@ -186,7 +186,7 @@ def main() -> int:
     # 6. Config paths tools read ---------------------------------------
     for rel in (
         ".github/workflows/ci.yml",
-        ".github/workflows/snyk.yml",
+        ".github/workflows/dependency-scan.yml",
         ".github/workflows/pyrefly-check.yml",
         ".github/workflows/generator-generic-ossf-slsa3-publish.yml",
         ".github/dependabot.yml",

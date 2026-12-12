@@ -46,9 +46,9 @@ CLICKS = [
     {
         "app": "Snyk",
         "slug": "snyk",
-        "bucket": "blocked",
-        "path": "no install click (app was live on PR #20 evidence); add the secret",
-        "scopes": "SNYK_TOKEN repo secret",
+        "bucket": "retired",
+        "path": "no click, no secret (retired 2026-12-12; replaced by dependency-scan.yml)",
+        "scopes": "none",
     },
 ]
 
