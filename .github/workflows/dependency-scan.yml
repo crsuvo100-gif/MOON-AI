@@ -52,6 +52,7 @@ jobs:
 
   image:
     name: Image (Trivy, advisory)
+    continue-on-error: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
