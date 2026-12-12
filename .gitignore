@@ -105,3 +105,9 @@ Workflow/downloads/cache/
 
 # Stage B (2026-12-08): archived duplicate/generated trees (move-only, reversible)
 /archive/
+
+# ── Model checkpoints / local artifacts (never commit weights) ──
+checkpoints/
+*.safetensors
+*.pt
+*.pth
