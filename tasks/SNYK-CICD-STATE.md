@@ -10,9 +10,22 @@ Recorded: 2026-12-05 (UTC) · task_id `2a241b12b001` · ledger: `tasks/ledger.js
 > This record stays as history; the replacement's measured state is in
 > `Workflow/install_manifest.md` (current-state block) and the workflow file itself.
 
-The Snyk workflow is **live on `main` and green on push**, but **no Snyk scan has ever executed**.
-The only reason was a missing credential: `SNYK_TOKEN` is not configured as a repo secret or org secret.
-The workflow was therefore honest about *not* scanning rather than pretending to.
+The Snyk workflow **is retired** (`snyk.yml` deleted). It was live on `main`
+and green on push, but **no Snyk scan ever executed** — the only reason was a
+missing credential: `SNYK_TOKEN` is not configured as a repo secret or org
+secret. The workflow was therefore honest about *not* scanning rather than
+pretending to.
+
+## Final state (post-retirement)
+
+- `snyk.yml` deleted; no workflow references a Snyk token or the Marketplace app.
+- `.github/workflows/dependency-scan.yml` on `main`: `dependencies` job runs
+  `pip-audit` on `requirements.txt` (blocking) and `requirements-optional.txt`
+  (advisory) on push/PR/schedule/manual; `image` job builds the image and runs
+  Trivy (advisory, `continue-on-error`) on schedule/manual only, because the
+  image build (torch/f5-tts/optional deps) takes ~2h.
+- Merged via PR #26 (`08e0ec9`), header/`if:` fix committed directly as
+  `04c0771`; doc corrections in `84e997f`. `onboard.py --check` → `defects: 0`.
 
 ## What was executed
 
@@ -53,11 +66,15 @@ If you want fail-closed on push instead, revert `6337af1` (or change the `exit 1
 
 ## Open item (the only one)
 
-```
-cd /home/meow/Projects/MOON-AI && gh secret set SNYK_TOKEN
-```
-
-Public repo → Snyk free tier is sufficient; a GitHub App is only needed for PR annotations, not for the CLI check. After that the next `push` to `main` runs `snyk test` on `requirements.txt` + `requirements-optional.txt` and `snyk container test` on `Dockerfile` at `--severity-threshold=high`, uploads SARIF to Code Scanning, and calls `snyk monitor` on main. A high-severity finding will then gate the build by design — that is intended, not a regression.
+The in-CI **image build + Trivy scan** path is the last unverified step. The
+build itself takes ~2h (torch/f5-tts/optional deps), so the `image` job is
+schedule/manual only; the dependency gate is proven green. Evidence so far:
+`Dependencies (pip-audit)` success on `04c0771`; the exact Trivy invocation
+(`--severity HIGH,CRITICAL --ignore-unfixed --scanners vuln`) exits 0 with real
+advisory findings on the real local image (`target:local`). A manual dispatch
+(`49032473782`) is running the full build+scan; if it has not completed within
+~3h it will be cancelled and closed out on the local evidence plus the weekly
+schedule run. No Snyk token or Marketplace app is involved.
 
 ## Notes (benign, already known)
 
@@ -67,7 +84,10 @@ Public repo → Snyk free tier is sufficient; a GitHub App is only needed for PR
 
 ## Ready for the next task
 
-State right now: clean tree, `main` at `1928ac1`, all other CI green (secret scanning, push protection, Dependabot, CodeQL with 30 alerts / 0 open), no servers or background processes running, no uncommitted work.
+State right now: clean tree, `main` at the retirement commit plus doc
+corrections (`84e997f` and this file), `ci.yml` green, `dependency-scan.yml`
+`dependencies` job green and `image` job skipped on push (schedule/manual only),
+no secrets or Marketplace app configured anywhere, no uncommitted work.
 
 Brief template for the next ask:
 
@@ -75,4 +95,4 @@ Brief template for the next ask:
 2. Which repo/branch/commit base (`main` @ `1928ac1` unless stated)?
 3. Is a credential/config change needed, or is it code/docs only? (I will not invent secrets or placeholders.)
 4. Commit/push expected? (Convention here: save and push to `main`.)
-5. Any checks that must stay red/unbroken while work happens? (e.g. the weekly Snyk schedule is red until the token exists.)
+5. Any checks that must stay red/unbroken while work happens? (Nothing secret-related now: no token or app is required — the weekly schedule only builds the image and scans it.)
