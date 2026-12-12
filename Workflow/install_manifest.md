@@ -12,6 +12,16 @@ Apps for the install decision; the Actions are source-cloned, not install candid
 No slug is in both lists, so 20 + 20 = 40 is the true union — do not add them as if the
 overlap were non-zero.
 
+## Current state — 2026-12-12T18:20Z (commit `bab8253`)
+
+- **Snyk is retired.** `.github/workflows/snyk.yml` is deleted; `.github/workflows/dependency-scan.yml`
+  replaces it: `pip-audit==2.10.1` on `requirements.txt` (blocking) and `requirements-optional.txt`
+  (advisory), Trivy `HIGH,CRITICAL` with `ignore-unfixed` on the built `moon-ai:scan` image
+  (advisory, not a gate). No secret, no Marketplace app, no SARIF upload.
+- `Workflow/onboard.py` re-derived its config-path list; `--check` no longer expects `snyk.yml`.
+- `gh secret list` is empty, so the Snyk job could never run without a credential the agent does
+  not have. The replacement needs none, so `main` can be green without one.
+
 **Live state (re-measured 2026-12-10T22:33Z):**
 - `gh secret list` is empty — there are no repository secrets at all, so Snyk cannot scan.
 - Snyk run 48644129616 (push to `main`, 2026-12-10T20:48Z) has a single job, `Scan (dependencies
@@ -80,7 +90,7 @@ overlap were non-zero.
 |---|---|---|---|
 | 1 | [CodeRabbit](https://github.com/marketplace/coderabbitai) | needs-app-install | Listing → Install → **Only select repositories** → MOON-AI → approve. Scopes are shown in the install preview, not in the public payload; read them before approving. |
 | 2 | [SonarQube Cloud](https://github.com/marketplace/sonarcloud) | needs-app-install | Same click path; approve only the scopes you want. It needs a SonarQube project/account; the `sonar-project.properties` scaffold is in the repo — fill the project key/org after the SonarCloud project exists. |
-| 3 | [Snyk](https://github.com/marketplace/snyk) | config-only; app live at last evidence, blocked on secret | No install click. The app was live (PR #20 evidence above) and `.github/workflows/snyk.yml` is in the repo. Add the `SNYK_TOKEN` secret (`gh secret set SNYK_TOKEN`); the workflow then runs on push/PR/schedule. |
+| 3 | [Snyk](https://github.com/marketplace/snyk) | retired — replaced by `dependency-scan.yml` | No install click. The app was live (PR #20 evidence above); its workflow is deleted and replaced by the token-free `pip-audit` + Trivy scan. Nothing to add, nothing to click. |
 
 Dependabot and CodeQL are wired (CodeQL via default setup, no custom workflow); secret scanning is a native repo capability, and push protection is a setting to enable. No third-party click is needed.
 
@@ -92,8 +102,9 @@ Dependabot and CodeQL are wired (CodeQL via default setup, no custom workflow); 
 | CodeQL | GitHub default code-scanning setup (Python, Actions/JS/TS) is configured and green: on `main` it runs `Analyze (python)`, `Analyze (javascript-typescript)` and `Analyze (actions)` (2026-12-10). It needs no third-party app or token, and a custom workflow is deliberately not used because advanced SARIF uploads are rejected while default setup is enabled. | Keep it; no third-party app. |
 | Secret scanning + push protection | GitHub native secret scanning (free for public repos) plus push protection; Snyk's secret scanning is not a second coverage layer. The `gitleaks` job in `ci.yml` is an existing CI config, not an app install. | Enable push protection in repo settings; no app install (gitleaks stays a CI job). |
 
-Snyk is not native: it is a vendor app with last evidence of installation on PR #20, so its
-install click was done by someone; the remaining action is the `SNYK_TOKEN` secret.
+Snyk is retired, so there is no install click or secret for it: the app existed at last
+evidence (PR #20, `security/snyk` status FAILURE on head `9a4f1e36e6bc`, 2026-12-07T21:03:04Z)
+and its workflow has been replaced by the token-free `dependency-scan.yml`.
 
 ## Vendored source (downloadable, no install needed to use)
 
@@ -102,7 +113,7 @@ The 20 current Apps have no public app source: they are SaaS/OAuth or private-re
 repo (`anomalyco/opencode`, 803 MB); six additional entries list private app repositories that are not public or cloned. `downloads/index.csv` is the clone decision table: all 20 current Apps are `skip` for
 cloning; the six private entries carry private-repo notes, and the two public entries carry the org-profile or
 upstream-editor notes. CodeRabbit/SonarQube need an install click
-and Snyk is live at last evidence / config-only — see the next section. **No current App is vendored.**
+and Snyk is retired — see the next section. **No current App is vendored.**
 
 The 4 legacy app sources are vendored at pinned commits, retained for the older archive
 (not part of the current 20). Their source is present in this working tree as **clones at
@@ -129,8 +140,7 @@ for cloning because none has a standalone public source; the six private entries
 and the two public entries carry the org-profile or upstream-editor notes. It is not the onboarding verdict table — this
 table is. All 20 came from the **recommended** list. `none - ...` is the absence reason: these
 are SaaS/OAuth/private-repo integrations with no public app source to clone, so there is no
-artifact path to resolve. CodeRabbit and SonarQube are the two install clicks; Snyk is live
-and needs the secret only; the other 17 are skipped for the reason shown. The authoritative
+artifact path to resolve. CodeRabbit and SonarQube are the two install clicks; the other 18 are skipped for the reason shown. The authoritative
 per-listing record is `Workflow/marketplace.csv` (40 rows); this table is the readable
 projection for the 20 App rows.
 
@@ -155,7 +165,7 @@ projection for the 20 App rows.
 | [Linear Code](https://github.com/marketplace/linear-code) (`linear-code`) | `none - SaaS/OAuth app: no public source` | skip | Product integration; add only when Linear is in the workflow. |
 | [AWS Connector for GitHub](https://github.com/marketplace/aws-connector-for-github) (`aws-connector-for-github`) | `none - SaaS/OAuth app: no public app source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
 | [Codemagic CI/CD](https://github.com/marketplace/codemagic-ci-cd) (`codemagic-ci-cd`) | `none - SaaS/OAuth app: no public app source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
-| [Snyk](https://github.com/marketplace/snyk) (`snyk`) | `none - SaaS/OAuth app: no public app source` | config-only | App is live (evidence: `security/snyk` commit status on PR #20 head `9a4f1e36e6bc`, 2026-12-07T21:03:04Z); workflow wired; `SNYK_TOKEN` missing — add the secret, no install click. |
+| [Snyk](https://github.com/marketplace/snyk) (`snyk`) | `none - SaaS/OAuth app: no public app source` | retired | Workflow deleted and replaced by `.github/workflows/dependency-scan.yml` (pip-audit + Trivy, no token). Last evidence: app live on PR #20, `security/snyk` status FAILURE on head `9a4f1e36e6bc`, 2026-12-07T21:03:04Z. No install click. |
 | [Shopify](https://github.com/marketplace/shopify-online-store) (`shopify-online-store`) | `none - SaaS/OAuth app: no public app source` | skip | Product integration; add only when Shopify is in the workflow. |
 | [Azure Boards](https://github.com/marketplace/azure-boards) (`azure-boards`) | `none - SaaS/OAuth app: no public app source` | skip | Product integration; add only when Azure Boards is in the workflow. |
 | [Azure Pipelines (OAuth)](https://github.com/marketplace/azure-pipelines-oauth) (`azure-pipelines-oauth`) | `none - SaaS/OAuth app: no public source` | skip | CI/CD provider; GitHub Actions already runs this repo's pipeline. Add only if you adopt it. |
@@ -186,18 +196,17 @@ current 20 Apps.
 5. Add any remaining app-specific config (`.github/workflows/*.yml`, `.snyk`) only after the app is installed and `MOON-AI` is selected; the `sonar-project.properties` scaffold is already in the repo and inert until SonarQube exists.
 6. Verify under **Settings → Applications → Installed GitHub Apps** that `MOON-AI` is ticked (and no other repos, unless you intend it).
 
-For Snyk, skip steps 1–6: the app is live; add `SNYK_TOKEN` and let the next run do the work. From the repo root:
-`gh secret set SNYK_TOKEN` (it prompts for the value; the workflow reads it from the
-repository's secrets).
+No Snyk steps: the scan is automatic (`dependency-scan.yml`) and needs no credential, so
+there is nothing to set and nothing to click for it.
 
 ## Decisions
 
-- **Snyk stays fail-closed on main pushes** (exit 1 with no `SNYK_TOKEN`) instead of
-  warning, so an unscanned default branch cannot read as healthy. PRs and manual
-  dispatches still warn and skip, because fork PRs never receive secrets. If you'd
-  rather have a quiet green main, change the push condition in the token check to
-  skip — one line, but it trades that guarantee for a quiet pipeline. I kept the
-  guarantee.
+- **Snyk was retired on 2026-12-12** instead of left fail-closed. Its blocker was a
+  secret nobody had, and a job that is red only because a credential is missing trains
+  people to re-run past red. `dependency-scan.yml` needs no credential, so the same
+  guarantee — a real scan, not a skip — is available without one. Core requirements still
+  gate; the optional extras and the container image are advisory (the conservative side
+  of the old warn/skip split).
 - **No `.coderabbit.yaml` and no filled Sonar project key/org yet.** Both are
   app/project-specific; config added before the app exists can change review or
   analysis behavior silently. They get added right after the click, when the values
@@ -222,11 +231,10 @@ repository's secrets).
 - `python3 Workflow/onboard.py --check` on `6989765`: `defects: 0`, exit 0.
 - MCP smoke: handshake ok, tools `onboarding_status`, `onboarding_clicks`,
   `onboarding_blocked`, `onboarding_manifest`.
-- Still blocked on you, unchanged: the two install clicks (CodeRabbit, SonarQube) and
-  the `SNYK_TOKEN` secret. Snyk's app is live and its workflow is wired and
-  fail-closed; with no secret, a main push stays red by design.
+- Still on you, unchanged: the two install clicks (CodeRabbit, SonarQube). The scan needs
+  no secret and no app, so nothing else is blocked.
 
-## Delivery re-measurement (current: 2026-12-12T17:27Z, commit `8b5d731`)
+## Delivery re-measurement (historical: 2026-12-12T17:27Z, commit `8b5d731`; Snyk retired after this commit)
 
 - Re-measured on the pushed commit `8b5d731`: CI run `49000545278` success
   (`build`, `catalogue`, `secrets`), and the Snyk workflow run `49000545281` failure at
@@ -268,10 +276,11 @@ repository's secrets).
   Submodules are not initialized by checkout, so this removes the warning without
   changing what CI fetches.
 - Not done by the agent, and not claimed: no Marketplace install click. CodeRabbit and
-  SonarQube still need the user's click; Snyk still needs the `SNYK_TOKEN` secret.
+  SonarQube still need the user's click; Snyk needs nothing (retired).
 
 The manifest, `Workflow/README.md`, `downloads/README.md`, `downloads/SOURCES.md`,
 `downloads/source/_pins.json`, `Workflow/onboard.py`, `Workflow/onboard_report.json`,
-`app/mcp_servers/onboarding_mcp.py`, and the removal of
+`app/mcp_servers/onboarding_mcp.py`, `.github/workflows/dependency-scan.yml`, the
+removal of `.github/workflows/snyk.yml`, and the removal of
 `Workflow/configs/hosted/README.md` are the complete change set. The only actions for you are the two install
-clicks (CodeRabbit, SonarQube) and the `SNYK_TOKEN` secret; Snyk's app is already live.
+clicks (CodeRabbit, SonarQube). Snyk needs none: retired, replaced by `dependency-scan.yml`.

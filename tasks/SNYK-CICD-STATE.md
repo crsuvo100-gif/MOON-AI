@@ -4,9 +4,15 @@ Recorded: 2026-12-05 (UTC) · task_id `2a241b12b001` · ledger: `tasks/ledger.js
 
 ## Status
 
+> **Superseded 2026-12-12:** the Snyk workflow was retired and replaced by
+> `.github/workflows/dependency-scan.yml` — `pip-audit` for the Python requirements
+> files and Trivy for the container image. No token, no app install, no SARIF upload.
+> This record stays as history; the replacement's measured state is in
+> `Workflow/install_manifest.md` (current-state block) and the workflow file itself.
+
 The Snyk workflow is **live on `main` and green on push**, but **no Snyk scan has ever executed**.
-The only reason is a missing credential: `SNYK_TOKEN` is not configured as a repo secret or org secret.
-The workflow is therefore honest about *not* scanning rather than pretending to.
+The only reason was a missing credential: `SNYK_TOKEN` is not configured as a repo secret or org secret.
+The workflow was therefore honest about *not* scanning rather than pretending to.
 
 ## What was executed
 

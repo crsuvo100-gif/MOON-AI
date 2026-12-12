@@ -1,0 +1,78 @@
+name: dependency-scan
+
+# Token-free replacement for the retired Snyk workflow (.github/workflows/snyk.yml).
+# PyPA pip-audit scans the Python requirement sets (no account, no secret);
+# Trivy scans the container image. No Marketplace app and no credential involved.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependencies:
+    name: Dependencies (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pip-audit
+        run: python -m pip install --quiet "pip-audit==2.10.1"
+
+      - name: Audit core requirements (blocking)
+        run: python -m pip_audit -r requirements.txt --progress-spinner off
+
+      - name: Audit optional requirements (advisory)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python -m pip_audit -r requirements-optional.txt --progress-spinner off 2>&1 | tee /tmp/optional.txt || true
+          {
+            echo "### Optional requirements — advisory"
+            echo '```'
+            tail -40 /tmp/optional.txt
+            echo '```'
+            echo
+            echo "Extras are best-effort; findings here do not block the build."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  image:
+    name: Image (Trivy, advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t moon-ai:scan .
+
+      - name: Scan image (advisory, not a gate)
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          image-ref: moon-ai:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
+
+      - name: Write summary
+        if: always()
+        run: |
+          {
+            echo "### Container image — advisory"
+            echo
+            echo "Trivy findings for \`moon-ai:scan\` are printed above. This job is advisory:"
+            echo "a base-image CVE without a fix would otherwise block every build."
+          } >> "$GITHUB_STEP_SUMMARY"

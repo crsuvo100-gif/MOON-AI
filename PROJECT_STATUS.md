@@ -81,7 +81,7 @@ they differ (notably: **44 tools**, not 41).
 | B-06 | Voice wiring | `moon voice status\|say` added to `main.py` (covers `python -m moon` via delegation); live status: espeak TTS available, STT/Kokoro/F5/XTTS unavailable — reported, not silent; 5 tests in `tests/unit/test_voice_cli.py` |
 | B-07 | Backup/restore proof | `moon backup` → `backups/moon_20261208_152430_123769` (4,987 items + manifest, `.env` excluded); `moon restore --confirm-overwrite` exit 0 |
 | B-08 | Docs reconciliation | `FEATURE_INVENTORY.md` voice + secret-scanning rows updated with Stage B addendum; `README.md` test counts updated to measured values |
-| B-09 | CI | Existing fast+slow tiers/ruff/mypy/Pyrefly/Snyk kept; added gitleaks `secrets` job (allowlist validated locally: 0 findings) |
+| B-09 | CI | Existing fast+slow tiers/ruff/mypy/Pyrefly kept; added gitleaks `secrets` job (allowlist validated locally: 0 findings). Snyk was retired 2026-12-12 and replaced by `dependency-scan.yml` (pip-audit blocking + Trivy advisory); Snyk kept nothing in CI. |
 | B-10 | Observability smoke | Live server `GET /api/health` → 200 HEALTHY (41 agents, 44 tools); `mypy app` clean after universal-connector `ClientSession` fix |
 | B-11 | Final counts | Fast tier **1129 passed / 1 skipped** (1130 collected, +7 new Stage B tests vs 1122 baseline); slow/e2e **101 passed**; **total 1230 passed / 1 skipped / 0 failed** |
 | B-12 | Delivery | `reports/STAGE_B_DELIVERY_2026-12-08.md`; changes committed locally on `chore/compact-task-ledger` (no push/merge — PR #20 left open for explicit instruction; its external Snyk check still failing for reasons behind Snyk login) |
@@ -91,4 +91,3 @@ Not touched (pre-existing user work): dirty `Workflow/README.md`,
 Tracked `.ori/state.sqlite` inspected: empty seed schema (0 data rows) — kept.
 Disk warning: filesystem was at 100% (≤1.1 GB free) throughout Stage B; the
 acceptance-test fixture was fixed to stop copying preserved/git trees into tmp.
-

@@ -21,23 +21,23 @@ image scanning, which is why Snyk stays.
 
 | File | Why it's here |
 |---|---|
-| `.github/workflows/snyk.yml` | `snyk test` on `requirements.txt` + `requirements-optional.txt` and `snyk container test` against the Dockerfile, `--severity-threshold=high` gating the build; SARIF uploaded to Code Scanning; `snyk monitor` on `main`. With the secret absent, push/PR/dispatch runs **skip with a warning and a job summary** (a red X on outside contributors' PRs is noise); the **weekly schedule fails** instead, so an unscanned main can't read as healthy and the alarm isn't hidden by the skip. Live on `main`. |
+| `.github/workflows/dependency-scan.yml` | Token-free replacement for the retired Snyk workflow: `pip-audit` on `requirements.txt` (blocking) and `requirements-optional.txt` (advisory), plus a Trivy scan of the built `moon-ai:scan` image (advisory, not a gate). Runs on push/PR/weekly schedule/manual; needs no app, no token, no secret. |
 | `.github/dependabot.yml` | Already valid at the path Dependabot reads; no app needed to run. |
 
 `.snyk` is deliberately absent: there are no ignores/regards to justify one
-yet. Add it when the first real "won't fix" appears.
+yet. Add it when the first real "won't fix" appears. Snyk itself is retired — no app,
+no `SNYK_TOKEN`, no SARIF upload; nothing here configures an app that is not installed.
 
 ## Needs your account — not done, and not claimed done
 
-1. **`SNYK_TOKEN` secret** (Settings → Secrets and variables → Actions, or
-   `gh secret set SNYK_TOKEN`). Without it the scan skips with a warning and a
-   job summary on push/PR/dispatch, and the weekly run goes red — a missing
-   config, not a clean bill of health.
-2. **Snyk GitHub App** — optional. Adds PR comments and automatic fix PRs on top
-   of the check the workflow already provides. Install: listing → Install →
-   this repo. The install preview is the only place that shows the scopes the
-   app will ask for; it is empty in the public listing payload, so I'm not
-   stating them.
+1. **CodeRabbit** (`coderabbitai`) — install → **Only select repositories** →
+   MOON-AI → approve. Scopes appear in the install preview, which is the only
+   place they are shown.
+2. **SonarQube Cloud** (`sonarcloud`) — same click path; approve only the scopes
+   you want. It needs a SonarQube project/account; fill the `sonar-project.properties`
+   keys after the project exists.
+
+Snyk needs neither: the app and its workflow are retired, so there is no token to set.
 
 ## State, measured rather than assumed
 
