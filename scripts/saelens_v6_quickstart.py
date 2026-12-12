@@ -40,6 +40,7 @@ import argparse
 import shutil
 import time
 from pathlib import Path
+from typing import cast
 
 BASE_TEXTS = [
     "The capital of France is Paris, and the Eiffel Tower is there.",
@@ -202,13 +203,13 @@ def make_texts(count: int) -> list[str]:
     return (BASE_TEXTS * repeats)[:count]
 
 
-def metric(metrics: dict, *path: str):
+def metric(metrics: dict, *path: str) -> float | int | None:
     current = metrics
     for key in path:
         if not isinstance(current, dict) or key not in current:
             return None
         current = current[key]
-    return current
+    return cast("float | int | None", current)
 
 
 def print_metrics(label: str, metrics: dict) -> None:
