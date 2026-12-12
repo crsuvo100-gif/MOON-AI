@@ -55,9 +55,12 @@ overlap were non-zero.
 
 ## Verified installed state (repo level)
 
-- Check runs on `main` HEAD `b0ed272`: 8 runs, all `github-actions`, all success — including the
-  default-setup CodeQL `Analyze (python)`, `Analyze (javascript-typescript)` and
-  `Analyze (actions)`. No third-party app has posted a check run here.
+- Check runs on `main` HEAD `8b5d731` (measured 2026-12-12T17:27Z): 8, all from the
+  `github-actions` app — `Analyze (python)`, `Analyze (actions)`,
+  `Analyze (javascript-typescript)` (default-setup CodeQL), plus this repo's
+  `build`, `typecheck`, `secrets`, `catalogue` and the Snyk job. The Snyk job is
+  `failure` by design (no `SNYK_TOKEN`; see below). No third-party app has posted a
+  check run here — no CodeRabbit, SonarQube, or Snyk-app checks.
 - Historical evidence on merged PR #20 head `9a4f1e36e6bc`: one third-party **commit status** —
   Snyk (`security/snyk (crsuvo100-gif)`), FAILURE, "2 tests have failed", created
   2026-12-07T21:03:04Z (target: Snyk PR-check page). That is repo-level evidence the Snyk
@@ -223,14 +226,19 @@ repository's secrets).
   the `SNYK_TOKEN` secret. Snyk's app is live and its workflow is wired and
   fail-closed; with no secret, a main push stays red by design.
 
-## Delivery re-measurement (2026-12-12T16:40Z, fresh)
+## Delivery re-measurement (current: 2026-12-12T17:27Z, commit `8b5d731`)
 
-- Re-measured on the pushed commit `84fae13`: `MOON CI` success, `Pyrefly Type Check`
-  success, `Snyk` failure at 2026-12-12T15:26:04Z. The Snyk failure is the designed
-  failure mode: no `SNYK_TOKEN` (`gh secret list` is empty), so the job exits 1 on the
-  main push with `::error title=Snyk not configured::` and a step summary saying the scan
-  did not run. PR/dispatch still warn and skip. This is wired-but-blocked (state 2), not
-  a broken workflow, and not a clean bill of health.
+- Re-measured on the pushed commit `8b5d731`: CI run `49000545278` success
+  (`build`, `catalogue`, `secrets`), and the Snyk workflow run `49000545281` failure at
+  2026-12-12T16:55:43Z. The Snyk failure is the designed failure mode: no `SNYK_TOKEN`
+  (`gh secret list` is empty), so the job exits 1 on the main push with
+  `::error title=Snyk not configured::` and a step summary saying the scan did not run
+  ("No `SNYK_TOKEN` secret, so no scan ran — not a clean bill of health"). PR/dispatch
+  still warn and skip. This is wired-but-blocked (state 2), not a broken workflow, and
+  not a clean bill of health. 8 check runs on this SHA, all from `github-actions`.
+- The earlier block (`84fae13`, 2026-12-12T16:40Z, `MOON CI`/`Pyrefly Type Check` green
+  and `Snyk` red) is historical and superseded by this one; nothing in it is retracted
+  except the SHA and timestamps, which moved on with three further commits.
 - `python3 Workflow/onboard.py` (full, writes `Workflow/onboard_report.json`): exit 0,
   defects 0. Reports 20 recommended Apps / 20 recently-added Actions / union 40 / overlap 0,
   20/20 current Action pins verified against the real tree, 4/4 legacy pins verified,
