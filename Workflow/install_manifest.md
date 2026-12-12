@@ -187,6 +187,24 @@ For Snyk, skip steps 1–6: the app is live; add `SNYK_TOKEN` and let the next r
 `gh secret set SNYK_TOKEN` (it prompts for the value; the workflow reads it from the
 repository's secrets).
 
+## Decisions
+
+- **Snyk stays fail-closed on main pushes** (exit 1 with no `SNYK_TOKEN`) instead of
+  warning, so an unscanned default branch cannot read as healthy. PRs and manual
+  dispatches still warn and skip, because fork PRs never receive secrets. If you'd
+  rather have a quiet green main, change the push condition in the token check to
+  skip — one line, but it trades that guarantee for a quiet pipeline. I kept the
+  guarantee.
+- **No `.coderabbit.yaml` and no filled Sonar project key/org yet.** Both are
+  app/project-specific; config added before the app exists can change review or
+  analysis behavior silently. They get added right after the click, when the values
+  are known.
+- **The two installs were not attempted by automation.** GitHub exposes no endpoint a
+  PAT or app token can use to grant a Marketplace app installation (403 without the
+  owner's browser authorization), and the scopes must be reviewed by the account
+  owner. The agent prepares, measures, and verifies; the owner clicks. Nothing here
+  is reported as installed.
+
 ## Status
 
 ### After the fix (commit `6989765`, run `48997645826`)
