@@ -239,6 +239,9 @@ repository's secrets).
 - The earlier block (`84fae13`, 2026-12-12T16:40Z, `MOON CI`/`Pyrefly Type Check` green
   and `Snyk` red) is historical and superseded by this one; nothing in it is retracted
   except the SHA and timestamps, which moved on with three further commits.
+- The commit that adds this note (`357dfc4`) is doc-only: CI run `49004031985` on it
+  shows the same 7 green jobs plus the designed `Snyk` red (`49004031969`), so the
+  doc-only commit is verified without re-stamping the measurement.
 - `python3 Workflow/onboard.py` (full, writes `Workflow/onboard_report.json`): exit 0,
   defects 0. Reports 20 recommended Apps / 20 recently-added Actions / union 40 / overlap 0,
   20/20 current Action pins verified against the real tree, 4/4 legacy pins verified,
