@@ -61,7 +61,7 @@ jobs:
         run: docker build -t moon-ai:scan .
 
       - name: Scan image (advisory, not a gate)
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@0.35.0
         with:
           image-ref: moon-ai:scan
           severity: HIGH,CRITICAL
