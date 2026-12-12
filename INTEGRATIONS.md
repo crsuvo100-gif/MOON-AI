@@ -15,14 +15,15 @@ plus Docker; CI runs in GitHub Actions.
 
 No second SAST vendor: Snyk Code would duplicate CodeQL on the same signal and
 would conflict as a required check. Container image scanning is covered by Trivy
-in `dependency-scan.yml` (advisory, schedule/manual only); the dependency gate
-is `pip-audit`. Snyk itself is retired — no app, no `SNYK_TOKEN`, no SARIF upload.
+in `image-scan.yml` (advisory, schedule/manual only); the dependency gate is
+`pip-audit`. Snyk itself is retired — no app, no `SNYK_TOKEN`, no SARIF upload.
 
 ## Config-only — files that exist, activate once the app/credential does
 
 | File | Why it's here |
 |---|---|
-| `.github/workflows/dependency-scan.yml` | Token-free replacement for the retired Snyk workflow: `pip-audit` on `requirements.txt` (blocking) and `requirements-optional.txt` (advisory), plus a Trivy scan of the built `moon-ai:scan` image (advisory, not a gate). Runs on push/PR for the dependency gate and on the weekly schedule or manual dispatch for the image build + Trivy; needs no app, no token, no secret. |
+| `.github/workflows/dependency-scan.yml` | Token-free replacement for the retired Snyk workflow: `pip-audit` on `requirements.txt` (blocking) and `requirements-optional.txt` (advisory), a fast job that is safe to cancel on push. |
+| `.github/workflows/image-scan.yml` | Builds the image and runs Trivy (advisory, `exit-code: 0`) on the weekly schedule/manual only; own concurrency group with `cancel-in-progress: false` so a push cannot kill the build. |
 | `.github/dependabot.yml` | Already valid at the path Dependabot reads; no app needed to run. |
 
 `.snyk` is deliberately absent: there are no ignores/regards to justify one

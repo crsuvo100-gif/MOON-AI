@@ -19,11 +19,13 @@ pretending to.
 ## Final state (post-retirement)
 
 - `snyk.yml` deleted; no workflow references a Snyk token or the Marketplace app.
-- `.github/workflows/dependency-scan.yml` on `main`: `dependencies` job runs
-  `pip-audit` on `requirements.txt` (blocking) and `requirements-optional.txt`
-  (advisory) on push/PR/schedule/manual; `image` job builds the image and runs
-  Trivy (advisory, `continue-on-error`) on schedule/manual only, because the
-  image build (torch/f5-tts/optional deps) takes ~2h.
+- `.github/workflows/dependency-scan.yml` on `main`: the fast `dependencies`
+  job runs `pip-audit` on `requirements.txt` (blocking) and
+  `requirements-optional.txt` (advisory) on push/PR/schedule/manual; it is safe
+  to cancel.
+- `.github/workflows/image-scan.yml` on `main`: builds the image and runs Trivy
+  (advisory, `exit-code: 0`, `timeout-minutes: 240`) on schedule/manual only,
+  with `cancel-in-progress: false` so a push cannot kill the ~2h build.
 - Merged via PR #26 (`08e0ec9`), header/`if:` fix committed directly as
   `04c0771`; doc corrections in `84e997f`. `onboard.py --check` → `defects: 0`.
 
@@ -67,14 +69,17 @@ If you want fail-closed on push instead, revert `6337af1` (or change the `exit 1
 ## Open item (the only one)
 
 The in-CI **image build + Trivy scan** path is the last unverified step. The
-build itself takes ~2h (torch/f5-tts/optional deps), so the `image` job is
-schedule/manual only; the dependency gate is proven green. Evidence so far:
-`Dependencies (pip-audit)` success on `04c0771`; the exact Trivy invocation
+build itself takes ~2h (torch/f5-tts/optional deps), so image scanning lives in
+`image-scan.yml` (schedule/manual only, non-cancelling concurrency). The
+dependency gate is proven green. Evidence so far: `Dependencies (pip-audit)`
+success on `04c0771`; the exact Trivy invocation
 (`--severity HIGH,CRITICAL --ignore-unfixed --scanners vuln`) exits 0 with real
-advisory findings on the real local image (`target:local`). A manual dispatch
-(`49032473782`) is running the full build+scan; if it has not completed within
-~3h it will be cancelled and closed out on the local evidence plus the weekly
-schedule run. No Snyk token or Marketplace app is involved.
+advisory findings on the real local image (`target:local`). Run
+`49032473782` was cancelled at 22:14Z not by a build failure but by the old
+shared concurrency group: the doc commits pushed during the build superseded it
+— the reason the image workflow was split out. If the new image run has not
+completed within ~4h it will be cancelled and closed out on the local evidence
+plus the weekly schedule run. No Snyk token or Marketplace app is involved.
 
 ## Notes (benign, already known)
 

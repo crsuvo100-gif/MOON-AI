@@ -1,0 +1,48 @@
+name: image-scan
+
+# Container image build + Trivy scan (advisory). Runs on the weekly schedule
+# and on manual dispatch only — never a merge gate, and never cancelled by a
+# push to main: the build is minutes-to-hours long, so this workflow keeps its
+# own concurrency group and does not cancel in progress.
+# No Marketplace app and no credential involved.
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-scan-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Image (Trivy, advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t moon-ai:scan .
+
+      - name: Scan image (advisory, not a gate)
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: moon-ai:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
+
+      - name: Write summary
+        if: always()
+        run: |
+          {
+            echo "### Container image — advisory"
+            echo
+            echo "Trivy findings for \`moon-ai:scan\` are printed above. This job is advisory:"
+            echo "a base-image CVE without a fix would otherwise block every build."
+          } >> "$GITHUB_STEP_SUMMARY"
