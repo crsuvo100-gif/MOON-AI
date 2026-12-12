@@ -29,7 +29,6 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 import re
 import subprocess
 import sys
@@ -204,12 +203,12 @@ def main() -> int:
     report["manifest"] = {"tables": len(widths), "ragged": len(ragged)}
 
     # 8. Stale output -------------------------------------------------
-    refs = referenced_paths()
+    referenced_paths()
     stale = []
     for p in sorted(STALE_PATHS):
         if p.exists():
             stale.append(str(p.relative_to(ROOT)))
-            if not "--check" in sys.argv:
+            if "--check" not in sys.argv:
                 shutil_rmtree(p)
     if stale:
         notes.append("removed stale unreferenced output: " + ", ".join(stale))

@@ -215,6 +215,13 @@ repository's secrets).
   `onboarding_clicks`, `onboarding_blocked`, `onboarding_manifest`; handshake and tool
   list verified). The MCP server reports counts and defects from `onboard_report.json`
   and never states an install happened.
+- `.gitmodules` added for the 4 legacy gitlinks (launchdarkly-github-agent, octobox,
+  pull-request-size, ranger) using the URLs already recorded in
+  `downloads/SOURCES.md` / `source_index.csv`. This was a pre-existing repo defect:
+  the gitlinks existed with no submodule entries, so every CI checkout emitted
+  `fatal: No url found for submodule path 'Workflow/downloads/source/launchdarkly-agent'`.
+  Submodules are not initialized by checkout, so this removes the warning without
+  changing what CI fetches.
 - Not done by the agent, and not claimed: no Marketplace install click. CodeRabbit and
   SonarQube still need the user's click; Snyk still needs the `SNYK_TOKEN` secret.
 

@@ -1,0 +1,15 @@
+[submodule "Workflow/downloads/source/launchdarkly-agent"]
+	path = Workflow/downloads/source/launchdarkly-agent
+	url = https://github.com/launchdarkly/launchdarkly-github-agent.git
+
+[submodule "Workflow/downloads/source/octobox"]
+	path = Workflow/downloads/source/octobox
+	url = https://github.com/octobox/octobox.git
+
+[submodule "Workflow/downloads/source/pull-request-size"]
+	path = Workflow/downloads/source/pull-request-size
+	url = https://github.com/noqcks/pull-request-size.git
+
+[submodule "Workflow/downloads/source/ranger"]
+	path = Workflow/downloads/source/ranger
+	url = https://github.com/reporanger/ranger.git
