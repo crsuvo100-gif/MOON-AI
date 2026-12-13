@@ -34,6 +34,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from app.api.errors import install_error_handlers
+from app.authz import is_public as _is_public
 from app.brain.orchestrator import Task
 from app.config.settings import get_settings as _get_settings
 
@@ -223,7 +224,6 @@ except Exception as _gw_exc:  # noqa: BLE001
 # When TERMINAL_TOKEN is set, all routes except /api/health and /health
 # require a valid bearer token. When unset (local-only), all routes are open.
 # ---------------------------------------------------------------------------
-from app.authz import is_public as _is_public
 
 
 @app.middleware("http")
