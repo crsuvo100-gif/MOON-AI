@@ -70,6 +70,14 @@ and this project claims adherence to [Semantic Versioning](https://semver.org/).
   CLI-over-runtime precedence, and compact `--json` output.
 - `app/advanced_platform/` — ruff-format clean (re-wrapping only; no behaviour
   change, suite still 1122 passed).
+- `app/terminal_interface.py` — orchestrator + diagnostics now warm in an
+  `on_event("startup")` hook (bounded 60 s, warning-only failure), so the first
+  `/api/health` is ~5 ms instead of ~19 s and the 15 s client timeout no longer
+  truncates it (`b85094e`).
+- `app/advanced_platform/redaction.py` — `uvicorn.access` records keep their
+  structured 5-tuple args with the path redacted inside, so uvicorn 0.54.0's
+  `AccessFormatter` can no longer raise `TypeError: cannot unpack non-iterable
+  NoneType object` (`d3ee0e6`).
 
 ### Changed
 - `scripts/install.sh` now works from any working directory (repo-root

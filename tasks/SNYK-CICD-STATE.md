@@ -185,19 +185,22 @@ explicitly open/local-only — so never expose the app beyond localhost while
 
 - `. ./.env` in bash fails (exit 127): the keys `MOON-AI_DATABASE_URL` / `MOON-AI_MEMORY_BACKEND` contain hyphens, so bash treats them as commands. Use `--env-file .env` (uvicorn/dotenv) or a parser-based export — `--env-file` loads them correctly (`/ui` 401 without bearer, 200 with it).
 - **Neon credentials in `.env` are stale.** With the cloud backend the app logs a **WARNING** `Cognitive memory init skipped: password authentication failed for user 'neondb_owner' (…check MOON-AI_MEMORY_BACKEND / MOON-AI_DATABASE_URL credentials)` (added 2026-12-13; previously a buried INFO) and `/api/health` stays **503 DEGRADED 9/11** (Cognitive memory + Memory sync not initialized, LTM 0). With the default local backend (unset `MOON-AI_MEMORY_BACKEND`) the same build is **11/11 HEALTHY**. Fix: rotate/update the Neon password in `.env`, or run local for smoke tests.
-- Known flake: starlette's `create_collapsing_task_group` raises `RuntimeError: Attempted to exit a cancel scope that isn't the current task's current cancel scope` on the **first** `/api/health` after startup (empty body), then serves correctly on retry. Single occurrence per startup, same signature seen once in CI run3.log. Cosmetic; no change made (dependency pins would need CI revalidation).
+- Known flake: starlette's `create_collapsing_task_group` raises `RuntimeError: Attempted to exit a cancel scope that isn't the current task's current cancel scope` on the **first** `/api/health` after startup (empty body), then serves correctly on retry. Startup warm-up (`b85094e`: orchestrator + diagnostics built in `on_event("startup")`, 60 s bound) removes it in practice — stress after the fix: 20/20 sequential and 10/10 concurrent `200/811`, 0 `cancel scope` lines. Cosmetic-only history remains in CI run3.log.
+- uvicorn 0.54.0 access logging (`Logging error` ×31, each `TypeError: cannot unpack non-iterable NoneType object`, directly after a logged 200 line): uvicorn's `AccessFormatter` unpacks `record.args` into exactly 5 names, but MOON-AI's redaction filter had set `record.args = None`, so the formatter crashed after the access line was written. Fixed in `d3ee0e6` by keeping the tuple and redacting the path inside it (`?token=***`); verified 0 `Logging error`/0 tracebacks with 31/31 access lines, including 401 and 405 lines. Repo pins only `uvicorn[standard]>=0.52`; no repo-level log-config override exists, so code-level redaction was the fix rather than a dependency pin.
 
 ## Ready for the next task
 
-State right now: clean tree, `main` at this commit (ledger only; app
-and workflow unchanged since `b143799`) plus this ledger entry, `ci.yml` green,
-`dependency-scan.yml` jobs green,
-image-scan runs `49127512951` (b143799) and `49084285480` (99a1eb2) both
-success (~7m build), and the new HTTP smoke step passes:
-`/health` 200, `/ui` 200/18,045 B, `/docs` 200, `/api/health` 200
-HEALTHY 11/11 checks OK,
-"pyaudio int16 bytes 2 | torch 2.15.0+cu132 | transformers 5.24.1 | vosk ok",
-no secrets or Marketplace app configured anywhere, no uncommitted work.
+State right now: clean tree, `main` at `d3ee0e6` — two commits on top of
+`b143799`: `b85094e` (startup warm-up) and `d3ee0e6` (uvicorn access redaction)
+— plus this ledger entry. `ci.yml` green (MOON CI, Pyrefly, dependency-scan,
+Push on main), `dependency-scan.yml` green, full pytest suite 24/24 passed.
+Live smoke on the committed tree: boot 19.09 s, 20/20 sequential and 10/10
+concurrent `/api/health` `200/811` (max 3.6 ms seq / 26.5 ms conc), 0
+`Logging error`/0 tracebacks/0 `cancel scope`, access lines 31/31 including
+401 and 405, canary `AKIAAB...MNOP` absent and `token=***` redacted.
+Image-scan runs `49127512951` (b143799) and `49084285480` (99a1eb2) both
+success (~7m build) from the previous round; a re-scan of `d3ee0e6` is optional
+(docs/tests/logging-only diff).
 
 Brief template for the next ask:
 
