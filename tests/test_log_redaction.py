@@ -240,3 +240,39 @@ def test_get_logger_redacts_when_root_was_configured_first():
     finally:
         root.handlers[:] = saved_handlers
         root.setLevel(saved_level)
+
+
+def test_uvicorn_access_record_keeps_structured_args(capture_logs):
+    """Regression: redaction used to null uvicorn's access args.
+
+    uvicorn's AccessFormatter unpacks ``record.args`` into five fields, so the
+    generic redaction path raised and dropped every access line (with a
+    'Logging error' traceback).  The tuple must survive and the path must be
+    redacted.
+    """
+    from uvicorn.logging import AccessFormatter
+
+    stream = io.StringIO()
+    handler = logging.StreamHandler(stream)
+    handler.setFormatter(AccessFormatter())
+    logger = logging.getLogger("uvicorn.access")
+    logger.handlers[:] = [handler]
+    logger.propagate = False
+    logger.setLevel(logging.INFO)
+    try:
+        install_logging_redaction()
+        logger.info(
+            '%s - "%s %s HTTP/%s" %d',
+            "127.0.0.1:5555",
+            "GET",
+            "/api/health?token=AKIAABCDEFGHIJKLMNOP",
+            "HTTP/1.1",
+            200,
+        )
+        out = stream.getvalue()
+        assert "Logging error" not in out, out
+        assert "GET /api/health?token=***" in out, out
+        assert "AKIA" not in out
+    finally:
+        logger.handlers[:] = []
+        handler.close()

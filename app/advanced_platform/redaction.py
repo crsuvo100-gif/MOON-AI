@@ -149,12 +149,42 @@ def _render_exception(exc_info: Any) -> str:
     return "".join(traceback.format_exception(exc_type, exc, tb))
 
 
+def _redact_uvicorn_access(record: logging.LogRecord) -> bool:
+    """Redact a uvicorn access record without breaking its access formatter.
+
+    uvicorn's access formatter unpacks ``record.args`` into exactly five
+    fields.  The generic path below pre-renders ``msg`` and sets ``args`` to
+    None, which makes that formatter raise and drops the log line, so the
+    structured tuple is kept and only the request path is redacted in place.
+    """
+    if record.name != "uvicorn.access":
+        return False
+    args = record.args
+    if not isinstance(args, tuple) or len(args) != 5:
+        # Not the structured shape uvicorn's formatter expects: leaving the
+        # record untouched is better than crashing the formatter.
+        return True
+    client_addr, method, full_path, http_version, status_code = args
+    if not isinstance(full_path, str):
+        return True
+    record.args = (
+        client_addr,
+        method,
+        redact_text(full_path),
+        http_version,
+        status_code,
+    )
+    return True
+
+
 def redact_record(record: logging.LogRecord) -> None:
     """Redact *record* in place.  Safe to call on records with odd args.
 
     Never raises: logging must stay up even if a caller passes arguments that
     do not match the message template.
     """
+    if _redact_uvicorn_access(record):
+        return
     try:
         message = record.getMessage()
     except Exception:  # noqa: BLE001 - fall back to a redacted rendering
