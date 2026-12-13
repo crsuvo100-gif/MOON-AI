@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Build image
-        run: docker build -t moon-ai:scan .
+        run: docker build --progress=plain -t moon-ai:scan .
 
       - name: Scan image (advisory, not a gate)
         uses: aquasecurity/trivy-action@0.35.0
