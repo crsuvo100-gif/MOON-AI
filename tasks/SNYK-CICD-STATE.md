@@ -181,6 +181,12 @@ explicitly open/local-only — so never expose the app beyond localhost while
 - One transient **503 DEGRADED (`9/11`, `CPU 99.0% / RAM 84.7%`)** while this 4 GB sandbox was saturated (browser/CHROME, the old MOON checkout app, hermes, two uvicorn instances); it returned 11/11 once load settled. Environmental, not an app regression
 - `:8777` cannot host the repo app right now: a supervised service from `/home/meow/Projects/MOON` (old checkout, different code — `/health` 404) rebinds it after every kill. Stop that service, or run MOON-AI on another port (8799 verified)
 
+## Run/config gotchas found (this round)
+
+- `. ./.env` in bash fails (exit 127): the keys `MOON-AI_DATABASE_URL` / `MOON-AI_MEMORY_BACKEND` contain hyphens, so bash treats them as commands. Use `--env-file .env` (uvicorn/dotenv) or a parser-based export — `--env-file` loads them correctly (`/ui` 401 without bearer, 200 with it).
+- **Neon credentials in `.env` are stale.** With the cloud backend the app logs `Cognitive memory init skipped: password authentication failed for user 'neondb_owner'` and `/api/health` stays **503 DEGRADED 9/11** (Cognitive memory + Memory sync not initialized, LTM 0). With the default local backend (unset `MOON-AI_MEMORY_BACKEND`) the same build is **11/11 HEALTHY**. Fix: rotate/update the Neon password in `.env`, or run local for smoke tests.
+- Known flake: starlette's `create_collapsing_task_group` raises `RuntimeError: Attempted to exit a cancel scope that isn't the current task's current cancel scope` on the **first** `/api/health` after startup (empty body), then serves correctly on retry. Single occurrence per startup, same signature seen once in CI run3.log. Cosmetic; no change made (dependency pins would need CI revalidation).
+
 ## Ready for the next task
 
 State right now: clean tree, `main` at this commit (ledger only; app
