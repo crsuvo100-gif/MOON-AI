@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 import pytest
 
 from app.knowledge import skills_library
@@ -33,7 +35,7 @@ class FakeKB:
         return len(chunks)
 
 
-def _write_skills(root, texts: dict[str, str]) -> None:
+def _write_skills(root, texts: Mapping[str, str]) -> None:
     for rel, text in texts.items():
         path = root / rel / "SKILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)

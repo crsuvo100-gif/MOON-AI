@@ -85,7 +85,7 @@ def test_corrupt_file_falls_back_to_empty(tmp_path):
 def test_invalid_vectors_are_not_stored(tmp_path):
     cache = _make_cache(tmp_path)
     cache.put("bad_dim", [[1.0, 2.0, 3.0]])  # wrong dim
-    cache.put("bad_type", [[1.0, "2", 3.0, 4.0]])  # non-numeric
+    cache.put("bad_type", [[1.0, "2", 3.0, 4.0]])  # non-numeric  # pyrefly: ignore[bad-argument-type]
     cache.put("bad_empty", [])
     assert len(cache) == 0
 
