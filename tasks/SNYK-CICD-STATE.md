@@ -133,12 +133,36 @@ Verified in run 49084285480: wheel built 07:55:36 (3.9s), installed
 "pyaudio int16 bytes 2 | torch 2.15.0+cu132 | transformers 5.24.1 | vosk ok".
 Build ~7m with the extra stage; job success.
 
+## HTTP smoke test in the image (commit b143799, run 49127512951 success, 15:24–15:33Z)
+
+The import smoke test proved the libraries exist; this proves the app actually
+serves. `image-scan.yml` now starts the built image detached on :8777 and
+waits (up to 2 min) for `/health`, then asserts:
+
+- `/health` → 200 `{"status":"ok"}` (liveness, tokenless, no DB/KB probes)
+- `/ui` → 200, 18,045 bytes, contains "moon" (the HUD HTML; `.env` is
+  `.dockerignored`, so the container runs tokenless and the HUD is public)
+- `/docs` → 200
+- `/api/health` → 200 JSON with `checks` + `status`, prints
+  `api health: HEALTHY | 11/11 checks OK`
+- on any failure the step dumps `docker logs` and exits 1
+
+Run 49127512951 (8m49s total, build ~7m) passed with all four checks. In the
+container log, 41 agent brains connected, "Orchestrator setup complete", and
+one cosmetic `--- Logging error ---` from uvicorn's access-log formatter at
+boot (a formatting failure inside a log record; requests still returned 200 —
+observed once, non-fatal, not chased).
+
 ## Ready for the next task
 
-State right now: clean tree, `main` at `99a1eb2` (pyaudio builder stage) plus
-this ledger entry, `ci.yml` green, `dependency-scan.yml` jobs green,
-image-scan run `49084285480` success (~7m build, smoke test passes,
-"pyaudio int16 bytes 2 | torch 2.15.0+cu132 | transformers 5.24.1 | vosk ok"),
+State right now: clean tree, `main` at `b143799` (HTTP smoke step added to
+`image-scan.yml`) plus this ledger entry, `ci.yml` green,
+`dependency-scan.yml` jobs green,
+image-scan runs `49127512951` (b143799) and `49084285480` (99a1eb2) both
+success (~7m build), and the new HTTP smoke step passes:
+`/health` 200, `/ui` 200/18,045 B, `/docs` 200, `/api/health` 200
+HEALTHY 11/11 checks OK,
+"pyaudio int16 bytes 2 | torch 2.15.0+cu132 | transformers 5.24.1 | vosk ok",
 no secrets or Marketplace app configured anywhere, no uncommitted work.
 
 Brief template for the next ask:
