@@ -29,13 +29,14 @@ RECOMMENDED_EXTENSIONS := ms-python.python ms-python.vscode-pylance \
         bootstrap editor-tools install-ollama arrange compile tree \
         agents agent-build agent-edit agent-rum agent-run agent-verify \
         editor-open verify-full pipeline release serve-web \
-        rebuild rebuild-open check-extensions \
+        rebuild rebuild-open check-extensions graph graph-fresh \
         catalogue catalogue-write voice voice-install voice-test
 
 help:
 	@echo "MOON-AI targets (original): run test build serve clean install install-optional verify live"
 	@echo "MOON-AI targets (added):    bootstrap editor-tools install-ollama arrange compile tree agents agent-build agent-edit agent-rum agent-run agent-verify verify-full pipeline release serve-web"
 	@echo "MOON-AI rebuild targets:    rebuild | rebuild-open | check-extensions"
+	@echo "MOON-AI graphify targets:   graph | graph-fresh"
 	@echo "MOON-AI catalogue targets:  catalogue | catalogue-write"
 	@echo "MOON-AI voice targets:     voice | voice-install | voice-test"
 	@echo "Rebuild sequence: make rebuild   (venv -> deps -> editable install -> arrange -> compile -> package -> pytest -> live smoke -> code-oss extension check)"
@@ -147,6 +148,16 @@ compile: arrange
 	@echo "[compile] byte-compiling all project Python sources"
 	$(PY) -m compileall -q -f -x '(\.venv|/build/|/\.git/|/\.pytest_cache/)' .
 	@echo "[compile] OK"
+
+# --- graphify (code graph) --------------------------------------------------
+# Keep graphify-out/graph.json current for the Graphify MCP server.
+# graph: rebuild only when sources are newer than the graph (fast no-op otherwise).
+# graph-fresh: force a full AST re-extract and rebuild communities (no LLM).
+graph:
+	@bash scripts/graphify-ensure.sh
+
+graph-fresh:
+	@bash scripts/graphify-ensure.sh --force
 
 # --- verify (original preserved) --------------------------------------------
 verify:

@@ -34,6 +34,18 @@ home/
 # Generated quick-start outputs
 output/
 
+# Graphify knowledge graph (generated; rebuild with `graphify update .`)
+graphify-out/cache/
+graphify-out/.graphify_analysis.json
+graphify-out/.graphify_partition_cache.json
+graphify-out/.graphify_build.json
+graphify-out/.graphify_root
+graphify-out/manifest.json
+graphify-out/graph.json
+graphify-out/graph.html
+graphify-out/GRAPH_REPORT.md
+graphify-out/wiki/
+
 # Python
 __pycache__/
 *.py[cod]

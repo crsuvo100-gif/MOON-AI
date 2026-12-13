@@ -165,7 +165,7 @@ body{
   </div>
 </div>
 <script>
-const $: (s)=>document.querySelector(s);
+const $ = (s)=>document.querySelector(s);
 const $$=(s)=>document.querySelectorAll(s);
 const fmt=(d=new Date())=>d.toLocaleTimeString('en',{hour12:false});
 const state={messages:[], announcing:true};
@@ -176,7 +176,22 @@ function chip(name, val){
 function pill(cls, txt){const b=document.createElement('span');b.className='pill '+cls;b.textContent=txt;return b;}
 function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function api(p, opts={}){
-  const r=await fetch(p,{...opts, headers:{...(opts.headers||{}), 'Accept':'application/json'}});
+  const store = {
+    get(){ try{ return localStorage.getItem('moon_token')||''; }catch(e){ return ''; } },
+    set(t){ try{ localStorage.setItem('moon_token', t||''); }catch(e){} },
+  };
+  const auth = store.get();
+  const send = (extra) => fetch(p, {
+    ...opts, ...extra,
+    headers: {...(opts.headers||{}), 'Accept':'application/json', ...(extra.headers||{})},
+  });
+  let r = await send(auth ? {headers:{'Authorization':'Bearer '+auth}} : {});
+  if(r.status===401 && !opts._retried){
+    const entered = window.prompt('MOON-AI terminal token (stored on this device only):');
+    if(!entered) return {ok:false, err:'unauthorized'};
+    store.set(entered);
+    return api(p, {...opts, _retried:true, headers:{...(opts.headers||{}), 'Authorization':'Bearer '+entered}});
+  }
   if(r.status===404) return {ok:false,err:'not_found'};
   return r.json().catch(()=>({raw:r.status}));
 }
@@ -286,8 +301,14 @@ async function loadBrains(){
   const box=$('#brains');
   empty(box);
   if(!r.ok) return;
-  box.innerHTML='<div class="pill">'+ (r.brains||0)+' routed brains</div>';
-  (r.brains||[]).forEach(b=>{
+  const raw = r.brains || {};
+  const list = Array.isArray(raw)
+    ? raw
+    : Object.entries(raw).map(([k, v]) =>
+        v && typeof v === 'object' ? { name: k, ...v } : { name: k, model: String(v) }
+      );
+  box.innerHTML='<div class="pill">'+ list.length +' routed brains</div>';
+  list.forEach(b=>{
     const d=document.createElement('div');
     d.className='line'; d.style.padding='3px 0';
     d.innerHTML='<b>'+esc(b.name||'brain')+'</b> <i>'+esc(b.model||'?')+'</i> <span class="pill ok">v'+esc(b.version||'')+'</span>';
