@@ -147,11 +147,13 @@ waits (up to 2 min) for `/health`, then asserts:
   `api health: HEALTHY | 11/11 checks OK`
 - on any failure the step dumps `docker logs` and exits 1
 
-Run 49127512951 (8m49s total, build ~7m) passed with all four checks. In the
+Run 49127512951 (8m49s total, build ~7m) passed with all four checks, and run 49129604362 (bb63612, the final HEAD) rebuilt green with the same HTTP smoke passing. In the
 container log, 41 agent brains connected, "Orchestrator setup complete", and
 one cosmetic `--- Logging error ---` from uvicorn's access-log formatter at
 boot (a formatting failure inside a log record; requests still returned 200 —
 observed once, non-fatal, not chased).
+
+The sandbox's own `docker build` fails at the pyaudio-builder stage (`Temporary failure resolving 'deb.debian.org'` -> `Unable to locate package git/libportaudio2`): this box has no apt network, so the local build cannot fetch apt packages. That is environmental, not a Dockerfile defect — the GitHub runner builds the same Dockerfile green (three image-scan runs with the pyaudio stage).
 
 ## `/health` 404 — root cause found (clean local boot)
 
@@ -172,8 +174,8 @@ explicitly open/local-only — so never expose the app beyond localhost while
 
 ## Ready for the next task
 
-State right now: clean tree, `main` at `b143799` (HTTP smoke step added to
-`image-scan.yml`) plus this ledger entry, `ci.yml` green,
+State right now: clean tree, `main` at `bb63612` (ledger entries; app and
+workflow unchanged since `b143799`) plus this ledger entry, `ci.yml` green,
 `dependency-scan.yml` jobs green,
 image-scan runs `49127512951` (b143799) and `49084285480` (99a1eb2) both
 success (~7m build), and the new HTTP smoke step passes:
