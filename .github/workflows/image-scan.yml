@@ -29,6 +29,11 @@ jobs:
       - name: Build image
         run: docker build --progress=plain -t moon-ai:scan .
 
+      - name: Smoke test image (voice/audio imports)
+        run: |
+          docker run --rm moon-ai:scan python -c \
+            "import pyaudio, torch, transformers, vosk; print('pyaudio int16 bytes', pyaudio.get_sample_size(pyaudio.paInt16)); print('torch', torch.__version__, '| transformers', transformers.__version__, '| vosk ok')"
+
       - name: Scan image (advisory, not a gate)
         uses: aquasecurity/trivy-action@0.35.0
         with:
