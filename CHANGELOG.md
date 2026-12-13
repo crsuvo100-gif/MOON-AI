@@ -7,6 +7,17 @@ and this project claims adherence to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `app/utils/text.py` — `chunk_text` never reset its accumulator after flushing a
+  chunk, so every later flush re-emitted the whole buffer (~18x duplicated text:
+  the 4.9MB skills corpus produced 88k chunks and a ~45s index). Now packs
+  correctly; skills index as ~4.3k vectors and cold `/api/health` drops from
+  ~48s to ~5.8s (warm ~5.6s). Regression test in `tests/test_chunk_text.py`.
+- `app/memory/embedding_cache.py` — optional content-addressed cache for offline
+  embeddings (`logs/kb_embedding_cache.gz`), so restarts skip re-embedding the
+  corpus; covered by `tests/test_embedding_cache.py` and
+  `tests/test_skills_library_cache.py`.
+
 ### Added
 - `scripts/moon_workflow.py` — save-first workflow runner: every task is saved
   into the source folder before execution; a GitHub-push prompt follows

@@ -529,10 +529,24 @@ class Orchestrator:
 
         # Index the bundled Hermes skill corpus into the knowledge base so the
         # skills are retrievable via semantic recall (MOON-AI can use them).
+        # The cache makes warm boots cheap: documents already embedded on a
+        # previous boot are rebuilt from stored vectors instead of re-embedded.
         try:
             from app.knowledge.skills_library import index_skills
+            from app.memory.embedding_cache import EmbeddingCache
 
-            await index_skills(self._memory._kb)
+            embeddings = self._embeddings
+            kb = self._memory._kb
+            if embeddings is None or kb is None:
+                raise RuntimeError("embedding service or knowledge base not ready")
+            cache = EmbeddingCache(
+                Path(self._settings.log_dir) / "kb_embedding_cache.gz",
+                model=embeddings.model_name,
+                dim=embeddings.dim,
+                chunk_size=kb.chunk_size,
+                enabled=embeddings.enabled,
+            )
+            await index_skills(kb, cache=cache)
         except Exception as exc:  # noqa: BLE001
             logger.info("skills index skipped: %s", exc)
 
@@ -542,6 +556,9 @@ class Orchestrator:
 
                 self._consolidator = KnowledgeConsolidator(self._memory, self._llm, use_llm=False)
                 try:
+                    kb = self._memory._kb
+                    if kb is None:
+                        raise RuntimeError("knowledge base not ready")
                     existing = await ltm.all()
                     for e in existing:
                         await kb.index_document(f"ltm_{e.id}", e.content)

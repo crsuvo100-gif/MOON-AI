@@ -48,6 +48,70 @@ class KnowledgeBase:
     async def setup(self) -> None:
         await self._embeddings.setup()
 
+    @property
+    def embeddings(self) -> Any:
+        """The embedding backend (public for the embedding cache path)."""
+        return self._embeddings
+
+    @property
+    def chunk_size(self) -> int:
+        return self._chunk_size
+
+    async def index_document_prepared(
+        self,
+        doc_id: str,
+        chunks: list[str],
+        vectors: list[list[float]],
+        metadata: dict[str, Any] | None = None,
+        tags: list[str] | None = None,
+    ) -> int:
+        """Index pre-chunked text with pre-computed vectors.
+
+        Used by the embedding cache so a warm boot can rebuild the in-memory
+        knowledge base without re-embedding every document.
+
+        Args:
+            doc_id: Unique document identifier
+            chunks: Chunk texts, in order
+            vectors: Vectors parallel to ``chunks``
+            metadata: Optional metadata dict
+            tags: Optional tags for filtering
+
+        Returns:
+            Number of chunks indexed
+
+        Raises:
+            ValueError: If ``chunks`` and ``vectors`` differ in length
+        """
+        if len(chunks) != len(vectors):
+            raise ValueError(
+                f"chunk/vector length mismatch for {doc_id}: "
+                f"{len(chunks)} != {len(vectors)}"
+            )
+        self._doc_chunks[doc_id] = chunks
+        self._doc_metadata[doc_id] = metadata or {}
+        self._doc_tags[doc_id] = tags or []
+        self._doc_versions[doc_id] = self._doc_versions.get(doc_id, 0) + 1
+
+        for i, (chunk, vec) in enumerate(zip(chunks, vectors, strict=False)):
+            self._store.add(
+                f"{doc_id}#{i}",
+                vec,
+                {
+                    "doc_id": doc_id,
+                    "chunk": chunk,
+                    "index": i,
+                    "version": self._doc_versions[doc_id],
+                    "timestamp": time.time(),
+                    **(metadata or {}),
+                },
+            )
+        logger.info(
+            "Indexed doc %s -> %d chunks (version %d)",
+            doc_id, len(chunks), self._doc_versions[doc_id],
+        )
+        return len(chunks)
+
     async def index_document(
         self,
         doc_id: str,
@@ -67,30 +131,10 @@ class KnowledgeBase:
             Number of chunks created
         """
         chunks = chunk_text(text, max_chars=self._chunk_size)
-        self._doc_chunks[doc_id] = chunks
-        self._doc_metadata[doc_id] = metadata or {}
-        self._doc_tags[doc_id] = tags or []
-        self._doc_versions[doc_id] = self._doc_versions.get(doc_id, 0) + 1
-
         vectors = await self._embeddings.embed_many(chunks)
-        for i, (chunk, vec) in enumerate(zip(chunks, vectors, strict=False)):
-            self._store.add(
-                f"{doc_id}#{i}",
-                vec,
-                {
-                    "doc_id": doc_id,
-                    "chunk": chunk,
-                    "index": i,
-                    "version": self._doc_versions[doc_id],
-                    "timestamp": time.time(),
-                    **(metadata or {}),
-                },
-            )
-        logger.info(
-            "Indexed doc %s -> %d chunks (version %d)",
-            doc_id, len(chunks), self._doc_versions[doc_id],
+        return await self.index_document_prepared(
+            doc_id, chunks, vectors, metadata, tags
         )
-        return len(chunks)
 
     async def search(
         self,
