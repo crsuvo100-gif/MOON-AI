@@ -174,8 +174,8 @@ explicitly open/local-only — so never expose the app beyond localhost while
 
 ## Ready for the next task
 
-State right now: clean tree, `main` at `bb63612` (ledger entries; app and
-workflow unchanged since `b143799`) plus this ledger entry, `ci.yml` green,
+State right now: clean tree, `main` at `c5aa460` (ledger entries only; app
+and workflow unchanged since `b143799`) plus this ledger entry, `ci.yml` green,
 `dependency-scan.yml` jobs green,
 image-scan runs `49127512951` (b143799) and `49084285480` (99a1eb2) both
 success (~7m build), and the new HTTP smoke step passes:
