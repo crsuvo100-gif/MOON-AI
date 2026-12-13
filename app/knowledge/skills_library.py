@@ -48,7 +48,9 @@ async def index_skills(
             if vectors is None or len(vectors) != len(chunks):
                 vectors = await knowledge_base.embeddings.embed_many(chunks)
                 if cache is not None:
-                    cache.put(key, vectors)
+                    # embed_many can report numeric/string elements; the cache
+                    # only accepts floats, so normalise before storing.
+                    cache.put(key, [[float(x) for x in vec] for vec in vectors])
             await knowledge_base.index_document_prepared(doc_id, chunks, vectors)
             count += 1
         except Exception as exc:  # noqa: BLE001
