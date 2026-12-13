@@ -326,7 +326,10 @@ class Orchestrator:
             )
             logger.info("Advanced memory system initialized")
         except Exception as exc:  # noqa: BLE001
-            logger.info("Advanced memory system init skipped: %s", exc)
+            logger.warning(
+                "Advanced memory system init skipped: %s "
+                "(if using the cloud backend, check MOON-AI_MEMORY_BACKEND / "
+                "MOON-AI_DATABASE_URL credentials)", exc)
             self._advanced_memory = None
 
         # --- Cognitive memory infrastructure (spec 28/61/62) ---
@@ -352,7 +355,10 @@ class Orchestrator:
             )
             logger.info("Cognitive memory initialized (device=%s)", self._cognitive_memory.device_id)
         except Exception as exc:  # noqa: BLE001
-            logger.info("Cognitive memory init skipped: %s", exc)
+            logger.warning(
+                "Cognitive memory init skipped: %s "
+                "(if using the cloud backend, check MOON-AI_MEMORY_BACKEND / "
+                "MOON-AI_DATABASE_URL credentials)", exc)
             self._cognitive_memory = None
             self._context_engine = None
             self._sync_engine = None
