@@ -153,6 +153,23 @@ one cosmetic `--- Logging error ---` from uvicorn's access-log formatter at
 boot (a formatting failure inside a log record; requests still returned 200 —
 observed once, non-fatal, not chased).
 
+## `/health` 404 — root cause found (clean local boot)
+
+The 404 was a stale listener, not the app. Killing the old checkout's uvicorn
+(pid 1118) and starting a fresh one from `/home/meow/Projects/MOON-AI` with the
+repo `.venv` gives `/health` → **200 `{"status":"ok"}`** and `/api/health` →
+200 **HEALTHY 11/11** (11 checks, 0 non-OK). Earlier local runs on :8777 were
+served by a leftover `MOON` checkout process; the container smoke test from
+run 49127512951 also shows `/health` 200. In-container `/ui` is 200 only
+because the image runs tokenless (`.env` is `.dockerignored`); locally with
+`MOON_TERMINAL_TOKEN` set, `/ui` correctly returns 401.
+
+Auth posture is by design, not an oversight: `app/config/validate.py` refuses
+to boot in production when `MOON_TERMINAL_TOKEN` is unset or under 16 chars
+(`NEXT_STEPS.md` RC-07, verified: exit 3, no port bound). Non-production is
+explicitly open/local-only — so never expose the app beyond localhost while
+`ENVIRONMENT` is not `production`.
+
 ## Ready for the next task
 
 State right now: clean tree, `main` at `b143799` (HTTP smoke step added to
