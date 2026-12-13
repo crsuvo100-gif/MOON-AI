@@ -34,6 +34,52 @@ jobs:
           docker run --rm moon-ai:scan python -c \
             "import pyaudio, torch, transformers, vosk; print('pyaudio int16 bytes', pyaudio.get_sample_size(pyaudio.paInt16)); print('torch', torch.__version__, '| transformers', transformers.__version__, '| vosk ok')"
 
+      - name: Smoke test the HTTP server (uvicorn serves /health, /ui, /api/health)
+        run: |
+          set -euo pipefail
+          docker run --rm -d --name moon-smoke -p 8777:8777 moon-ai:scan
+          trap 'docker logs moon-smoke | tail -40; docker rm -f moon-smoke >/dev/null 2>&1 || true' EXIT
+
+          ready=0
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8777/health >/dev/null 2>&1; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" != "1" ]; then
+            echo "::error::uvicorn did not become ready in 2 minutes"
+            exit 1
+          fi
+
+          echo "--- /health (liveness, must be cheap and tokenless)"
+          curl -fsS http://127.0.0.1:8777/health; echo
+
+          echo "--- /ui (HUD, must be 200 without a token: .env is .dockerignored)"
+          code=$(curl -s -o /tmp/ui.html -w '%{http_code}' http://127.0.0.1:8777/ui)
+          echo "HTTP $code, $(wc -c < /tmp/ui.html) bytes"
+          if [ "$code" != "200" ]; then echo "::error::/ui returned $code (expected 200)"; exit 1; fi
+          grep -qi "moon" /tmp/ui.html || { echo "::error::/ui body does not look like the MOON HUD"; exit 1; }
+
+          echo "--- /docs"
+          curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:8777/docs
+
+          echo "--- /api/health (full diagnostics; status is reported, not a gate)"
+          code=$(curl -s -o /tmp/apihealth.json -w '%{http_code}' --max-time 180 http://127.0.0.1:8777/api/health)
+          echo "HTTP $code"
+          python3 - <<'PY'
+          import json, sys
+          try:
+              d = json.load(open('/tmp/apihealth.json'))
+          except Exception:
+              print('::error::/api/health did not return JSON'); sys.exit(1)
+          if 'checks' not in d or 'status' not in d:
+              print('::error::/api/health payload missing checks/status'); sys.exit(1)
+          ok = sum(1 for c in d['checks'] if c.get('status') == 'OK')
+          print(f"api health: {d['status']} | {ok}/{len(d['checks'])} checks OK")
+          PY
+
+          echo "--- container log (tail)"
+          docker logs --tail 15 moon-smoke
+
       - name: Scan image (advisory, not a gate)
         uses: aquasecurity/trivy-action@0.35.0
         with:
