@@ -117,11 +117,28 @@ pure Python, ~1s each), then `pip install -e .` (~15s). Trivy scan
 1m55s. Job success. The 4h timeout backtrack is gone; the build now
 completes in under 7 minutes.
 
+## PyAudio in the image (commit 99a1eb2, run 49084285480 success, 07:55–08:03Z)
+
+`app/voice.py` opens a PyAudio stream for mic input (16 kHz mono), and the
+host .venv had pyaudio — but python:3.11-slim has no PortAudio headers or C
+compiler and pyaudio ships no wheel, so the container could never hear
+anything. Now: a pyaudio-builder stage installs build-essential +
+portaudio19-dev, runs `pip wheel pyaudio==0.2.14`, and the runtime installs
+that wheel plus libportaudio2. No compiler in the final image, lock stays
+wheel-only. pyaudio is deliberately not in requirements-optional.lock for
+that reason (installing it there would need a compiler at build time).
+
+Verified in run 49084285480: wheel built 07:55:36 (3.9s), installed
+07:57:34, and the new smoke-test step inside the image printed
+"pyaudio int16 bytes 2 | torch 2.15.0+cu132 | transformers 5.24.1 | vosk ok".
+Build ~7m with the extra stage; job success.
+
 ## Ready for the next task
 
-State right now: clean tree, `main` at the retirement commit plus doc
-corrections (`84e997f` and this file), `ci.yml` green, `dependency-scan.yml`
-`dependencies` job green and `image` job skipped on push (schedule/manual only),
+State right now: clean tree, `main` at `99a1eb2` (pyaudio builder stage) plus
+this ledger entry, `ci.yml` green, `dependency-scan.yml` jobs green,
+image-scan run `49084285480` success (~7m build, smoke test passes,
+"pyaudio int16 bytes 2 | torch 2.15.0+cu132 | transformers 5.24.1 | vosk ok"),
 no secrets or Marketplace app configured anywhere, no uncommitted work.
 
 Brief template for the next ask:
