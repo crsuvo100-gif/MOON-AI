@@ -121,6 +121,29 @@ if TYPE_CHECKING:
 _MAX_TOOL_ITERATIONS = 5
 
 
+def _snippet_args(prompt: str) -> dict | None:
+    """Best-effort code extraction for the python_executor auto-tool.
+
+    Returns ``{"code": ...}`` with any ``` fences stripped so the executor
+    receives valid Python, or ``None`` when the prompt has no snippet.
+    Fenced blocks yield their inner source; plain ``print``/``exec`` yield
+    the full statement.
+    """
+    import re as _re
+
+    # A fenced block wins over inline print/exec matches inside it; the
+    # markers must never reach the executor (they are not valid Python).
+    if "```" in prompt:
+        m = _re.search(r"```(?:python)?\s*(.*?)```", prompt, _re.DOTALL)
+        if m is not None:
+            return {"code": m.group(1).strip()}
+    m = _re.search(r"print\(([^)]*)\)", prompt) or _re.search(r"exec\(([^)]*)\)", prompt)
+    if m is None:
+        return None
+    # Keep the full statement so a bare expression still prints/assigns.
+    return {"code": m.group(0).strip()}
+
+
 class Orchestrator:
     """Coordinates cognition, memory, tools, and agents to run tasks."""
 
@@ -529,10 +552,24 @@ class Orchestrator:
 
         # Index the bundled Hermes skill corpus into the knowledge base so the
         # skills are retrievable via semantic recall (MOON-AI can use them).
+        # The cache makes warm boots cheap: documents already embedded on a
+        # previous boot are rebuilt from stored vectors instead of re-embedded.
         try:
             from app.knowledge.skills_library import index_skills
+            from app.memory.embedding_cache import EmbeddingCache
 
-            await index_skills(self._memory._kb)
+            embeddings = self._embeddings
+            kb_skills = self._memory._kb
+            if embeddings is None or kb_skills is None:
+                raise RuntimeError("embedding service or knowledge base not ready")
+            cache = EmbeddingCache(
+                Path(self._settings.log_dir) / "kb_embedding_cache.gz",
+                model=embeddings.model_name,
+                dim=embeddings.dim,
+                chunk_size=kb_skills.chunk_size,
+                enabled=embeddings.enabled,
+            )
+            await index_skills(kb_skills, cache=cache)
         except Exception as exc:  # noqa: BLE001
             logger.info("skills index skipped: %s", exc)
 
@@ -542,9 +579,12 @@ class Orchestrator:
 
                 self._consolidator = KnowledgeConsolidator(self._memory, self._llm, use_llm=False)
                 try:
+                    kb_ltm = self._memory._kb
+                    if kb_ltm is None:
+                        raise RuntimeError("knowledge base not ready")
                     existing = await ltm.all()
                     for e in existing:
-                        await kb.index_document(f"ltm_{e.id}", e.content)
+                        await kb_ltm.index_document(f"ltm_{e.id}", e.content)
                     if existing:
                         logger.info("Seeded KB with %d prior long-term memories", len(existing))
                 except Exception as exc:  # noqa: BLE001
@@ -2575,24 +2615,13 @@ class Orchestrator:
             if args:
                 pass
             elif chosen == "python_executor":
-                import re
                 # Only auto-run when the user explicitly provides a code snippet
-                # (clear intent to execute). Do NOT guess arithmetic from prose —
-                # a brittle regex would produce wrong results. The model answers
-                # such prompts correctly from knowledge; we only step in when a
-                # real snippet is present.
-                m = re.search(r"print\(([^)]*)\)", task.prompt)
-                if not m:
-                    m = re.search(r"exec\(([^)]*)\)", task.prompt)
-                if not m and "```" in task.prompt:
-                    m = re.search(r"```(?:python)?\s*(.*?)```", task.prompt, re.DOTALL)
-                if not m:
+                # (clear intent to execute). Fenced blocks are stripped of their
+                # markers by _snippet_args so the executor gets valid Python.
+                snippet = _snippet_args(task.prompt)
+                if snippet is None:
                     return None
-                # Pass the FULL snippet (group 0) so the executor prints/runs it
-                # and produces real output. Stripping to the inner expression
-                # would evaluate silently and yield an empty result.
-                code = m.group(0).strip()
-                args = {"code": code}
+                args = snippet
             elif chosen == "file_manager":
                 args = {"action": "list", "path": "."}
             elif chosen == "unit_converter":

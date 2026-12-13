@@ -34,6 +34,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from app.api.errors import install_error_handlers
+from app.authz import is_public as _is_public
 from app.brain.orchestrator import Task
 from app.config.settings import get_settings as _get_settings
 
@@ -223,7 +224,6 @@ except Exception as _gw_exc:  # noqa: BLE001
 # When TERMINAL_TOKEN is set, all routes except /api/health and /health
 # require a valid bearer token. When unset (local-only), all routes are open.
 # ---------------------------------------------------------------------------
-_PUBLIC_PATHS = {"/api/health", "/health", "/openapi.json", "/docs", "/redoc"}
 
 
 @app.middleware("http")
@@ -234,7 +234,7 @@ async def _auth_middleware(request: Request, call_next):
     carry a valid Bearer token. Public paths (health, docs) are exempt.
     When TERMINAL_TOKEN is unset (local-only), all routes are open.
     """
-    if TERMINAL_TOKEN and request.url.path not in _PUBLIC_PATHS:
+    if TERMINAL_TOKEN and not _is_public(request.url.path):
         if not _token_ok(dict(request.headers)):
             from fastapi.responses import JSONResponse
             return JSONResponse({"error": "Unauthorized"}, status_code=401)
@@ -245,7 +245,7 @@ async def _auth_dependency(request: Request):
     """FastAPI dependency: enforce bearer-token auth on all non-public routes."""
     if not TERMINAL_TOKEN:
         return  # local-only mode, no auth required
-    if request.url.path in _PUBLIC_PATHS:
+    if _is_public(request.url.path):
         return  # public endpoints
     if not _token_ok(dict(request.headers)):
         from fastapi import HTTPException
@@ -872,6 +872,15 @@ async def api_exec(request: Request):
     return JSONResponse({"cmd": cmd, "exit": code, "output": out})
 
 
+@app.post("/api/cmd")
+async def api_cmd(request: Request):
+    """Alias for /api/exec — the HUD console posts here.
+
+    Same bearer auth and shell dispatch as the canonical endpoint.
+    """
+    return await api_exec(request)
+
+
 @app.get("/api/logs")
 async def api_logs(request: Request, n: int = 100):
     orch = await _get_orchestrator()
@@ -1291,7 +1300,15 @@ async def api_agent_run(agent_id: str, request: Request):
             mod = importlib.util.module_from_spec(spec)
             sys.modules[mod_key] = mod
             spec.loader.exec_module(mod)
-            result = mod.create_agent().run(task if task else "")
+            try:
+                result = await asyncio.wait_for(
+                    asyncio.to_thread(lambda: mod.create_agent().run(task if task else "")),
+                    timeout=AGENT_RUN_TIMEOUT,
+                )
+            finally:
+                sys.modules.pop(mod_key, None)
+            if not isinstance(result, dict):
+                result = {"result": result}
             s.record_execution(result.get("execution_id", ""), agent_id, "SUCCESS", result=str(result))
             return JSONResponse(result)
         # Fallback: built-in agent (e.g. "coding", "research"). Route through
@@ -1300,7 +1317,7 @@ async def api_agent_run(agent_id: str, request: Request):
         if agent_id in getattr(orch, "_agents", {}):
             from app.models.task import Task
             t = Task.create(task or "hello", agent_name=agent_id)
-            t = await orch.run_task(t)
+            t = await asyncio.wait_for(orch.run_task(t), timeout=AGENT_RUN_TIMEOUT)
             return JSONResponse({
                 "agent_id": agent_id, "builtin": True,
                 "result": t.result, "success": t.status == "success",
@@ -1406,6 +1423,10 @@ async def api_tools_discover(request: Request):
         return JSONResponse({"error": str(e)}, status_code=500)
 
 
+MOON_AGENT_TIMEOUT = float(os.environ.get("MOON_AGENT_TIMEOUT", "120"))
+AGENT_RUN_TIMEOUT = float(os.environ.get("AGENT_RUN_TIMEOUT", "180"))
+
+
 @app.post("/api/moon-agent")
 async def api_moon_agent(request: Request):
     """External AI-agent integration endpoint.
@@ -1446,10 +1467,11 @@ async def api_moon_agent(request: Request):
 
         _log(f"moon_agent[{agent_name}] task={task[:60]}... model={model_override or 'default'}", "ok")
 
-        # Apply tool allowlist if requested
+        # Apply tool allowlist if requested, restoring the previous set afterwards so
+        # a single caller can't permanently narrow MOON-AI's toolset.
+        prev_enabled = getattr(getattr(orch, "_tools", None), "_enabled", None)
         if tools_requested and orch._tools is not None:
-            allowed = set(tools_requested)
-            orch._tools._enabled = allowed
+            orch._tools._enabled = set(tools_requested)
 
         # Use run_task for real tool execution + cognition loop + validation.
         # Model override is applied via a temporary settings swap (best-effort;
@@ -1461,9 +1483,14 @@ async def api_moon_agent(request: Request):
 
         try:
             t_task = Task.create(task, agent_name=agent_name)
-            result = await orch.run_task(t_task)
+            result = await asyncio.wait_for(
+                orch.run_task(t_task), timeout=MOON_AGENT_TIMEOUT
+            )
         finally:
-            # Always restore model setting
+            # Always restore tool allowlist + model setting so one caller
+            # cannot narrow MOON-AI's tools or model for the next request.
+            if prev_enabled is not None and orch._tools is not None:
+                orch._tools._enabled = prev_enabled
             if prev_model is not None and hasattr(orch._settings, "model_name"):
                 orch._settings.model_name = prev_model
 
@@ -1534,7 +1561,22 @@ async def api_tasks(request: Request):
         return Response("Unauthorized", status_code=401)
     from app.agent_factory.store import AgentStore
     rows = AgentStore().recent_audit(20)
-    return JSONResponse({"tasks": [{"action": r["action"], "detail": r["detail"]} for r in rows]})
+    total = len(rows)
+    try:
+        with AgentStore()._conn() as c:
+            total = int(c.execute("SELECT COUNT(*) FROM audit_events").fetchone()[0])
+    except Exception:  # noqa: BLE001
+        total = len(rows)
+    tasks = [
+        {
+            "name": r.get("action") or (r.get("detail") or "")[:80],
+            "owner": r.get("agent_id") or "auto",
+            "status": r.get("status") or "completed",
+            "detail": r.get("detail", ""),
+        }
+        for r in rows
+    ]
+    return JSONResponse({"total": total, "count": len(rows), "tasks": tasks})
 
 
 @app.get("/api/executions/{execution_id}")
@@ -2676,22 +2718,6 @@ try:
     # the browser UI (served at /cyclone) reaches MOON through CYCLONE's Node
     # server via: browser -> MOON /api/moon/* -> CYCLONE Node server -> MOON.
     app.include_router(get_moon_router(), prefix="/api")
-    _PUBLIC_PATHS.update(
-        {
-            "/cyclone/api",
-            "/cyclone/api/ai",
-            "/cyclone/api/fs",
-            "/cyclone/api/read",
-            "/cyclone/api/search",
-            "/cyclone/api/providers",
-            "/cyclone/api/agent-bindings",
-            "/cyclone/api/workflows",
-            "/cyclone/api/persistence",
-            "/cyclone/api/rollback",
-            "/cyclone/api/diff",
-            "/cyclone/api/write",
-        }
-    )
 except Exception as _cyclone_exc:  # pragma: no cover
     _CYCLONE_OK = False
     _CYCLONE_DIR = None

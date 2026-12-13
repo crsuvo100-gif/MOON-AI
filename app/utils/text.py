@@ -16,6 +16,7 @@ def chunk_text(text: str, max_chars: int = 1500) -> list[str]:
         else:
             if cur:
                 chunks.append(cur)
+                cur = ""
             # Hard-split very long paragraphs.
             while len(p) > max_chars:
                 chunks.append(p[:max_chars])

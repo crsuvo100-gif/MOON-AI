@@ -328,9 +328,19 @@ async def execute_graph(
                 sub.finished_at = time.time()
 
     if mode == ExecutionMode.SEQUENTIAL:
-        for sub in graph.all_tasks():
-            if sub.depends_on:
-                await _await_deps(graph, sub)
+        # Topological order: a task must never run before its dependencies,
+        # regardless of the order the graph was built in (spec 30).
+        by_id = {t.id: t for t in graph.all_tasks()}
+        for sub_id in graph.execution_order():
+            sub = by_id[sub_id]
+            if any(
+                by_id[d].status in ("failed", "skipped")
+                for d in sub.depends_on
+                if d in by_id
+            ):
+                sub.status = "skipped"
+                logger.warning("task '%s' skipped: dependency failed", sub.id)
+                continue
             if sub.status == "pending":
                 await _run(sub)
     else:

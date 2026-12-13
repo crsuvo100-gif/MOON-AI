@@ -37,6 +37,11 @@ class EmbeddingService:
         else:
             logger.info("EmbeddingService using deterministic offline fallback (dim=%d)", self.dim)
 
+    @property
+    def model_name(self) -> str:
+        """Model identifier used as part of the embedding cache key."""
+        return self._model_name or "offline"
+
     def _offline(self, text: str) -> list[float]:
         vec = [0.0] * self.dim
         # Deterministic bag-of-words hashing into the dim space.
