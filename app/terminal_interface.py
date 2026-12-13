@@ -468,6 +468,27 @@ async def _term_startup():
     _get_voice_engine()  # probe TTS availability at boot so MODE reflects truth
 
 
+@app.on_event("startup")
+async def _warm_health_endpoints() -> None:
+    """Boot the orchestrator and run full diagnostics once before serving.
+
+    The orchestrator is created lazily on the first /api/health call, and that
+    cold init (agent brains, tool registry, subsystem probes) can take longer
+    than a typical 15s container/load-balancer health timeout. The first
+    probe then dies with a client-canceled, empty 500 and a cancel-scope
+    traceback in the logs. Warm everything up here so the first external
+    health check is fast and returns a real JSON body. Warm-up failures must
+    never block startup -- the endpoint still works, just slower on first hit.
+    """
+    try:
+        orch = await _get_orchestrator()
+        await asyncio.wait_for(_run_diagnostics(orch), timeout=60)
+        logging.getLogger(__name__).info(
+            "health warmup complete: orchestrator ready, diagnostics ran")
+    except Exception as exc:  # noqa: BLE001 - warm-up must not block startup
+        logging.getLogger(__name__).warning("health warmup skipped: %s", exc)
+
+
 def _proc_uptime() -> float:
     try:
         return float(open("/proc/uptime").read().split()[0])
