@@ -87,6 +87,27 @@ plus the weekly schedule run. No Snyk token or Marketplace app is involved.
 - actions/checkout/setup-node on Node.js 20 are being forced to Node.js 24 (deprecation warning). Not blocking.
 - `.gitmodules` has a submodule path with no URL → checkout warning only; job still succeeds.
 
+## Root cause of the 4h image build (fixed locally, commit 2220334)
+
+The cancelled build (job 150822375353) was not failing — it was resolving.
+Its log shows pip enumerating metadata for *every* candidate version of
+accelerate (1.14 → 0.33), textual (8.2 → 7.3), huggingface_hub (1.1 → 0.30)
+and gradio (6.16 → 6.15) for ~2h50m with no progress, then the job timeout
+killed it. Cause: unconstrained ranges in requirements-optional.txt made the
+resolver backtrack across the whole version space.
+
+Fix: `requirements-optional.lock` — 199 pins for py3.11 / linux x86_64
+(wheels; generated with `uv pip compile --python-version 3.11
+--python-platform x86_64-manylinux_2_28`). Dockerfile now installs the lock
+instead of the loose file, with no `|| true` so failures are loud. PyAudio
+stays out (needs PortAudio headers + compiler, absent in python:3.11-slim);
+antlr4-python3-runtime and encodec are pure-Python sdists and build in
+seconds. Verified: the lock installs cleanly for py3.11 x86_64 (uv dry-run
+exit 0, real install of the two sdists OK).
+
+Remaining: the commit is local; the push to origin/main is waiting on the
+unattended push approval (see handoff), then re-run image-scan.yml.
+
 ## Ready for the next task
 
 State right now: clean tree, `main` at the retirement commit plus doc
