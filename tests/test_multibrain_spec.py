@@ -184,6 +184,38 @@ def test_execute_graph_dependency_order_respected() -> None:
     assert seen == ["a", "b", "c"]
 
 
+def test_execute_graph_sequential_respects_insertion_order() -> None:
+    """Regression: SEQUENTIAL must follow dependencies, not list order."""
+    seen: list[str] = []
+
+    async def _run(sub: SubTask) -> str:
+        seen.append(sub.id)
+        return "ok"
+
+    # "b" is listed first but depends on "a" — it must still run second.
+    g = TaskGraph([SubTask("b", "y", depends_on=["a"]), SubTask("a", "x")])
+    out = asyncio.run(
+        execute_graph(g, run_task=_run, max_concurrency=1, mode=ExecutionMode.SEQUENTIAL)
+    )
+    assert seen == ["a", "b"]
+    assert out["mode"] == "sequential"
+
+
+def test_execute_graph_sequential_skips_failed_dependent() -> None:
+    async def _run(sub: SubTask) -> str:
+        if sub.id == "a":
+            raise RuntimeError("boom")
+        return "ok"
+
+    g = TaskGraph([SubTask("b", "y", depends_on=["a"]), SubTask("a", "x")])
+    out = asyncio.run(
+        execute_graph(g, run_task=_run, max_concurrency=1, mode=ExecutionMode.SEQUENTIAL)
+    )
+    statuses = {t["id"]: t["status"] for t in out["tasks"]}
+    assert statuses["a"] == "failed"
+    assert statuses["b"] == "skipped"
+
+
 def test_execute_graph_skips_dependents_of_failure() -> None:
     async def _run(sub: SubTask) -> str:
         if sub.id == "a":
