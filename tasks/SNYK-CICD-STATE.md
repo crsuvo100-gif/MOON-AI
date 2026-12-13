@@ -105,8 +105,17 @@ antlr4-python3-runtime and encodec are pure-Python sdists and build in
 seconds. Verified: the lock installs cleanly for py3.11 x86_64 (uv dry-run
 exit 0, real install of the two sdists OK).
 
-Remaining: the commit is local; the push to origin/main is waiting on the
-unattended push approval (see handoff), then re-run image-scan.yml.
+Push done (2bb18a3 on origin/main).
+
+## Verification (run 49083094799, success, 2026-12-13 07:41–07:50Z)
+
+Pushed to origin/main as 2bb18a3; image-scan.yml dispatched on that SHA.
+Build image step: 6m45s total — pip resolved and installed all 199 lock
+pins in ~88s (07:41:56 → 07:43:45), including the 5 source builds
+(antlr4, encodec, langdetect, srt, transformers-stream-generator — all
+pure Python, ~1s each), then `pip install -e .` (~15s). Trivy scan
+1m55s. Job success. The 4h timeout backtrack is gone; the build now
+completes in under 7 minutes.
 
 ## Ready for the next task
 
