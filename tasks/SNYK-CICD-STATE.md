@@ -172,9 +172,18 @@ to boot in production when `MOON_TERMINAL_TOKEN` is unset or under 16 chars
 explicitly open/local-only — so never expose the app beyond localhost while
 `ENVIRONMENT` is not `production`.
 
+## Final local smoke with the token (this round)
+
+- `:8799`, repo `.venv`, `MOON_TERMINAL_TOKEN` exported from `.env`:
+  - `/health` → 200 `{"status":"ok"}`
+  - `/api/health` → 200 **HEALTHY, 11/11 OK** (Agent brains 41, tools 44, KB 729 docs / 88,911 vectors, 38 episodes, advanced memory OK, lock unlocked)
+  - `/ui` → **401 without** `Authorization: Bearer`, **200 / 18,045 B / "moon" with** it — `/ui` is bearer-guarded, so the earlier 401 was the token guard, not a missing route
+- One transient **503 DEGRADED (`9/11`, `CPU 99.0% / RAM 84.7%`)** while this 4 GB sandbox was saturated (browser/CHROME, the old MOON checkout app, hermes, two uvicorn instances); it returned 11/11 once load settled. Environmental, not an app regression
+- `:8777` cannot host the repo app right now: a supervised service from `/home/meow/Projects/MOON` (old checkout, different code — `/health` 404) rebinds it after every kill. Stop that service, or run MOON-AI on another port (8799 verified)
+
 ## Ready for the next task
 
-State right now: clean tree, `main` at `c5aa460` (ledger entries only; app
+State right now: clean tree, `main` at this commit (ledger only; app
 and workflow unchanged since `b143799`) plus this ledger entry, `ci.yml` green,
 `dependency-scan.yml` jobs green,
 image-scan runs `49127512951` (b143799) and `49084285480` (99a1eb2) both
