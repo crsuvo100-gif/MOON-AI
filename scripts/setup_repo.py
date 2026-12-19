@@ -180,7 +180,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--target",
-        default=str(Path.cwd() / "MOON-AI"),
+        default=(str(Path.cwd()) if (Path.cwd() / "pyproject.toml").is_file() else str(Path.cwd() / "MOON-AI")),
         help="Directory to clone into (default: ./MOON-AI)",
     )
     parser.add_argument(
