@@ -6,7 +6,7 @@ carry no secrets; every API endpoint — including CYCLONE's /cyclone/api/*
 read/exec primitives — stays token-gated.
 """
 
-PUBLIC_PATHS = {"/api/health", "/health", "/openapi.json", "/docs", "/redoc"}
+PUBLIC_PATHS = {"/api/health", "/health", "/openapi.json", "/docs", "/redoc", "/favicon.ico"}
 
 HUD_PUBLIC_PATHS = {"/hud", "/hud/", "/hud.html", "/theme.json"}
 
