@@ -37,12 +37,15 @@ class MemoryHealthService:
     """Aggregates health across every memory component (spec 50)."""
 
     def __init__(self, *, manager: Any = None, context_engine: Any = None,
-                 cloud: Any = None, sync: Any = None) -> None:
+                 cloud: Any = None, sync: Any = None,
+                 embeddings: Any = None) -> None:
         self._manager = manager
         self._context = context_engine
         self._cloud = cloud
         self._sync = sync
+        self._embeddings = embeddings
         self._last_sync: float | None = None
+        self._embed_cache: tuple[float, dict[str, Any] | None] = (0.0, None)
 
     def note_sync(self, when: float | None = None) -> None:
         self._last_sync = when or time.time()
@@ -71,7 +74,17 @@ class MemoryHealthService:
                 return {"status": "DEGRADED", "detail":
                         "no embedding provider -- keyword/hybrid search active (spec 58)"}
             n = store.size if store is not None and hasattr(store, "size") else "?"
-            return {"status": "ONLINE", "detail": {"vectors": n}}
+            dim = None
+            if store is not None:
+                dim = getattr(store, "dim", None) or getattr(store, "_dim", None)
+            detail: dict[str, Any] = {"vectors": n}
+            if dim is not None:
+                detail["dim"] = dim
+            embs = self._embeddings
+            if dim is not None and embs is not None and getattr(embs, "dim", None) not in (None, dim):
+                return {"status": "DEGRADED",
+                        "detail": f"dimension mismatch: store {dim} vs embeddings {embs.dim}"}
+            return {"status": "ONLINE", "detail": detail}
         except Exception as exc:  # noqa: BLE001
             return {"status": "ERROR", "detail": str(exc)}
 
@@ -104,6 +117,17 @@ class MemoryHealthService:
                 "last_sync": self._last_sync}
 
     def _probe_embedding(self) -> dict[str, Any]:
+        # Real endpoint probe (cached ~10s) when the service is wired in;
+        # otherwise fall back to checking that a retriever has an embed fn.
+        if self._embeddings is not None:
+            now = time.time()
+            if now - self._embed_cache[0] >= 10:
+                try:
+                    self._embed_cache = (now, self._embeddings.health_sync())
+                except Exception as exc:  # noqa: BLE001
+                    self._embed_cache = (now, {"status": "ERROR",
+                                               "detail": str(exc)})
+            return self._embed_cache[1] or {"status": "UNKNOWN"}
         if self._manager is None:
             return {"status": "UNKNOWN"}
         try:
