@@ -30,7 +30,7 @@ from typing import Any
 
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware as _CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 from app.api.errors import install_error_handlers
@@ -127,6 +127,10 @@ async def ui_theme():
     if not _THEME_RESOURCE.is_file():
         return JSONResponse({"error": "theme not deployed"}, status_code=404)
     return JSONResponse(json.loads(_THEME_RESOURCE.read_text(encoding="utf-8")))
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def ui_favicon():
+    return Response(status_code=204)
 
 @app.get("/hud")
 @app.get("/hud/")
@@ -1548,7 +1552,13 @@ async def api_knowledge_search(q: str = "", request: Request = None) -> Any:  # 
             return JSONResponse({"query": q, "results": [],
                                   "note": "knowledge base not initialised in this runtime"})
         res = await kb.search(q, top_k=5) if hasattr(kb, "search") else []
-        return JSONResponse({"query": q, "results": [str(r)[:200] for r in (res or [])]})
+        out = []
+        for r in (res or []):
+            if isinstance(r, dict):
+                out.append(r)
+            else:
+                out.append({"result": str(r)[:500]})
+        return JSONResponse({"query": q, "results": out})
     except Exception as e:  # noqa: BLE001
         return JSONResponse({"error": str(e)}, status_code=500)
 
@@ -1836,7 +1846,7 @@ def _bump_brain_stats(tier: str, aspect: str | None = None, agent_id: str | None
 @app.websocket("/ws")
 async def ws_endpoint(ws: WebSocket):
     # Authorization gate for remote exposure: require Bearer token when set.
-    if TERMINAL_TOKEN and not _token_ok(ws):
+    if TERMINAL_TOKEN and not (_token_ok(ws) or ws.query_params.get("token") == TERMINAL_TOKEN):
         await ws.close(code=1008, reason="unauthorized")
         return
     await ws.accept()
@@ -2624,7 +2634,7 @@ async def ws_agent(ws: WebSocket, agent_id: str):
     agent (factory-created, builtin, or spec40). Reuses the existing EventBus;
     does not create a parallel bus. Non-destructive.
     """
-    if TERMINAL_TOKEN and not _token_ok(ws):
+    if TERMINAL_TOKEN and not (_token_ok(ws) or ws.query_params.get("token") == TERMINAL_TOKEN):
         await ws.close(code=1008, reason="unauthorized")
         return
     await ws.accept()
@@ -2670,7 +2680,7 @@ async def ws_events(ws: WebSocket):
     /api/events and the HUD EVENTS timeline) to any subscriber. Additive: reuses
     the existing event mechanism; does not create a parallel bus.
     """
-    if TERMINAL_TOKEN and not _token_ok(ws):
+    if TERMINAL_TOKEN and not (_token_ok(ws) or ws.query_params.get("token") == TERMINAL_TOKEN):
         await ws.close(code=1008, reason="unauthorized")
         return
     await ws.accept()

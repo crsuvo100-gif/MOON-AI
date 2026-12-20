@@ -243,15 +243,19 @@ function empty(el){while(el.firstChild) el.removeChild(el.firstChild);}
 /* === Refresh / polling === */
 async function refresh(){
   try{
-    const d=await api('/api/v1/info');
+    const d=await api('/api/health');
     if(d.schema_version && d.schema_version!=='n/a') document.title='MOON-AI — '+d.schema_version;
   }catch(e){}
   try{
-    const [agents,stats]=await Promise.all([api('/api/agents'),api('/api/health')]);
+    const [agents,health,mem]=await Promise.all([api('/api/agents'),api('/api/health'),api('/api/memory/health')]);
     chip('agent', agents?.count||0);
-    chip('tool', stats?.components?.tools||0);
-    chip('llm', stats?.components?.llm||'offline');
-    chip('mem', stats?.components?.memory||'offline');
+    const checks=(health?.checks)||[];
+    const toolCheck=checks.find(c=>/tool registry/i.test(c.name||''));
+    const toolMatch=toolCheck?/([\d]+)\s*tools/.exec(toolCheck.detail||''):null;
+    chip('tool', toolMatch?Number(toolMatch[1]):'?');
+    chip('llm', health?.status==='HEALTHY'?'online':'offline');
+    const memOk=mem && mem.components?.vector_memory?.status==='ONLINE' && mem.components?.embedding_provider?.status==='ONLINE';
+    chip('mem', memOk?'online':(mem?.components?.local_db?.status==='ONLINE'?'degraded':'offline'));
     $('#core-status').textContent='online';
     $('#orb-status').textContent='NEURAL CORE · ACTIVE';
   }catch(e){}
@@ -325,10 +329,12 @@ async function sendCmd(text){
   line.innerHTML='<b>$</b> <i>'+esc(inp.value)+'</i>';
   $('#chat').appendChild(line);
   const res=await api('/api/cmd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:inp.value})}).catch(()=>({}));
-  if(res && res.ok && res.result){
+  if(res){
+    const out=(res.output??res.result??'');
+    const tail=(res.exit===0?'':`(exit ${res.exit})`);
     const r2=document.createElement('div');
     r2.className='line'; r2.style.padding='4px 0';
-    r2.textContent='  -> '+(res.result||'ok');
+    r2.textContent='  -> '+(String(out).trim()||'(no output)')+tail;
     $('#chat').appendChild(r2);
   }
   inp.value='';
@@ -349,8 +355,10 @@ var handleWheel=function(){};
 document.addEventListener('mousedown',()=>{mouseDown=true;});
 document.addEventListener('mousemove',e=>{if(mouseDown){e.preventDefault();document.body.scrollLeft-=e.movementX;document.documentElement.scrollLeft-=e.movementX;}});
 document.addEventListener('mouseup',()=>{mouseDown=false;});
-$('#darken').addEventListener('click',()=>{$('#darken').style.display='none';});
-$('#alright').addEventListener('click',()=>{$('#darken').style.display='none';});
+function dismissUnlock(){ try{localStorage.setItem('moon_unlocked','1');}catch(e){} $('#darken').style.display='none'; }
+$('#darken').addEventListener('click',dismissUnlock);
+$('#alright').addEventListener('click',dismissUnlock);
+if(localStorage.getItem('moon_unlocked')==='1'){ $('#darken').style.display='none'; }
 
 document.getElementById('fit').addEventListener('click',()=>{
   const m=$('#main');
@@ -369,13 +377,20 @@ document.getElementById('mute').addEventListener('click',()=>{
 (function(){
   try{
     if(window.WebSocket){
-      const ws=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/ws');
-      ws.onmessage=function(e){const d=JSON.parse(e.data);const ev=d.event||'';const t=d.timestamp||'';
+      const tok=(localStorage.getItem('moon_token')||'');
+      const wsUrl=(location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/ws'+(tok?('?token='+encodeURIComponent(tok)):'');
+      let wsAttempts=0;
+      const connectWS=()=>{ const ws=new WebSocket(wsUrl); ws.onopen=()=>{ wsAttempts=0; };
+      ws.onmessage=function(e){let d; try{d=JSON.parse(e.data);}catch(_) {return;} const ev=d.event||d.event_type||d.type||''; const t=d.timestamp||d.ts||'';
         const line=document.createElement('div');
         line.className='line'; line.style.padding='3px 0';
         line.innerHTML='<b style="color:'+(d.level==='ERROR'?'var(--danger)':d.level==='WARN'?'var(--pulse)':'var(--muted)')+'">'+esc(ev)+'</b> <i>'+esc(t)+'</i>';
         if(state.announcing) $('#events').appendChild(line);
+        };
+        ws.onclose=()=>{ setTimeout(connectWS, Math.min(15000, 1000*Math.pow(2,++wsAttempts))); };
+        ws.onerror=()=>{ try{ ws.close(); }catch(_){} };
       };
+      connectWS();
     }
   }catch(e){}
 })();
