@@ -172,6 +172,54 @@ class Voice:
         except Exception:  # noqa: BLE001
             return False
 
+    def transcribe_file(self, path: str | Path, *, sample_rate: int = 16000) -> str | None:
+        """Transcribe an audio file (WAV/FLAC/OGG/...) with the offline Vosk model.
+
+        Converts the input to 16 kHz mono 16-bit PCM first (via SoX) so any
+        supported container/format works. Returns the transcript, or None when
+        STT is unavailable or transcription fails.
+        """
+        if not self.stt_available():
+            logger.info("file transcription unavailable (install vosk + VOSK_MODEL_DIR)")
+            return None
+        src = Path(path)
+        if not src.is_file():
+            logger.warning("transcribe: file not found: %s", src)
+            return None
+        try:
+            import json
+            import wave
+
+            import vosk
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("file transcription deps missing: %s", exc)
+            return None
+        fd, converted = tempfile.mkstemp(suffix=".wav")
+        os.close(fd)
+        try:
+            conv = subprocess.run(
+                ["sox", str(src), "-r", str(sample_rate), "-c", "1",
+                 "-b", "16", "-e", "signed", converted],
+                capture_output=True, text=True,
+            )
+            if conv.returncode != 0:
+                logger.warning("transcribe: sox convert failed: %s",
+                               conv.stderr.strip()[:200])
+                return None
+            recog = vosk.KaldiRecognizer(vosk.Model(self._vosk_model), sample_rate)
+            with wave.open(converted, "rb") as wf:
+                data = wf.readframes(wf.getnframes())
+            recog.AcceptWaveform(data)
+            res = recog.FinalResult()
+            if isinstance(res, str):
+                res = json.loads(res)
+            return res.get("text", "") or None
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("file transcription failed: %s", exc)
+            return None
+        finally:
+            Path(converted).unlink(missing_ok=True)
+
     def transcribe_mic(self, *, seconds: int = 5, device: int | None = None) -> str | None:
         """Capture `seconds` of microphone audio and return the transcript.
 
