@@ -529,4 +529,22 @@ class VoiceEngine:
         from app.voice import Voice
 
         v = Voice(preset=preset if preset in ("seductive", "warm", "crystal", "default") else "default")
-        return await v.speak(text)
+        path = await v.speak(text)
+        if not path:
+            return None
+        # espeak/SoX output is quiet; peak-normalize so the fallback is usable.
+        import numpy as np
+        from scipy.io import wavfile  # type: ignore
+
+        sr, audio = wavfile.read(path)
+        audio = np.asarray(audio)
+        if audio.dtype.kind in "iu":
+            info = np.iinfo(audio.dtype)
+            audio = audio.astype(np.float32) / max(1, abs(info.max))
+        else:
+            audio = audio.astype(np.float32)
+        peak = float(np.max(np.abs(audio))) if audio.size else 0.0
+        if peak > 0:
+            audio = audio * (0.95 / peak)
+        wavfile.write(path, sr, audio)
+        return path
