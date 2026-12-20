@@ -2796,6 +2796,9 @@ async def _tool_ssh_client(args: dict) -> dict:
 
         client.connect(**connect_kwargs)
         transport = client.get_transport()
+        if transport is None:
+            client.close()
+            return {"error": "SSH transport unavailable", "host": host}
 
         if action == "connect":
             return {"status": "connected", "host": host, "port": port, "username": username}

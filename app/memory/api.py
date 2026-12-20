@@ -59,7 +59,10 @@ async def memory_health() -> JSONResponse:
         from app.memory.health import MemoryHealthService
 
         m = _get_manager()
-        rep = MemoryHealthService(manager=m).check()
+        rep = MemoryHealthService(
+            manager=m,
+            embeddings=getattr(m, "_embedding_service", None),
+        ).check()
         return JSONResponse(rep.to_dict())
     except Exception as exc:  # noqa: BLE001
         logger.warning("memory health failed: %s", exc)

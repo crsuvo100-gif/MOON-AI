@@ -49,6 +49,7 @@ class CognitiveMemoryManager:
         self._pipeline = CandidatePipeline()
         self._policy = MemoryPolicyEngine()
         self._retriever = HybridRetriever(embed_fn=embed_fn, vector_store=vector_store)
+        self._embedding_service: Any = None
         self._cache = RetrievalCache()
         self._device_id = device_id or self._load_device_id()
         self._project_id = project_id
