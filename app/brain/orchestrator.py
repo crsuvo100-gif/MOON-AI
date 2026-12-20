@@ -371,11 +371,18 @@ class Orchestrator:
                 provider=NullCloudProvider(),
                 device_id=self._cognitive_memory.device_id,
             )
+            self._cognitive_memory._embedding_service = self._embeddings  # type: ignore[attr-defined]
             self._memory_health = MemoryHealthService(
                 manager=self._cognitive_memory,
                 context_engine=self._context_engine,
                 sync=self._sync_engine,
+                embeddings=self._embeddings,
             )
+            try:
+                from app.memory.api import set_manager as _inject_memory_manager
+                _inject_memory_manager(self._cognitive_memory)
+            except Exception:  # noqa: BLE001
+                logger.debug("memory manager injection skipped")
             logger.info("Cognitive memory initialized (device=%s)", self._cognitive_memory.device_id)
         except Exception as exc:  # noqa: BLE001
             logger.warning(

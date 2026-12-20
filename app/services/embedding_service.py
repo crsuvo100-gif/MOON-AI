@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+from typing import Any
 
 from app.config.logging import get_logger
 
@@ -73,3 +74,26 @@ class EmbeddingService:
 
     async def embed_many(self, texts: list[str]) -> list[list[float]]:
         return [await self.embed(t) for t in texts]
+
+    def health_sync(self, timeout: float = 2.0) -> dict[str, Any]:
+        """Real endpoint + dimension probe (sync, for the health check)."""
+        if not self.enabled:
+            return {"status": "UNAVAILABLE",
+                    "detail": "embeddings disabled (offline fallback)"}
+        try:
+            import httpx
+
+            with httpx.Client(base_url=self._base_url, timeout=timeout) as c:
+                r = c.post(
+                    "/embeddings",
+                    json={"model": self._model_name, "input": "moon health probe"},
+                    headers={"Authorization": f"Bearer {self._api_key}"},
+                )
+                r.raise_for_status()
+                vec = r.json()["data"][0]["embedding"]
+            if len(vec) != self.dim:
+                return {"status": "DEGRADED",
+                        "detail": f"embedding dimension {len(vec)} != configured {self.dim}"}
+            return {"status": "ONLINE", "dim": len(vec), "base_url": self._base_url}
+        except Exception as exc:  # noqa: BLE001
+            return {"status": "DEGRADED", "detail": f"embedding probe failed: {exc}"}
