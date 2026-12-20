@@ -39,7 +39,7 @@ pypdf>=4.2
 # install on 3.13. On a py3.11 venv, `pip install TTS` also enables cloning.
 f5-tts>=1.2.0
 openai>=2.53
-vosk>=0.3
+vosk>=0.3.45
 pyaudio>=0.2.14
 
 # Runtime extras moved from requirements.txt (optional; degraded gracefully):
