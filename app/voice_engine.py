@@ -451,11 +451,17 @@ class VoiceEngine:
         audio, sr = k.create(text, voice=voice, speed=1.0)
         import numpy as np
 
+        audio = np.asarray(audio, dtype=np.float32)
+        peak = float(np.max(np.abs(audio))) if audio.size else 0.0
+        if peak > 0:
+            # Kokoro-ONNX emits a quiet signal; normalize peak to 0.95 so the
+            # clip is usable for playback and downstream STT.
+            audio = audio * (0.95 / peak)
         fd, out = tempfile.mkstemp(suffix=".wav")
         os.close(fd)
         from scipy.io import wavfile  # type: ignore
 
-        wavfile.write(out, sr, np.array(audio))
+        wavfile.write(out, sr, audio)
         return out
 
     def _xtts_speak(self, text: str, spec: dict, clone_sample: str | None) -> str | None:
