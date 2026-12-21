@@ -7,6 +7,7 @@ retrieval, isolation, shared memory, commands, cache.
 from __future__ import annotations
 
 import time
+from typing import Any, cast
 
 import pytest
 
@@ -35,6 +36,8 @@ from app.memory.retrieval import (
 )
 from app.memory.security import detect_secret, sanitize
 from app.memory.store import LocalMemoryStore
+from app.memory.vector_store import InMemoryVectorStore
+from app.services.embedding_service import EmbeddingService
 
 
 @pytest.fixture()
@@ -184,6 +187,34 @@ def test_hybrid_ranking_prefers_relevant_and_recent() -> None:
     ]
     hits = HybridRetriever().search("qwen models", recs, top_k=2, project_id="MOON-AI")
     assert hits and "qwen" in hits[0].record.content
+
+
+def test_hybrid_retriever_uses_sync_embed() -> None:
+    emb = EmbeddingService(dim=64, enabled=False)
+    store = InMemoryVectorStore()
+    relevant = MemoryRecord(
+        content="MOON-AI uses qwen models for inference",
+        scope=Scope.PROJECT, project_id="MOON-AI",
+        importance=Importance.HIGH, confidence=0.9)
+    unrelated = MemoryRecord(
+        content="unrelated cafeteria menu note",
+        scope=Scope.GLOBAL, importance=Importance.LOW, confidence=0.4)
+    for rec in (relevant, unrelated):
+        store.add(rec.memory_id, emb.embed_sync(rec.content), {})
+
+    retriever = HybridRetriever(embed_fn=emb.embed_sync, vector_store=store)
+    hits = retriever.search("qwen models inference", [relevant, unrelated], top_k=2)
+    assert hits
+    assert hits[0].record.memory_id == relevant.memory_id
+    assert hits[0].parts["semantic"] > 0
+
+
+def test_hybrid_retriever_rejects_async_embed() -> None:
+    async def embed(text: str) -> list[float]:
+        return [0.1, 0.2, 0.3]
+
+    retriever = HybridRetriever(embed_fn=cast(Any, embed), vector_store=InMemoryVectorStore())
+    assert retriever._embed is None
 
 
 def test_agent_isolation_fails_closed() -> None:
