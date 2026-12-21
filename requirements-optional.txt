@@ -57,4 +57,4 @@ pandas>=2.0
 pytest-cov>=7.1.0
 ruff>=0.17.8
 mypy>=2.5.0
-textual>=0.80
+textual>=8.2.8
