@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.voice import Voice
+from app.voice import FEMALE_PRESETS, Voice
 
 
 @pytest.mark.asyncio
@@ -141,3 +141,11 @@ def test_female_tts_output_is_peak_normalized():
         assert peak > 0.5, f"TTS output too quiet for downstream STT: peak={peak:.3f}"
     finally:
         Path(out).unlink(missing_ok=True)
+
+
+@pytest.mark.parametrize("name", ["seductive", "warm", "crystal", "default"])
+def test_female_presets_keep_audio_stt_friendly(name):
+    preset = FEMALE_PRESETS[name]
+    assert preset["pitch_hz"] == 0
+    assert preset["chorus"] is False
+    assert preset["reverb"] == 0.0

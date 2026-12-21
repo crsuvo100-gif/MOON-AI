@@ -5,12 +5,14 @@ Female voice design
 MOON-AI speaks with a warm, clearly-FEMALE voice. The pipeline:
   1. espeak-ng synthesises with an explicit *female* voice (f5, raised pitch,
      softer intonation) -- espeak's voice 5 is its female preset.
-  2. SoX reshapes the timbre into an attractive, intimate tone:
-       - `pitch`   : raises overall pitch (female register)
-       - `bass -f`  : trims hiss / adds body so it is not thin/robotic
-       - `treble`   : gentle air/presence
-       - `chorus`   : subtle stereo width for a fuller, "studio" feel
-       - `reverb`   : a touch of room so it is not dry
+  2. SoX shapes the timbre with gentle body/air shaping:
+       - `bass`   : adds body so it is not thin/robotic
+       - `treble` : gentle air/presence
+       - `compand`: light compression
+     Pitch shifting, chorus and reverb are intentionally left off: they made
+     the clip sound more processed but destroyed intelligibility for downstream
+     STT (Vosk returned nonsense). The final WAV is peak-normalized to 0.95 so
+     playback and STT both work.
   The exact numbers are tuned in FemaleVoicePresets and can be overridden.
 
 Speech-to-text (dictation)
@@ -36,15 +38,16 @@ _MAX_TTS_TEXT_CHARS = 2_000
 _MAX_VOICE_FILE_BYTES = 20 * 1024 * 1024
 
 
-# Aesthetic "world's most attractive female voice" tuning.
-# pitch_hz  : SoX pitch shift in cents-ish Hz (positive = higher = more feminine)
+# Voice tuning. Keep pitch at 0 and chorus/reverb off: those effects make
+# the clip sound more processed but destroy Vosk intelligibility. espeak's
+# f5 voice already provides the female character.
 # formant   : `bass` gain (dB) for body/roundness
 # air       : `treble` gain (dB) for breathy presence
 FEMALE_PRESETS: dict[str, dict] = {
-    "seductive":  {"pitch_hz": 280, "formant": 2.5, "air": 2.0, "chorus": True,  "reverb": 0.12},
-    "warm":       {"pitch_hz": 220, "formant": 3.0, "air": 1.2, "chorus": True,  "reverb": 0.08},
-    "crystal":    {"pitch_hz": 340, "formant": 1.5, "air": 3.0, "chorus": False, "reverb": 0.04},
-    "default":    {"pitch_hz": 260, "formant": 2.5, "air": 1.8, "chorus": True,  "reverb": 0.10},
+    "seductive":  {"pitch_hz": 0, "formant": 2.5, "air": 2.0, "chorus": False, "reverb": 0.0},
+    "warm":       {"pitch_hz": 0, "formant": 3.0, "air": 1.2, "chorus": False, "reverb": 0.0},
+    "crystal":    {"pitch_hz": 0, "formant": 1.5, "air": 3.0, "chorus": False, "reverb": 0.0},
+    "default":    {"pitch_hz": 0, "formant": 2.5, "air": 1.8, "chorus": False, "reverb": 0.0},
 }
 
 
