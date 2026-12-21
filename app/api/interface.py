@@ -26,6 +26,9 @@ app/terminal_interface.py (same gate as /api/health, /api/brain-status).
 """
 from __future__ import annotations
 
+import logging
+import os
+import tempfile
 from pathlib import Path
 
 try:  # Python 3.11+
@@ -33,10 +36,12 @@ try:  # Python 3.11+
 except ModuleNotFoundError:  # Python 3.10
     import tomli as tomllib  # type: ignore[no-redef]
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, File, Request, UploadFile
 from fastapi.responses import JSONResponse
 
 from app.config.settings import get_settings
+
+logger = logging.getLogger(__name__)
 
 
 # ---- version: read from the project manifest, not a stale constant ---------
@@ -316,5 +321,35 @@ def get_interface_router():
         if not _auth_ok(dict(request.headers)):
             return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
         return JSONResponse(_version())
+
+    # POST /transcribe
+    @router.post("/transcribe")
+    async def transcribe(request: Request, file: UploadFile = File(...)):
+        if not _auth_ok(dict(request.headers)):
+            return JSONResponse({"error": "Unauthorized", "status": 401}, status_code=401)
+        tmp_path = None
+        try:
+            from app.voice import Voice  # lazy: optional vosk dependency
+
+            suffix = Path(file.filename or "audio.wav").suffix or ".wav"
+            fd, tmp_path = tempfile.mkstemp(suffix=suffix)
+            os.close(fd)
+            with open(tmp_path, "wb") as fh:
+                while True:
+                    chunk = await file.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    fh.write(chunk)
+            text = Voice().transcribe_file(tmp_path)
+            return JSONResponse({"transcript": text or "", "filename": file.filename})
+        except Exception:  # noqa: BLE001
+            logger.exception("transcription failed for %s", file.filename)
+            return JSONResponse(
+                {"error": "Transcription failed", "status": 500}, status_code=500
+            )
+        finally:
+            if tmp_path:
+                Path(tmp_path).unlink(missing_ok=True)
+            await file.close()
 
     return router
