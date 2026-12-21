@@ -1,8 +1,11 @@
+import array
 import json
 import os
+import shutil
 import sys
 import tempfile
 import types
+import wave
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -113,3 +116,28 @@ def test_vosk_transcription_finalizes_audio_and_cleans_up(monkeypatch, tmp_path)
     assert resources == {"stopped": True, "closed": True, "terminated": True}
     assert len(wav_files) == 1
     assert not os.path.exists(wav_files[0])
+
+
+def _peak_amplitude(path: Path) -> float:
+    with wave.open(str(path), "rb") as wf:
+        frames = wf.readframes(wf.getnframes())
+        width = wf.getsampwidth()
+    if width != 2:
+        return 0.0
+    samples = array.array("h", frames)
+    return max((abs(sample) for sample in samples), default=0) / 32768
+
+
+@pytest.mark.skipif(
+    shutil.which("espeak-ng") is None or shutil.which("sox") is None,
+    reason="needs espeak-ng and sox",
+)
+def test_female_tts_output_is_peak_normalized():
+    voice = Voice()
+    out = voice._female_speak("MOON voice normalization test.")
+    assert out is not None
+    try:
+        peak = _peak_amplitude(Path(out))
+        assert peak > 0.5, f"TTS output too quiet for downstream STT: peak={peak:.3f}"
+    finally:
+        Path(out).unlink(missing_ok=True)
