@@ -10,6 +10,8 @@ verified persistent memory.
 
 from __future__ import annotations
 
+import inspect
+import logging
 import math
 import re
 import time
@@ -18,6 +20,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.memory.record import Importance, MemoryRecord, Scope
+
+logger = logging.getLogger(__name__)
 
 _IMPORTANCE_W = {
     Importance.CRITICAL: 1.0, Importance.HIGH: 0.8, Importance.MEDIUM: 0.55,
@@ -100,6 +104,11 @@ class HybridRetriever:
                  vector_store: Any = None) -> None:
         self._w = dict(weights or DEFAULT_WEIGHTS)
         self._embed = embed_fn
+        if inspect.iscoroutinefunction(self._embed):
+            logger.warning(
+                "HybridRetriever received an async embed function; semantic "
+                "scoring disabled (use EmbeddingService.embed_sync).")
+            self._embed = None
         self._vectors = vector_store
 
     # -- semantic (spec 19) ---------------------------------------------

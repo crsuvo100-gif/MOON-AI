@@ -362,7 +362,7 @@ class Orchestrator:
             from app.memory.health import MemoryHealthService
             from app.memory.sync import NullCloudProvider, SyncEngine
             self._cognitive_memory = CognitiveMemoryManager(
-                embed_fn=self._embeddings.embed if self._embeddings else None,
+                embed_fn=self._embeddings.embed_sync if self._embeddings else None,
                 vector_store=store,
             )
             self._context_engine = ContextEngine()

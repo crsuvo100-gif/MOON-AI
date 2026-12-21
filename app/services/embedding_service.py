@@ -75,6 +75,25 @@ class EmbeddingService:
     async def embed_many(self, texts: list[str]) -> list[list[float]]:
         return [await self.embed(t) for t in texts]
 
+    def embed_sync(self, text: str) -> list[float]:
+        """Synchronous embedding for sync callers (e.g. the hybrid retriever)."""
+        if not self.enabled:
+            return self._offline(text)
+        try:
+            import httpx
+
+            with httpx.Client(base_url=self._base_url, timeout=30) as c:
+                r = c.post(
+                    "/embeddings",
+                    json={"model": self._model_name, "input": text},
+                    headers={"Authorization": f"Bearer {self._api_key}"},
+                )
+                r.raise_for_status()
+                return r.json()["data"][0]["embedding"]
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Embedding endpoint failed, using offline fallback: %s", exc)
+            return self._offline(text)
+
     def health_sync(self, timeout: float = 2.0) -> dict[str, Any]:
         """Real endpoint + dimension probe (sync, for the health check)."""
         if not self.enabled:
