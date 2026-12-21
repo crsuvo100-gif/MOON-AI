@@ -55,6 +55,6 @@ pandas>=2.0
 
 # Quality extras
 pytest-cov>=7.1.0
-ruff>=0.16
+ruff>=0.17.8
 mypy>=2.5.0
 textual>=0.80
