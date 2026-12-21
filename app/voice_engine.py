@@ -457,11 +457,19 @@ class VoiceEngine:
             # Kokoro-ONNX emits a quiet signal; normalize peak to 0.95 so the
             # clip is usable for playback and downstream STT.
             audio = audio * (0.95 / peak)
+        # Vosk needs 16 kHz mono 16-bit PCM; Kokoro emits float32 at 24 kHz.
+        if sr != 16000:
+            from scipy.signal import resample_poly  # type: ignore
+
+            audio = resample_poly(audio, 16000, sr).astype(np.float32)
+            sr = 16000
+        pcm = np.clip(audio, -1.0, 1.0)
+        pcm = (pcm * 32767).astype(np.int16)
         fd, out = tempfile.mkstemp(suffix=".wav")
         os.close(fd)
         from scipy.io import wavfile  # type: ignore
 
-        wavfile.write(out, sr, audio)
+        wavfile.write(out, sr, pcm)
         return out
 
     def _xtts_speak(self, text: str, spec: dict, clone_sample: str | None) -> str | None:
