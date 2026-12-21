@@ -132,6 +132,9 @@ class Voice:
             if preset["reverb"]:
                 sox_cmd += ["reverb", "-w", str(preset["reverb"])]
             sox_cmd += ["gain", "-1"]
+            # Peak-normalize: the effects chain can attenuate the signal, and
+            # a quiet file breaks downstream STT (and is unpleasant to play).
+            sox_cmd += ["norm", "0.95"]
             try:
                 sox_result = subprocess.run(
                     sox_cmd,
