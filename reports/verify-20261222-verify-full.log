@@ -1,0 +1,179 @@
+[arrange] project folder layout verified (nothing removed)
+--- MOON-AI top-level layout ---
+./acceptance_report.json
+./agent
+./AGENT_CONNECTIVITY.md
+./AGENTS.md
+./app
+./apps
+./ARCHITECTURE.md
+./archive
+./audit
+./BACKUP_AND_RECOVERY.md
+./capabilities
+./capability_digital_twin.md
+./CHANGELOG.md
+./.claude
+./.claude-plugin
+./cli.py
+./CLOUD_MODE.md
+./CODE_OF_CONDUCT.md
+./connections
+./.continue
+./CONTRIBUTING.md
+./CYCLONE_TERMINAL_AI_V10
+./data
+./deep_proof.py
+./DEPENDENCY_MAP.md
+./deploy
+./DEPLOYMENT.md
+./DISCOVERY_REPORT.md
+./dist
+./docker-compose.yml
+./Dockerfile
+./.dockerignore
+./docs
+./.env
+./.env.bak
+./.env.example
+./FEATURE_INVENTORY.md
+./FINAL_COMPLETION_REPORT.md
+./FINAL_VERIFICATION_REPORT.md
+./gap_analysis.md
+./gifs
+./.gitattributes
+./.github
+./.gitignore
+./.gitleaks.toml
+./.gitmodules
+./.hermes
+./HYBRID_MODE.md
+./IMPLEMENTATION_ROADMAP.md
+./INFRASTRUCTURE_AUDIT.md
+./INFRASTRUCTURE_COST_REPORT.md
+./INFRASTRUCTURE.md
+./INTEGRATIONS.md
+./inventory.json
+./LICENSE
+./main.py
+./Makefile
+./MEMORY_ARCHITECTURE.md
+./MIGRATION_PLAN.md
+./mocks.json
+./MODEL_CONNECTIVITY.md
+./MONITORING.md
+./.moon
+./moon
+./MOON-AI_HERMES_MASTER_BUILD_PROMPT.md
+./moon.code-workspace
+./.moon_logs
+./.moon_sessions.json
+./.moon_terminal_history.json
+./moon_terminal.py
+./moon_twin.py
+./.mypy_cache
+./NEXT_STEPS.md
+./OFFLINE_MODE.md
+./.ori
+./plugins
+./probe_tool_exec.py
+./PROJECT_AUDIT.md
+./PROJECT_STATUS.md
+./pyproject.toml
+./.pyrefly-baseline.json
+./.pyrefly.toml
+./.pytest_cache
+./README-AI.md
+./README.md
+./release_report.md
+./reports
+./requirements.lock
+./requirements-optional.lock
+./requirements-optional.txt
+./REQUIREMENTS_TRACEABILITY.md
+./requirements.txt
+./.ruff_cache
+./scaffold
+./script.py
+./scripts
+./SECURITY_AUDIT.md
+./SECURITY.md
+./skills
+./sonar-project.properties
+./status.md
+./SUPPORT.md
+./SYNCHRONIZATION.md
+./tasks
+./terminal
+./TEST_REPORT.md
+./tests
+./tools
+./TROUBLESHOOTING.md
+./...[truncated]
+./ultimate_cybersecurity_asset_and_tool_master_registry.xlsx
+./uninstall_moon.py
+./vercel.json
+./verify
+./.verify_probe.py
+./voices
+./.vscode
+./web
+./Workflow
+[compile] byte-compiling all project Python sources
+env -u PYTHONPATH .venv/bin/python -m compileall -q -f -x '(\.venv|/build/|/\.git/|/\.pytest_cache/)' .
+[compile] OK
+env -u PYTHONPATH .venv/bin/python -m pytest tests -q
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 28%]
+........................................................................ [ 34%]
+........................................................................ [ 40%]
+........................................................................ [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 57%]
+........................................................................ [ 63%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 92%]
+.....................................................s.................. [ 98%]
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_tool_fixes.py::test_packet_capture_read_missing_file_returns_error
+  /usr/lib/python3/dist-packages/scapy/layers/tls/crypto/groups.py:25: CryptographyDeprecationWarning: Diffie-Hellman over finite fields (FFDH) is deprecated and support will be removed in a future release. Use a more modern key exchange algorithm.
+    from cryptography.hazmat.primitives.asymmetric.dh import DHParameterNumbers
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+env -u PYTHONPATH .venv/bin/python scripts/live_smoke_pipeline.py
+========================================================================
+MOON-AI LIVE SMOKE PIPELINE
+  project root : /root/MOON-AI
+  venv python  : /root/MOON-AI/.venv/bin/python
+========================================================================
+[PASS] .venv python present
+[PASS] .venv/bin/moon console script
+[PASS] .venv/bin/moon-terminal console script
+[PASS] `moon version` exit 0  (moon-ai-agent 0.1.0)
+[PASS] `moon doctor` exit 0  ([PASS] Python version: 3.14.7 (need >=3.10) | [PASS] Core dependencies: fastapi/uvicorn/pydantic/openai/httpx importable | [PASS] Project imports: app package i)
+[PASS] build/lib artifact present  (agent; plugins; scripts; app; moon; apps)
+[PASS] built app package real
+[PASS] Settings() instantiates from source  (memory_path=~/.moon/memory)
+[PASS] Orchestrator(settings=Settings()) instantiates  (Orchestrator OK)
+[PASS] CapabilityRegistry() instantiates  (CapabilityRegistry OK)
+[PASS] built `app.config.settings` importable from build/lib
+[PASS] FastAPI app importable from real source  (FastAPI app OK)
+[PASS] .vscode/extensions.json
+[PASS] VS Code: 8 recommended extensions  (extensions=15, languages=0)
+[PASS] .vscode/settings.json
+[PASS] VS Code: Python interpreter wired (.venv/bin/python)
+[PASS] .vscode/tasks.json
+[PASS] VS Code: task templates (verify/build/test/hermes)  (MOON: Build, MOON: Run, MOON: Serve, MOON: Test, MOON: Verify, MOON: Clean, MOON: Install deps, MOON: Arrange folders, MOON: Compile all, MOON: Agents (one by one), MOON: Full pipeline, MOON: Release (pipeline + serve), MOON: Rebuild (code-oss), MOON: Rebuild and open in code-oss, MOON: Check code-oss extensions, hermes: Run AI task, AI: Generate code with hermes, AI: Explain code, MCP: Start server, MOON: start (ASGI API), MOON: run <TASK>, MOON: models (pre-pull models), MOON: pytest (whole suite), MOON: voice-test (female voice WAV), MOON: install (python bootstrap), MOON: help)
+[PASS] .vscode file set complete
+[PASS] .moon knowledge-graph root
+[PASS] skills/ root
+------------------------------------------------------------------------
+SUMMARY: 21/21 checks passed
+========================================================================

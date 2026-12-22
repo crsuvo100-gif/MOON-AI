@@ -1,0 +1,12 @@
+PASS tests/test_acceptance_flow.py (1 tests)
+PASS tests/test_computer_use.py (18 tests)
+PASS tests/test_doctor_databases.py (1 tests)
+PASS tests/test_e2e_deterministic_model.py (1 tests)
+PASS tests/test_e2e_verification.py (7 tests)
+PASS tests/test_global_connector.py (40 tests)
+PASS tests/test_live_llm_integration.py (13 tests)
+PASS tests/test_per_agent_brains.py (11 tests)
+PASS tests/test_self_evolution.py (2 tests)
+PASS tests/unit/test_v13_additive_extensions.py (8 tests)
+
+Slow/e2e: 10/10 files passed, 102 tests passed
