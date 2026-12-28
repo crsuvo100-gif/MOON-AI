@@ -49,4 +49,4 @@ mcp>=1.20,<2
 # Keep a single, strongest bound per package: duplicate lower bounds elsewhere
 # in this file are silently ignored by pip and only confuse dependency audits.
 starlette>=1.7.0
-websockets>=10.0
+websockets>=16.1.1
